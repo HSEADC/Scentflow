@@ -36,7 +36,8 @@
   .a-rubric { font-size: 20px; min-height: 48px; min-width: 48px; }
   .o-cards, .o-collections { grid-template-columns: 1fr; }
   .o-idea { min-height: 0; gap: 32px; }
-  .o-footer { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .o-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .o-footer > :last-child { justify-self: auto; }
   .m-footer-nav { gap: 16px 24px; }
   .a-tag, .a-param { font-size: 16px; }
   .m-sg-swatches { grid-template-columns: 1fr; }
