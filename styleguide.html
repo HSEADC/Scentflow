@@ -28,108 +28,509 @@
 
     <!-- Организм: боковое оглавление -->
     <aside class="o-sg-aside">
-        <nav class="m-sg-toc" aria-label="Разделы стайлгайда">
-          <div class="m-sg-toc__group">
-            <span class="m-sg-toc__label a-mono">Основа</span>
-            <a class="m-sg-toc__link" href="#logo">00.1 Логотип</a>
-            <a class="m-sg-toc__link" href="#color">00.2 Цвет</a>
-            <a class="m-sg-toc__link" href="#type">00.3 Типографика</a>
-          </div>
-          <div class="m-sg-toc__group">
-            <span class="m-sg-toc__label a-mono">UDF</span>
-            <a class="m-sg-toc__link" href="#atoms">01 Атомы</a>
-            <a class="m-sg-toc__link" href="#molecules">02 Молекулы</a>
-            <a class="m-sg-toc__link" href="#organisms">03 Организмы</a>
-            <a class="m-sg-toc__link" href="#templates">04 Шаблоны</a>
-            <a class="m-sg-toc__link" href="#pages">05 Страницы</a>
-          </div>
-        </nav>
+      <nav class="m-sg-toc" aria-label="Разделы стайлгайда">
+        <div class="m-sg-toc__group">
+          <span class="m-sg-toc__label a-mono">Основа</span>
+          <a class="m-sg-toc__link" href="#brand">01 О бренде</a>
+          <a class="m-sg-toc__link" href="#logo">02 Логотип</a>
+          <a class="m-sg-toc__link" href="#color">03 Цвета</a>
+          <a class="m-sg-toc__link" href="#type">04 Типографика</a>
+          <a class="m-sg-toc__link" href="#grid">05 Сетка</a>
+        </div>
+        <div class="m-sg-toc__group">
+          <span class="m-sg-toc__label a-mono">Система</span>
+          <a class="m-sg-toc__link" href="#schemes">06 Композиция</a>
+          <a class="m-sg-toc__link" href="#photo">07 Фотография</a>
+          <a class="m-sg-toc__link" href="#graphics">08 Графика</a>
+          <a class="m-sg-toc__link" href="#voice">09 Tone of voice</a>
+          <a class="m-sg-toc__link" href="#media">10 Носители</a>
+          <a class="m-sg-toc__link" href="#test">11 Проверка</a>
+        </div>
+        <div class="m-sg-toc__group">
+          <span class="m-sg-toc__label a-mono">Компоненты · UDF</span>
+          <a class="m-sg-toc__link" href="#atoms">Атомы</a>
+          <a class="m-sg-toc__link" href="#molecules">Молекулы</a>
+          <a class="m-sg-toc__link" href="#organisms">Организмы</a>
+          <a class="m-sg-toc__link" href="#templates">Шаблоны</a>
+          <a class="m-sg-toc__link" href="#pages">Страницы</a>
+        </div>
+      </nav>
     </aside>
 
     <div class="o-sg-content">
 
-    <!-- Организм: вступление стайлгайда -->
-    <section class="o-sg-intro" id="top">
-      <p class="a-mono a-text--muted">Стайлгайд · версия 1.0 · декабрь 2026</p>
-      <h1 class="a-title a-title--manifest">Как выглядит BEzNot</h1>
-      <p class="a-text a-text--nav a-text--muted o-sg-intro__lead">Знак, цвета, шрифты и компоненты сайта. Компоненты разложены по атомарному дизайну (UDF): атомы → молекулы → организмы → шаблоны → страницы. У каждого уровня свой префикс класса.</p>
-    </section>
+      <!-- Вступление -->
+      <section class="o-sg-intro" id="top">
+        <p class="a-mono a-text--muted">Стайлгайд · версия 2.0 · декабрь 2026</p>
+        <h1 class="a-title a-title--manifest">Как выглядит BEzNot</h1>
+        <p class="a-text a-text--nav a-text--muted o-sg-intro__lead">Правила визуальной системы: что можно, что нельзя и почему. Сначала основа — бренд, знак, цвет, шрифт и сетка. Потом то, как система работает в макетах и на носителях. В конце — компоненты сайта по UDF.</p>
+      </section>
 
-    <div class="t-section t-section--loose">
+      <div class="t-section t-section--loose">
 
-      <!-- 00.1 Логотип · основа -->
-      <section class="o-sg-section" id="logo" aria-labelledby="logo-title">
+      <!-- 01 О бренде -->
+      <section class="o-sg-section" id="brand" aria-labelledby="brand-title">
         <div class="m-sg-head">
-          <span class="a-mono m-sg-head__num">00.1</span>
-          <h2 class="a-title a-title--manifest" id="logo-title">Логотип</h2>
-          <span class="a-sg-level a-sg-level--base">основа · токены</span>
+          <span class="a-mono m-sg-head__num">01</span>
+          <h2 class="a-title a-title--manifest" id="brand-title">О бренде</h2>
+          <span class="a-sg-level a-sg-level--base">основа</span>
         </div>
-        <p class="a-text a-text--muted o-sg-section__note">Знак рисованный: геометричные «b», «n», «o» и каллиграфические «z» и «t». Всегда графитовый на светлом фоне. Не перекрашиваем в акценты, не растягиваем, не добавляем эффекты.</p>
-        <div class="m-sg-row">
-          <figure class="m-sg-logo m-sg-logo--wide">
-            <div class="m-sg-logo__mark"><span class="a-logo a-logo--big"><img class="a-logo__img" src="images/logo.svg" alt="bez not, крупный знак"></span></div>
-            <figcaption class="m-sg-specimen__caption a-mono">Крупный · обложка <code class="a-sg-code">.a-logo--big</code></figcaption>
-          </figure>
-          <figure class="m-sg-logo m-sg-logo--narrow">
-            <div class="m-sg-logo__mark"><span class="a-logo"><img class="a-logo__img" src="images/logo.svg" alt="bez not, знак в шапке"></span></div>
-            <figcaption class="m-sg-specimen__caption a-mono">Шапка <code class="a-sg-code">.a-logo</code></figcaption>
-          </figure>
-          <figure class="m-sg-logo m-sg-logo--narrow">
-            <div class="m-sg-logo__mark"><span class="a-logo a-logo--small"><img class="a-logo__img" src="images/logo.svg" alt="bez not, малый знак"></span></div>
-            <figcaption class="m-sg-specimen__caption a-mono">Подвал <code class="a-sg-code">.a-logo--small</code></figcaption>
-          </figure>
+        <p class="a-text o-sg-section__note">BEzNot — журнал о парфюмерии человеческим языком. Мы подбираем аромат под состояние — погоду, время, повод, настроение, — а не по пирамиде нот. Отсюда и имя: «без нот».</p>
+        <div class="m-sg-facts">
+          <div class="m-sg-fact"><p class="a-mono a-text--muted">Для кого</p><p class="a-title a-title--card">Зумеры, сегмент чуть выше среднего. Хотят разбираться в ароматах без снобизма.</p></div>
+          <div class="m-sg-fact"><p class="a-mono a-text--muted">Характер</p><p class="a-title a-title--card">Уверенный и позитивный. Изысканность есть, но она на втором плане.</p></div>
+          <div class="m-sg-fact"><p class="a-mono a-text--muted">Образ</p><p class="a-title a-title--card">«Uniqlo в мире парфюмерии»: понятная база и яркие акценты.</p></div>
+          <div class="m-sg-fact"><p class="a-mono a-text--muted">Слоган</p><p class="a-title a-title--card">духи под твой вайб</p></div>
+        </div>
+        <div class="m-sg-rules">
+          <p class="a-mono a-text--muted">Из этого следуют правила всей системы</p>
+          <ol class="m-sg-rules__list">
+            <li>Нейтральная база + один кислотный акцент.</li>
+            <li>Прямые углы. Скругление — только у метки «Тема недели» и у кругов нот.</li>
+            <li>Состояние важнее состава: теги «дождь», «вечер», а не «бергамот».</li>
+          </ol>
         </div>
       </section>
 
-      <!-- 00.2 Цвет · основа -->
+      <!-- 02 Логотип -->
+      <section class="o-sg-section" id="logo" aria-labelledby="logo-title">
+        <div class="m-sg-head">
+          <span class="a-mono m-sg-head__num">02</span>
+          <h2 class="a-title a-title--manifest" id="logo-title">Логотип</h2>
+          <span class="a-sg-level a-sg-level--base">основа</span>
+        </div>
+        <p class="a-text o-sg-section__note">Логотип — словесный знак «bez not». Геометричные «b», «e», «n», «o» — это система и понятность. Каллиграфические «z» и «t» — живой росчерк, чувство. Вместе: разбираемся в ароматах, но выбираем сердцем.</p>
+
+        <h3 class="a-title a-title--section">Построение</h3>
+        <div class="m-sg-row">
+          <figure class="m-sg-logo m-sg-logo--wide">
+            <div class="m-sg-logo__mark"><span class="m-sg-build"><span class="m-sg-build__part m-sg-build__part--geo">b e n o — геометрия</span><img class="m-sg-build__img" src="images/logo.svg" alt="bez not"><span class="m-sg-build__part m-sg-build__part--hand">z t — росчерк</span></span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">Два слова: «bez» и «not». Расстояние между ними — ширина «e»</figcaption>
+          </figure>
+          <figure class="m-sg-logo m-sg-logo--narrow">
+            <div class="m-sg-logo__mark"><span class="m-sg-clear"><img class="m-sg-clear__img" src="images/logo.svg" alt="bez not с охранным полем"></span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">Охранное поле = x, высота «o» со всех сторон</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="a-title a-title--section">Версии и размеры</h3>
+        <div class="m-sg-row">
+          <div class="m-sg-specimen">
+            <span class="m-sg-lockup"><img class="m-sg-lockup__img" src="images/logo.svg" alt="bez not"><span class="m-sg-lockup__desc">духи под твой вайб</span></span>
+            <p class="m-sg-specimen__caption a-mono">С дескриптором — только обложка сайта и постеры</p>
+          </div>
+          <div class="m-sg-specimen">
+            <span class="a-logo"><img class="a-logo__img" src="images/logo.svg" alt="bez not"></span>
+            <p class="m-sg-specimen__caption a-mono">Основной знак — шапка, носители</p>
+          </div>
+          <div class="m-sg-specimen">
+            <img class="m-sg-mono-mark" src="images/favicon.svg" alt="Монограмма bz">
+            <p class="m-sg-specimen__caption a-mono">Монограмма «bz» — аватар, иконка</p>
+          </div>
+          <div class="m-sg-specimen">
+            <span class="m-sg-min"><img class="m-sg-min__img" src="images/logo.svg" alt="bez not, минимальный размер"></span>
+            <p class="m-sg-specimen__caption a-mono">Минимум: 96 px на экране, 20 мм в печати</p>
+          </div>
+        </div>
+
+        <h3 class="a-title a-title--section">Использование</h3>
+        <div class="m-sg-dos">
+          <figure class="m-sg-do"><div class="m-sg-do__stage m-sg-do__stage--bg"><img class="m-sg-do__logo" src="images/logo.svg" alt=""></div><figcaption class="m-sg-do__text"><span class="a-sg-verdict a-sg-verdict--ok">OK</span>Графитовый знак на светлом фоне</figcaption></figure>
+          <figure class="m-sg-do"><div class="m-sg-do__stage m-sg-do__stage--lime"><img class="m-sg-do__logo" src="images/logo.svg" alt=""></div><figcaption class="m-sg-do__text"><span class="a-sg-verdict a-sg-verdict--ok">OK</span>Графитовый знак на акценте</figcaption></figure>
+          <figure class="m-sg-do"><div class="m-sg-do__stage m-sg-do__stage--bg"><img class="m-sg-do__logo m-sg-do__logo--stretch" src="images/logo.svg" alt=""></div><figcaption class="m-sg-do__text"><span class="a-sg-verdict a-sg-verdict--no">NOT OK</span>Не растягиваем и не сжимаем</figcaption></figure>
+          <figure class="m-sg-do"><div class="m-sg-do__stage m-sg-do__stage--bg"><img class="m-sg-do__logo m-sg-do__logo--pink" src="images/logo.svg" alt=""></div><figcaption class="m-sg-do__text"><span class="a-sg-verdict a-sg-verdict--no">NOT OK</span>Не перекрашиваем в акцентный цвет</figcaption></figure>
+          <figure class="m-sg-do"><div class="m-sg-do__stage m-sg-do__stage--bg"><img class="m-sg-do__logo m-sg-do__logo--rotate" src="images/logo.svg" alt=""></div><figcaption class="m-sg-do__text"><span class="a-sg-verdict a-sg-verdict--no">NOT OK</span>Не поворачиваем и не добавляем эффекты</figcaption></figure>
+          <figure class="m-sg-do"><div class="m-sg-do__stage m-sg-do__stage--busy"><img class="m-sg-do__logo" src="images/logo.svg" alt=""></div><figcaption class="m-sg-do__text"><span class="a-sg-verdict a-sg-verdict--no">NOT OK</span>Не ставим на пёстрый фон без подложки</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 03 Цвета -->
       <section class="o-sg-section" id="color" aria-labelledby="color-title">
         <div class="m-sg-head">
-          <span class="a-mono m-sg-head__num">00.2</span>
-          <h2 class="a-title a-title--manifest" id="color-title">Цвет</h2>
-          <span class="a-sg-level a-sg-level--base">основа · токены</span>
+          <span class="a-mono m-sg-head__num">03</span>
+          <h2 class="a-title a-title--manifest" id="color-title">Цвета</h2>
+          <span class="a-sg-level a-sg-level--base">основа</span>
         </div>
-        <p class="a-text a-text--muted o-sg-section__note">База нейтральная, акценты кислотные. Каждой рубрике — свой цвет: лайм — подборки, фуксия — статьи, зелёный — тренды, сирень — гайды. Нажми на цвет, чтобы скопировать код.</p>
+        <p class="a-text o-sg-section__note">База нейтральная, акценты кислотные. Каждый акцент закреплён за рубрикой, поэтому цвет сразу говорит, что перед тобой. Нажми на цвет, чтобы скопировать код.</p>
         <div class="m-sg-swatches">
-          <button class="m-sg-swatch m-sg-swatch--lime" type="button" data-hex="#E8FF19"><span class="m-sg-swatch__name">Лайм</span><span class="m-sg-swatch__hex">#E8FF19 · подборки · --lime</span></button>
-          <button class="m-sg-swatch m-sg-swatch--pink" type="button" data-hex="#FF2E87"><span class="m-sg-swatch__name">Фуксия</span><span class="m-sg-swatch__hex">#FF2E87 · статьи, кнопка · --pink</span></button>
+          <button class="m-sg-swatch m-sg-swatch--lime" type="button" data-hex="#E8FF19"><span class="m-sg-swatch__name">Лайм</span><span class="m-sg-swatch__hex">#E8FF19 · подборки, «Тема недели» · --lime</span></button>
+          <button class="m-sg-swatch m-sg-swatch--pink" type="button" data-hex="#FF2E87"><span class="m-sg-swatch__name">Фуксия</span><span class="m-sg-swatch__hex">#FF2E87 · статьи, главная кнопка · --pink</span></button>
           <button class="m-sg-swatch m-sg-swatch--green" type="button" data-hex="#2BF04A"><span class="m-sg-swatch__name">Зелёный</span><span class="m-sg-swatch__hex">#2BF04A · тренды · --green</span></button>
           <button class="m-sg-swatch m-sg-swatch--lilac" type="button" data-hex="#F599F0"><span class="m-sg-swatch__name">Сирень</span><span class="m-sg-swatch__hex">#F599F0 · гайды · --lilac</span></button>
-          <button class="m-sg-swatch m-sg-swatch--base m-sg-swatch--ink m-sg-swatch--light-text" type="button" data-hex="#141417"><span class="m-sg-swatch__name">Графит</span><span class="m-sg-swatch__hex">#141417 · текст · --ink</span></button>
-          <button class="m-sg-swatch m-sg-swatch--base m-sg-swatch--gray m-sg-swatch--light-text" type="button" data-hex="#787880"><span class="m-sg-swatch__name">Серый</span><span class="m-sg-swatch__hex">#787880 · мета · --gray</span></button>
-          <button class="m-sg-swatch m-sg-swatch--base m-sg-swatch--mist" type="button" data-hex="#EFEEF1"><span class="m-sg-swatch__name">Туман</span><span class="m-sg-swatch__hex">#EFEEF1 · теги · --mist</span></button>
+          <button class="m-sg-swatch m-sg-swatch--base m-sg-swatch--ink m-sg-swatch--light-text" type="button" data-hex="#141417"><span class="m-sg-swatch__name">Графит</span><span class="m-sg-swatch__hex">#141417 · текст, тёмная кнопка · --ink</span></button>
+          <button class="m-sg-swatch m-sg-swatch--base m-sg-swatch--gray m-sg-swatch--light-text" type="button" data-hex="#787880"><span class="m-sg-swatch__name">Серый</span><span class="m-sg-swatch__hex">#787880 · мета, подписи · --gray</span></button>
+          <button class="m-sg-swatch m-sg-swatch--base m-sg-swatch--mist" type="button" data-hex="#EFEEF1"><span class="m-sg-swatch__name">Туман</span><span class="m-sg-swatch__hex">#EFEEF1 · фон тегов · --mist</span></button>
           <button class="m-sg-swatch m-sg-swatch--base m-sg-swatch--bg m-sg-swatch--line" type="button" data-hex="#F3F2F5"><span class="m-sg-swatch__name">Фон</span><span class="m-sg-swatch__hex">#F3F2F5 · страница · --bg</span></button>
         </div>
-        <div class="m-sg-bar a-mono" aria-label="Пропорция цветов на странице">
+
+        <h3 class="a-title a-title--section">Соотношение</h3>
+        <div class="m-sg-bar a-mono" aria-label="Пропорция цветов на макете">
           <span class="m-sg-bar__part m-sg-bar__part--bg">60% фон и белый</span>
           <span class="m-sg-bar__part m-sg-bar__part--ink">25% графит</span>
           <span class="m-sg-bar__part m-sg-bar__part--pink">15% акцент</span>
         </div>
+
+        <h3 class="a-title a-title--section">Цветовые пары</h3>
+        <div class="m-sg-pairs">
+          <div class="a-sg-pair a-sg-pair--lime-ink"><span class="a-sg-verdict a-sg-verdict--ok">OK</span>Графит на лайме</div>
+          <div class="a-sg-pair a-sg-pair--pink-white"><span class="a-sg-verdict a-sg-verdict--ok">OK</span>Белый на фуксии</div>
+          <div class="a-sg-pair a-sg-pair--green-ink"><span class="a-sg-verdict a-sg-verdict--ok">OK</span>Графит на зелёном</div>
+          <div class="a-sg-pair a-sg-pair--lilac-ink"><span class="a-sg-verdict a-sg-verdict--ok">OK</span>Графит на сирени</div>
+          <div class="a-sg-pair a-sg-pair--lime-white"><span class="a-sg-verdict a-sg-verdict--no">NOT OK</span>Белый на лайме — не читается</div>
+          <div class="a-sg-pair a-sg-pair--lilac-lime"><span class="a-sg-verdict a-sg-verdict--no">NOT OK</span>Акцент на акценте — цвета спорят</div>
+          <div class="a-sg-pair a-sg-pair--green-pink"><span class="a-sg-verdict a-sg-verdict--no">NOT OK</span>Фуксия на зелёном — рябит</div>
+          <div class="a-sg-pair a-sg-pair--ink-gray"><span class="a-sg-verdict a-sg-verdict--no">NOT OK</span>Серый на графите — нет контраста</div>
+        </div>
+        <div class="m-sg-rules">
+          <ol class="m-sg-rules__list">
+            <li>Один крупный акцент на экран или носитель. Остальные — только маленькими плашками до 61 px.</li>
+            <li>Текст на акцентах — графитовый. Белый — только на фуксии и графите.</li>
+            <li>Цвет рубрики не меняем: статья всегда фуксия, гайд — сирень, тренд — зелёный, подборка — лайм.</li>
+          </ol>
+        </div>
       </section>
 
-      <!-- 00.3 Типографика · основа -->
+      <!-- 04 Типографика -->
       <section class="o-sg-section" id="type" aria-labelledby="type-title">
         <div class="m-sg-head">
-          <span class="a-mono m-sg-head__num">00.3</span>
+          <span class="a-mono m-sg-head__num">04</span>
           <h2 class="a-title a-title--manifest" id="type-title">Типографика</h2>
-          <span class="a-sg-level a-sg-level--base">основа · токены</span>
+          <span class="a-sg-level a-sg-level--base">основа</span>
         </div>
-        <p class="a-text a-text--muted o-sg-section__note">Geist — для всего: заголовки Medium с плотным трекингом, текст Regular. Geist Mono — служебные подписи капсом. Onest — только плашки параметров аромата.</p>
-        <div>
-          <div class="m-sg-type"><p class="a-mono m-sg-type__info">Манифест<br>Geist Medium 88/108%<br><code class="a-sg-code">.a-title--manifest</code></p><p class="a-title a-title--manifest">Подбираем аромат под состояние</p></div>
-          <div class="m-sg-type"><p class="a-mono m-sg-type__info">H1<br>Geist Medium 64/105%<br><code class="a-sg-code">.a-title--h1</code></p><p class="a-title a-title--h1">Почему ноты врут</p></div>
-          <div class="m-sg-type"><p class="a-mono m-sg-type__info">Секция<br>Geist Medium 44/120%<br><code class="a-sg-code">.a-title--section</code></p><p class="a-title a-title--section">Подборки под вайб</p></div>
-          <div class="m-sg-type"><p class="a-mono m-sg-type__info">Карточка<br>Geist Medium 24/125%<br><code class="a-sg-code">.a-title--card</code></p><p class="a-title a-title--card">Как носить аромат зимой</p></div>
-          <div class="m-sg-type"><p class="a-mono m-sg-type__info">Навигация<br>Geist Regular 28<br><code class="a-sg-code">.a-text--nav</code></p><p class="a-text a-text--nav">главная · статьи · подборки</p></div>
-          <div class="m-sg-type"><p class="a-mono m-sg-type__info">Основной<br>Geist Regular 20/150%<br><code class="a-sg-code">.a-text</code></p><p class="a-text">Ноты в описании — это образ, а не состав. Подбираем аромат под погоду, время и повод.</p></div>
-          <div class="m-sg-type"><p class="a-mono m-sg-type__info">Подпись<br>Geist Regular 16<br><code class="a-sg-code">.a-meta</code></p><p class="a-meta">Гайд · 6 мин</p></div>
-          <div class="m-sg-type"><p class="a-mono m-sg-type__info">Моно<br>Geist Mono 15, капс<br><code class="a-sg-code">.a-mono</code></p><p class="a-mono">Текст — редакция BEzNot</p></div>
+        <p class="a-text o-sg-section__note">Geist — для всего: заголовки Medium с плотным трекингом, текст Regular. Geist Mono — служебные подписи. Onest — только плашки параметров на странице аромата.</p>
+        <div class="m-sg-type-hero">
+          <div class="m-sg-type-hero__card"><p class="m-sg-type-hero__aa">Aa</p><p class="a-title a-title--card">Geist</p><p class="a-meta">Regular 400 · Medium 500 — заголовки, текст, интерфейс</p></div>
+          <div class="m-sg-type-hero__card"><p class="m-sg-type-hero__aa m-sg-type-hero__aa--mono">Aa</p><p class="a-title a-title--card">Geist Mono</p><p class="a-meta">Regular 400 — мета и подписи, капсом</p></div>
+          <div class="m-sg-type-hero__card"><p class="m-sg-type-hero__aa m-sg-type-hero__aa--chip">Aa</p><p class="a-title a-title--card">Onest</p><p class="a-meta">Medium 500 — только плашки параметров</p></div>
+        </div>
+        <div class="m-sg-table-wrap">
+          <table class="m-sg-table">
+            <thead><tr><th>Стиль</th><th>Кегль</th><th>Интерльяж</th><th>Трекинг</th><th>Регистр</th><th>Пример</th></tr></thead>
+            <tbody>
+              <tr><td><code class="a-sg-code">.a-title--manifest</code></td><td>88</td><td>108%</td><td>−3%</td><td>С заглавной</td><td class="m-sg-table__ex">Подбираем аромат</td></tr>
+              <tr><td><code class="a-sg-code">.a-title--h1</code></td><td>64</td><td>105%</td><td>−3%</td><td>С заглавной</td><td class="m-sg-table__ex">Почему ноты врут</td></tr>
+              <tr><td><code class="a-sg-code">.a-title--section</code></td><td>44</td><td>120%</td><td>−2%</td><td>С заглавной</td><td class="m-sg-table__ex">Подборки под вайб</td></tr>
+              <tr><td><code class="a-sg-code">.a-title--card</code></td><td>24</td><td>125%</td><td>−1%</td><td>С заглавной</td><td class="m-sg-table__ex">Как носить аромат зимой</td></tr>
+              <tr><td><code class="a-sg-code">.a-text--nav</code></td><td>28</td><td>100%</td><td>0</td><td>Строчные</td><td class="m-sg-table__ex">главная · статьи</td></tr>
+              <tr><td><code class="a-sg-code">.a-text</code></td><td>20</td><td>150%</td><td>0</td><td>Как в тексте</td><td class="m-sg-table__ex">Ноты — это образ, а не состав.</td></tr>
+              <tr><td><code class="a-sg-code">.a-meta</code></td><td>16</td><td>130%</td><td>0</td><td>С заглавной</td><td class="m-sg-table__ex">Гайд · 6 мин</td></tr>
+              <tr><td><code class="a-sg-code">.a-mono</code></td><td>15</td><td>150%</td><td>+4%</td><td>КАПС</td><td class="m-sg-table__ex a-mono">редакция BEzNot</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="m-sg-rules">
+          <ol class="m-sg-rules__list">
+            <li>Не больше двух шрифтов в макете: Geist и Geist Mono. Onest — только внутри плашек параметров.</li>
+            <li>Не больше четырёх кеглей на одном экране.</li>
+            <li>Заголовки — Medium, без точки в конце. Жирнее Medium не набираем.</li>
+            <li>Меню, кнопки и теги — со строчной. Моно-подписи — капсом.</li>
+            <li>Строка основного текста — до 70 знаков.</li>
+          </ol>
         </div>
       </section>
+
+      <!-- 05 Сетка -->
+      <section class="o-sg-section" id="grid" aria-labelledby="grid-title">
+        <div class="m-sg-head">
+          <span class="a-mono m-sg-head__num">05</span>
+          <h2 class="a-title a-title--manifest" id="grid-title">Сетка</h2>
+          <span class="a-sg-level a-sg-level--base">основа</span>
+        </div>
+        <p class="a-text o-sg-section__note">12 колонок на десктопе и 4 на телефоне. Двенадцать делится на 2, 3 и 4 — поэтому четыре карточки в ряд, две на планшете и одна на телефоне ложатся без остатка.</p>
+        <figure class="m-sg-gridviz">
+          <div class="m-sg-gridviz__screen m-sg-gridviz__screen--desk">
+            <span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span>
+            <i class="m-sg-gridviz__card"></i><i class="m-sg-gridviz__card"></i><i class="m-sg-gridviz__card"></i><i class="m-sg-gridviz__card"></i>
+          </div>
+          <figcaption class="m-sg-specimen__caption a-mono">1920 · 12 колонок · поля 40 px · межколонник 16 px · карточка = 3 колонки</figcaption>
+        </figure>
+        <div class="m-sg-row">
+          <figure class="m-sg-gridviz m-sg-gridviz--phone">
+            <div class="m-sg-gridviz__screen m-sg-gridviz__screen--phone">
+              <span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span><span class="a-sg-col"></span>
+              <i class="m-sg-gridviz__card m-sg-gridviz__card--full"></i>
+            </div>
+            <figcaption class="m-sg-specimen__caption a-mono">390 · 4 колонки · поля 16 · межколонник 16</figcaption>
+          </figure>
+          <div class="m-sg-rules">
+            <ol class="m-sg-rules__list">
+              <li>Поля: 40 px на десктопе, 24 px на планшете, 16 px на телефоне.</li>
+              <li>Межколонник 16 px — тот же шаг, что между карточками.</li>
+              <li>Между секциями — 64 px, внутри белых карточек — отступ 88 px.</li>
+              <li>Текстовая колонка — не шире 6 колонок.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 Композиционные схемы -->
+      <section class="o-sg-section" id="schemes" aria-labelledby="schemes-title">
+        <div class="m-sg-head">
+          <span class="a-mono m-sg-head__num">06</span>
+          <h2 class="a-title a-title--manifest" id="schemes-title">Композиция</h2>
+          <span class="a-sg-level a-sg-level--base">система</span>
+        </div>
+        <p class="a-text o-sg-section__note">Десять схем, из которых собираются экраны и носители. Флакон или главный объект всегда занимает свою половину или центр, текст — другую сторону. Ничего не ставим поверх флакона.</p>
+
+        <h3 class="a-title a-title--section">Горизонтальные</h3>
+        <div class="m-sg-schemes">
+          <figure class="m-sg-scheme">
+            <div class="a-sg-frame a-sg-frame--h a-sg-frame--hero"><img class="a-sg-frame__logo" src="images/logo.svg" alt=""><span class="a-sg-frame__squares"><i class="a-sg-sq a-sg-sq--lime"></i><i class="a-sg-sq a-sg-sq--pink"></i><i class="a-sg-sq a-sg-sq--green"></i><i class="a-sg-sq a-sg-sq--lilac"></i></span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">01 Знак в центре · обложка</figcaption>
+          </figure>
+          <figure class="m-sg-scheme">
+            <div class="a-sg-frame a-sg-frame--h a-sg-frame--split"><span class="a-sg-frame__media a-cover a-cover--lime"><img class="a-cover__img" src="images/bottle-feature.png" alt=""></span><span class="a-sg-frame__text"><i class="a-sg-line a-sg-line--s"></i><i class="a-sg-line a-sg-line--h"></i><i class="a-sg-line a-sg-line--h a-sg-line--short"></i><i class="a-sg-btn"></i></span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">02 Флакон 55 / текст 45 · тема недели</figcaption>
+          </figure>
+          <figure class="m-sg-scheme">
+            <div class="a-sg-frame a-sg-frame--h a-sg-frame--four"><span class="a-sg-mini a-cover a-cover--lilac"></span><span class="a-sg-mini a-cover a-cover--green"></span><span class="a-sg-mini a-cover a-cover--pink"></span><span class="a-sg-mini a-cover a-cover--lime"></span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">03 Лента из четырёх · журнал, подборки</figcaption>
+          </figure>
+          <figure class="m-sg-scheme">
+            <div class="a-sg-frame a-sg-frame--h a-sg-frame--manifest"><i class="a-sg-line a-sg-line--h"></i><i class="a-sg-line a-sg-line--h a-sg-line--gray"></i><span class="a-sg-frame__chips"><i class="a-sg-chip"></i><i class="a-sg-chip"></i><i class="a-sg-chip"></i><i class="a-sg-chip a-sg-chip--dark"></i></span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">04 Манифест + теги · идея</figcaption>
+          </figure>
+          <figure class="m-sg-scheme">
+            <div class="a-sg-frame a-sg-frame--h a-sg-frame--strip"><i class="a-sg-line a-sg-line--h a-sg-line--half"></i><i class="a-sg-btn"></i></div>
+            <figcaption class="m-sg-specimen__caption a-mono">05 Полоса-призыв · подбор</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="a-title a-title--section">Вертикальные</h3>
+        <div class="m-sg-schemes m-sg-schemes--v">
+          <figure class="m-sg-scheme">
+            <div class="a-sg-frame a-sg-frame--v a-sg-frame--story a-cover--pink"><img class="a-sg-frame__bottle" src="images/bottle-4.png" alt=""><i class="a-sg-chip a-sg-chip--light"></i></div>
+            <figcaption class="m-sg-specimen__caption a-mono">06 Флакон в центре · сторис</figcaption>
+          </figure>
+          <figure class="m-sg-scheme">
+            <div class="a-sg-frame a-sg-frame--v a-sg-frame--poster"><span class="a-sg-frame__text"><i class="a-sg-line a-sg-line--h"></i><i class="a-sg-line a-sg-line--h a-sg-line--short"></i></span><span class="a-sg-frame__media a-cover a-cover--lime"><img class="a-cover__img" src="images/bottle-feature.png" alt=""></span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">07 Заголовок сверху · постер</figcaption>
+          </figure>
+          <figure class="m-sg-scheme">
+            <div class="a-sg-frame a-sg-frame--v a-sg-frame--article"><i class="a-sg-pill"></i><i class="a-sg-line a-sg-line--h"></i><i class="a-sg-line a-sg-line--h a-sg-line--short"></i><span class="a-sg-frame__media a-cover a-cover--lilac"><img class="a-cover__img" src="images/bottle-1.png" alt=""></span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">08 Метка + заголовок + фото · обложка статьи</figcaption>
+          </figure>
+          <figure class="m-sg-scheme">
+            <div class="a-sg-frame a-sg-frame--v a-sg-frame--quote a-cover--lime"><i class="a-sg-line a-sg-line--h"></i><i class="a-sg-line a-sg-line--h"></i><i class="a-sg-line a-sg-line--h a-sg-line--short"></i><img class="a-sg-frame__logo" src="images/logo.svg" alt=""></div>
+            <figcaption class="m-sg-specimen__caption a-mono">09 Цитата на акценте · карточка</figcaption>
+          </figure>
+          <figure class="m-sg-scheme">
+            <div class="a-sg-frame a-sg-frame--v a-sg-frame--notes"><i class="a-sg-dot a-sg-dot--l"></i><i class="a-sg-dot a-sg-dot--m"></i><i class="a-sg-dot a-sg-dot--s"></i><i class="a-sg-dot a-sg-dot--m"></i><i class="a-sg-dot a-sg-dot--s"></i></div>
+            <figcaption class="m-sg-specimen__caption a-mono">10 Ноты кругами · страница аромата</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 07 Фотография -->
+      <section class="o-sg-section" id="photo" aria-labelledby="photo-title">
+        <div class="m-sg-head">
+          <span class="a-mono m-sg-head__num">07</span>
+          <h2 class="a-title a-title--manifest" id="photo-title">Фотография</h2>
+          <span class="a-sg-level a-sg-level--base">система</span>
+        </div>
+        <p class="a-text o-sg-section__note">Герой фото — флакон. Снимаем или вырезаем его чисто, без рук и предметов, и ставим на плашку цвета рубрики. Ингредиенты (фрукты, цветы) — отдельными вырезанными объектами, как круги нот.</p>
+        <div class="m-sg-facts">
+          <div class="m-sg-fact"><p class="a-mono a-text--muted">Тема</p><p class="a-text">Флаконы, ингредиенты-ноты, текстуры. Для статей — город вечером, кожа, руки с блоттером.</p></div>
+          <div class="m-sg-fact"><p class="a-mono a-text--muted">Тон</p><p class="a-text">Яркий ровный свет, мягкая короткая тень, сочные цвета. Без тёмных и мрачных кадров.</p></div>
+          <div class="m-sg-fact"><p class="a-mono a-text--muted">Обработка</p><p class="a-text">Вырезаем по контуру, фон убираем режимом «умножение» на плашке. Тень оставляем.</p></div>
+          <div class="m-sg-fact"><p class="a-mono a-text--muted">В макете</p><p class="a-text">Флакон по центру плашки, 70–86% её высоты. Плашка — цвета рубрики.</p></div>
+        </div>
+        <div class="m-sg-dos">
+          <figure class="m-sg-do"><div class="m-sg-do__stage a-cover a-cover--pink"><img class="a-cover__img" src="images/bottle-3.png" alt=""></div><figcaption class="m-sg-do__text"><span class="a-sg-verdict a-sg-verdict--ok">OK</span>Флакон по центру, плашка цвета рубрики</figcaption></figure>
+          <figure class="m-sg-do"><div class="m-sg-do__stage m-sg-do__stage--note"><img class="m-sg-do__fruit" src="images/note-peach.png" alt=""></div><figcaption class="m-sg-do__text"><span class="a-sg-verdict a-sg-verdict--ok">OK</span>Нота — вырезанный ингредиент в круге</figcaption></figure>
+          <figure class="m-sg-do"><div class="m-sg-do__stage a-cover a-cover--green"><img class="a-cover__img m-sg-do__crop" src="images/bottle-2.png" alt=""></div><figcaption class="m-sg-do__text"><span class="a-sg-verdict a-sg-verdict--no">NOT OK</span>Флакон обрезан краем плашки</figcaption></figure>
+          <figure class="m-sg-do"><div class="m-sg-do__stage a-cover a-cover--lilac"><img class="a-cover__img m-sg-do__dark" src="images/bottle-1.png" alt=""></div><figcaption class="m-sg-do__text"><span class="a-sg-verdict a-sg-verdict--no">NOT OK</span>Тёмная мрачная обработка</figcaption></figure>
+        </div>
+        <div class="m-sg-prompt">
+          <p class="a-mono a-text--muted">Шаблонный промпт для генерации</p>
+          <p class="m-sg-prompt__text">Студийное фото флакона духов [название / форма], вид спереди, по центру, на однотонном фоне [#E8FF19 / #FF2E87 / #2BF04A / #F599F0], мягкий ровный свет, короткая мягкая тень снизу, без рук, без предметов и надписей вокруг, сочные цвета, высокая детализация, 4:5.</p>
+          <button class="a-button a-button--dark a-button--m" type="button" data-copy="prompt">Скопировать промпт</button>
+        </div>
+      </section>
+
+      <!-- 08 Графика -->
+      <section class="o-sg-section" id="graphics" aria-labelledby="graphics-title">
+        <div class="m-sg-head">
+          <span class="a-mono m-sg-head__num">08</span>
+          <h2 class="a-title a-title--manifest" id="graphics-title">Графика</h2>
+          <span class="a-sg-level a-sg-level--base">система</span>
+        </div>
+        <p class="a-text o-sg-section__note">Дополнительная графика построена на трёх элементах: квадрат рубрики, точка состояния и круг ноты. Других форм не добавляем.</p>
+        <div class="m-sg-row m-sg-row--center">
+          <div class="m-sg-specimen">
+            <span class="m-rubrics"><span class="a-rubric a-rubric--lime" aria-hidden="true"></span><span class="a-rubric a-rubric--pink" aria-hidden="true"></span><span class="a-rubric a-rubric--green" aria-hidden="true"></span><span class="a-rubric a-rubric--lilac" aria-hidden="true"></span></span>
+            <p class="m-sg-specimen__caption a-mono">Квадрат рубрики · 61 × 60</p>
+          </div>
+          <div class="m-sg-specimen">
+            <span class="m-sg-dots"><i class="a-tag__dot a-tag__dot--ink"></i><i class="a-tag__dot a-tag__dot--lilac"></i><i class="a-tag__dot a-tag__dot--green"></i><i class="a-tag__dot a-tag__dot--pink"></i><i class="a-tag__dot a-tag__dot--lime"></i></span>
+            <p class="m-sg-specimen__caption a-mono">Точка состояния · 10 px</p>
+          </div>
+          <div class="m-sg-specimen">
+            <span class="m-sg-notes"><span class="a-note__circle a-note__circle--xs"><img class="a-note__img" src="images/note-peach.png" alt=""></span><span class="a-note__circle a-note__circle--s"><img class="a-note__img" src="images/note-peach.png" alt=""></span></span>
+            <p class="m-sg-specimen__caption a-mono">Круг ноты · размер = интенсивность</p>
+          </div>
+        </div>
+        <h3 class="a-title a-title--section">Паттерн</h3>
+        <figure class="m-sg-pattern-wrap">
+          <div class="m-sg-pattern" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <figcaption class="m-sg-specimen__caption a-mono">Квадраты рубрик по сетке с шагом 18 px. Для фона мерча, обложек и заставок — не под текстом</figcaption>
+        </figure>
+      </section>
+
+      <!-- 09 Tone of voice -->
+      <section class="o-sg-section" id="voice" aria-labelledby="voice-title">
+        <div class="m-sg-head">
+          <span class="a-mono m-sg-head__num">09</span>
+          <h2 class="a-title a-title--manifest" id="voice-title">Tone of voice</h2>
+          <span class="a-sg-level a-sg-level--base">система</span>
+        </div>
+        <p class="a-text o-sg-section__note">Говорим как друг, который разбирается в духах: уверенно, тепло и без снобизма.</p>
+        <div class="m-sg-voice">
+          <div class="m-sg-voice__word a-cover--lime">Уверенно</div>
+          <div class="m-sg-voice__word a-cover--pink">Позитивно</div>
+          <div class="m-sg-voice__word a-cover--green">Просто</div>
+          <div class="m-sg-voice__word a-cover--lilac">На «ты»</div>
+        </div>
+        <div class="m-sg-rules">
+          <ol class="m-sg-rules__list">
+            <li>Обращаемся на «ты».</li>
+            <li>Говорим о состоянии, а не о составе: «для дождливого вечера», а не «с нотами ветивера».</li>
+            <li>Одна мысль — одно предложение.</li>
+            <li>Парфюмерные термины объясняем сразу, в той же фразе.</li>
+            <li>Без пафоса и восклицательных знаков.</li>
+          </ol>
+        </div>
+        <div class="m-sg-table-wrap">
+          <table class="m-sg-table m-sg-table--voice">
+            <thead><tr><th>Так говорим</th><th>Так не говорим</th></tr></thead>
+            <tbody>
+              <tr><td>Подберём аромат под твой вечер</td><td>Откройте для себя изысканный мир селективной парфюмерии</td></tr>
+              <tr><td>Пахнет как тёплый плед и горячий чай</td><td>Ориентально-гурманская композиция с нотами ванили и каштана</td></tr>
+              <tr><td>Не знаешь, с чего начать?</td><td>Уважаемый пользователь, воспользуйтесь сервисом подбора!!!</td></tr>
+              <tr><td>Шлейф — это то, как далеко тебя слышно</td><td>Обладает выраженным шлейфом</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 10 Носители -->
+      <section class="o-sg-section" id="media" aria-labelledby="media-title">
+        <div class="m-sg-head">
+          <span class="a-mono m-sg-head__num">10</span>
+          <h2 class="a-title a-title--manifest" id="media-title">Носители</h2>
+          <span class="a-sg-level a-sg-level--base">система</span>
+        </div>
+        <p class="a-text o-sg-section__note">Как система выглядит за пределами сайта. Везде те же правила: один крупный акцент, флакон на плашке, графитовый текст.</p>
+
+        <h3 class="a-title a-title--section">Соцсети</h3>
+        <div class="m-sg-row">
+          <figure class="m-sg-specimen">
+            <div class="m-sg-feed">
+              <span class="m-sg-feed__tile a-cover a-cover--lime"><img class="a-cover__img" src="images/bottle-feature.png" alt=""></span>
+              <span class="m-sg-feed__tile m-sg-feed__tile--text">Почему ноты врут</span>
+              <span class="m-sg-feed__tile a-cover a-cover--pink"><img class="a-cover__img" src="images/bottle-4.png" alt=""></span>
+              <span class="m-sg-feed__tile m-sg-feed__tile--logo"><img class="m-sg-feed__logo" src="images/logo.svg" alt=""></span>
+              <span class="m-sg-feed__tile a-cover a-cover--green"><img class="a-cover__img" src="images/bottle-2.png" alt=""></span>
+              <span class="m-sg-feed__tile m-sg-feed__tile--text m-sg-feed__tile--lilac">Дождь · вечер · уверенно</span>
+              <span class="m-sg-feed__tile a-cover a-cover--lilac"><img class="a-cover__img" src="images/bottle-1.png" alt=""></span>
+              <span class="m-sg-feed__tile m-sg-feed__tile--text m-sg-feed__tile--dark">3 аромата под твой вайб</span>
+              <span class="m-sg-feed__tile a-cover a-cover--lime"><img class="a-cover__img" src="images/bottle-3.png" alt=""></span>
+            </div>
+            <figcaption class="m-sg-specimen__caption a-mono">Сетка постов 3 × 3: флакон через одну с текстом</figcaption>
+          </figure>
+          <figure class="m-sg-specimen">
+            <div class="m-sg-story a-cover--pink">
+              <span class="m-sg-story__top"><i class="m-sg-story__bar"></i></span>
+              <img class="m-sg-story__bottle" src="images/bottle-4.png" alt="">
+              <p class="m-sg-story__title">Первое свидание</p>
+              <span class="a-tag"><span class="a-tag__dot a-tag__dot--pink"></span>Свидание</span>
+            </div>
+            <figcaption class="m-sg-specimen__caption a-mono">Сторис 9:16</figcaption>
+          </figure>
+        </div>
+        <figure class="m-sg-specimen m-sg-specimen--wide">
+          <div class="m-sg-cover a-cover--lime">
+            <p class="m-sg-cover__title">Как носить аромат зимой</p>
+            <img class="m-sg-cover__bottle" src="images/bottle-feature.png" alt="">
+            <span class="m-sg-cover__play" aria-hidden="true"></span>
+          </div>
+          <figcaption class="m-sg-specimen__caption a-mono">Обложка видео 16:9: заголовок слева, флакон справа</figcaption>
+        </figure>
+
+        <h3 class="a-title a-title--section">Мерч</h3>
+        <div class="m-sg-row m-sg-row--center">
+          <figure class="m-sg-specimen">
+            <div class="m-sg-tote"><span class="m-sg-tote__body"><img class="m-sg-tote__logo" src="images/logo.svg" alt=""><span class="m-sg-tote__desc">духи под твой вайб</span></span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">Шопер: белый, знак по центру</figcaption>
+          </figure>
+          <figure class="m-sg-specimen">
+            <div class="m-sg-stickers">
+              <span class="m-sg-sticker a-cover--lime">без нот</span>
+              <span class="m-sg-sticker a-cover--pink m-sg-sticker--tilt">вайб</span>
+              <span class="m-sg-sticker a-cover--green">12°C</span>
+              <span class="m-sg-sticker a-cover--lilac m-sg-sticker--tilt-back">дождь</span>
+            </div>
+            <figcaption class="m-sg-specimen__caption a-mono">Стикеры: квадраты рубрик со словами-состояниями</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="a-title a-title--section">Город</h3>
+        <div class="m-sg-row">
+          <figure class="m-sg-specimen m-sg-city">
+            <div class="m-sg-billboard"><span class="m-sg-billboard__text a-cover--lime"><span class="m-sg-billboard__title">Духи под твой вайб</span><img class="m-sg-billboard__logo" src="images/logo.svg" alt=""></span><span class="m-sg-billboard__media a-cover a-cover--pink"><img class="a-cover__img" src="images/bottle-4.png" alt=""></span></div>
+            <i class="m-sg-billboard__leg" aria-hidden="true"></i>
+            <figcaption class="m-sg-specimen__caption a-mono">Билборд 6 × 3 м: половина текст, половина флакон</figcaption>
+          </figure>
+          <figure class="m-sg-specimen">
+            <div class="m-sg-citylight a-cover--green"><p class="m-sg-citylight__title">Подбираем аромат под состояние, а не по нотам</p><img class="m-sg-citylight__bottle" src="images/bottle-2.png" alt=""><img class="m-sg-citylight__logo" src="images/logo.svg" alt=""></div>
+            <figcaption class="m-sg-specimen__caption a-mono">Сити-формат 1,2 × 1,8 м</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 11 Проверка системы -->
+      <section class="o-sg-section" id="test" aria-labelledby="test-title">
+        <div class="m-sg-head">
+          <span class="a-mono m-sg-head__num">11</span>
+          <h2 class="a-title a-title--manifest" id="test-title">Проверка</h2>
+          <span class="a-sg-level a-sg-level--base">система</span>
+        </div>
+        <p class="a-text o-sg-section__note">Один удачный макет ещё не доказывает, что система работает. Проверяем её в неудобных условиях.</p>
+        <div class="m-sg-tests">
+          <figure class="m-sg-specimen">
+            <a class="m-card m-sg-tests__card" href="#test">
+              <span class="a-cover a-cover--pink m-card__cover"><img class="a-cover__img" src="images/bottle-3.png" alt=""></span>
+              <span class="m-card__body"><span class="a-meta">Статьи · 14 мин</span><span class="a-title a-title--card">Почему один и тот же аромат на коже подруги пахнет ликёром, а на твоей — кожей и миндалём</span></span>
+            </a>
+            <figcaption class="m-sg-specimen__caption a-mono">Длинный заголовок: переносится, карточка растёт вниз</figcaption>
+          </figure>
+          <figure class="m-sg-specimen">
+            <div class="m-sg-tests__small"><img class="m-sg-min__img" src="images/logo.svg" alt=""><span class="a-tag"><span class="a-tag__dot a-tag__dot--lilac"></span>Дождь</span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">Маленький формат: знак 96 px, тег читается</figcaption>
+          </figure>
+          <figure class="m-sg-specimen">
+            <div class="m-sg-tests__bw"><span class="m-rubrics"><span class="a-rubric a-rubric--lime">статьи</span><span class="a-rubric a-rubric--pink" aria-hidden="true"></span><span class="a-rubric a-rubric--green" aria-hidden="true"></span><span class="a-rubric a-rubric--lilac" aria-hidden="true"></span></span><span class="a-button a-button--accent a-button--m">подобрать аромат</span></div>
+            <figcaption class="m-sg-specimen__caption a-mono">Ч/б печать: цвета сливаются — рубрику подписываем словом</figcaption>
+          </figure>
+          <figure class="m-sg-specimen">
+            <div class="m-sg-phone"><div class="m-sg-phone__screen"><img class="m-sg-phone__logo" src="images/logo.svg" alt=""><span class="a-cover a-cover--lime m-sg-phone__cover"><img class="a-cover__img" src="images/bottle-feature.png" alt=""></span><p class="a-meta">Тема недели · 12 мин</p><p class="a-title a-title--card">Почему ноты врут</p></div></div>
+            <figcaption class="m-sg-specimen__caption a-mono">Экран телефона: блоки встают в одну колонку</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Компоненты: разделитель -->
+      <div class="m-sg-divider">
+        <p class="a-mono a-text--muted">Компоненты сайта</p>
+        <p class="a-title a-title--h1">Всё ниже — детали интерфейса, разложенные по UDF: от атомов к страницам.</p>
+      </div>
 
       <!-- UDF 01 · Атомы (a-) -->
       <section class="o-sg-section" id="atoms" aria-labelledby="atoms-title">
         <div class="m-sg-head">
-          <span class="a-mono m-sg-head__num">01</span>
+          <span class="a-mono m-sg-head__num">UDF 01</span>
           <h2 class="a-title a-title--manifest" id="atoms-title">Атомы</h2>
           <span class="a-sg-level a-sg-level--lime">UDF · префикс a-</span>
         </div>
@@ -208,7 +609,7 @@
       <!-- UDF 02 · Молекулы (m-) -->
       <section class="o-sg-section" id="molecules" aria-labelledby="molecules-title">
         <div class="m-sg-head">
-          <span class="a-mono m-sg-head__num">02</span>
+          <span class="a-mono m-sg-head__num">UDF 02</span>
           <h2 class="a-title a-title--manifest" id="molecules-title">Молекулы</h2>
           <span class="a-sg-level a-sg-level--pink">UDF · префикс m-</span>
         </div>
@@ -289,7 +690,7 @@
       <!-- UDF 03 · Организмы (o-) -->
       <section class="o-sg-section" id="organisms" aria-labelledby="organisms-title">
         <div class="m-sg-head">
-          <span class="a-mono m-sg-head__num">03</span>
+          <span class="a-mono m-sg-head__num">UDF 03</span>
           <h2 class="a-title a-title--manifest" id="organisms-title">Организмы</h2>
           <span class="a-sg-level a-sg-level--green">UDF · префикс o-</span>
         </div>
@@ -314,7 +715,7 @@
       <!-- UDF 04 · Шаблоны (t-) -->
       <section class="o-sg-section" id="templates" aria-labelledby="templates-title">
         <div class="m-sg-head">
-          <span class="a-mono m-sg-head__num">04</span>
+          <span class="a-mono m-sg-head__num">UDF 04</span>
           <h2 class="a-title a-title--manifest" id="templates-title">Шаблоны</h2>
           <span class="a-sg-level a-sg-level--lilac">UDF · префикс t-</span>
         </div>
@@ -347,7 +748,7 @@
       <!-- UDF 05 · Страницы -->
       <section class="o-sg-section" id="pages" aria-labelledby="pages-title">
         <div class="m-sg-head">
-          <span class="a-mono m-sg-head__num">05</span>
+          <span class="a-mono m-sg-head__num">UDF 05</span>
           <h2 class="a-title a-title--manifest" id="pages-title">Страницы</h2>
           <span class="a-sg-level a-sg-level--ink">UDF · реальный контент</span>
         </div>
@@ -364,7 +765,7 @@
         </div>
       </section>
 
-    </div>
+      </div>
     </div>
   </main>
 

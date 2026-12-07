@@ -38,6 +38,18 @@
     });
   });
 
+
+  /* --- Копирование шаблонного промпта для фото --- */
+  document.querySelectorAll('[data-copy="prompt"]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var box = button.closest('.m-sg-prompt');
+      var text = box ? box.querySelector('.m-sg-prompt__text').textContent.trim() : '';
+      copy(text)
+        .then(function () { showToast('Промпт скопирован'); })
+        .catch(function () { showToast('Выдели текст промпта и скопируй'); });
+    });
+  });
+
   /* --- Подсветка текущего раздела в оглавлении --- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.m-sg-toc__link'));
   var sections = links

@@ -15,12 +15,15 @@
   .m-sg-swatches { grid-template-columns: repeat(2, 1fr); }
   .m-sg-type { grid-template-columns: 1fr; gap: 8px; }
   .o-cta { flex-direction: column; align-items: flex-start; }
-  .o-sg-layout { grid-template-columns: 1fr; }
-  .o-sg-aside { position: static; padding-top: 48px; }
-  .o-sg-aside .m-sg-toc__group { flex-direction: row; flex-wrap: wrap; gap: 8px 24px; }
-  .o-sg-aside .m-sg-toc__link { font-size: 18px; }
+  /* Оглавление остаётся слевa, просто уже */
+  .o-sg-layout { grid-template-columns: 180px minmax(0, 1fr); column-gap: 24px; }
+  .o-sg-aside .m-sg-toc__link { font-size: 17px; }
   .o-sg-content .t-section--loose { padding-top: 64px; }
   .o-sg-section + .o-sg-section { margin-top: 96px; }
+  .m-sg-dos, .m-sg-pairs, .m-sg-voice, .m-sg-schemes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-sg-schemes--v { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .m-sg-type-hero, .m-sg-facts { grid-template-columns: 1fr; }
+  .m-sg-divider { margin-top: 96px; padding: 40px 24px; }
 }
 
 @media (max-width: 760px) {
@@ -39,4 +42,18 @@
   .m-sg-swatches { grid-template-columns: 1fr; }
   .m-sg-bar { grid-template-columns: 1fr; }
   .m-sg-pages { grid-template-columns: 1fr; }
+  .m-sg-dos, .m-sg-pairs, .m-sg-voice, .m-sg-schemes, .m-sg-tests { grid-template-columns: 1fr; }
+  .m-sg-schemes--v { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-sg-feed { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .m-sg-pattern { gap: 8px; padding: 16px; }
+  .m-sg-gridviz__screen--desk { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 600px) {
+  /* Только на телефоне оглавление встаёт над контентом */
+  .o-sg-layout { grid-template-columns: minmax(0, 1fr); }
+  .o-sg-aside { position: static; padding-top: 40px; }
+  .o-sg-aside .m-sg-toc__group { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
+  .m-sg-feed { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .m-sg-city, .m-sg-citylight, .m-sg-story, .m-sg-tote { max-width: 100%; }
 }
