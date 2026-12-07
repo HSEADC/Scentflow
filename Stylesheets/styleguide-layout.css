@@ -1,0 +1,152 @@
+/* Стили, которые нужны только странице стайлгайда.
+   Те же префиксы: a- атом, m- молекула, o- организм. Приставка sg — «стайлгайд». */
+
+/* ---------- Атомы стайлгайда ---------- */
+.a-sg-code {
+  display: inline-block; padding: 2px 8px;
+  background: var(--mist); color: var(--ink);
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.5; letter-spacing: 0;
+  text-transform: none; /* классы пишем как в коде, даже внутри капсовых подписей */
+}
+
+.a-sg-toast {
+  position: fixed; left: 50%; bottom: 32px; z-index: 10;
+  padding: 14px 22px; background: var(--ink); color: var(--white);
+  font-family: var(--font-mono); font-size: 14px; letter-spacing: .04em; text-transform: uppercase;
+  transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+}
+.a-sg-toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---------- Молекулы стайлгайда ---------- */
+.m-sg-toc { display: flex; flex-wrap: wrap; gap: 16px 40px; padding-top: 24px; }
+.m-sg-toc__link { color: var(--gray); }
+.m-sg-toc__link:hover,
+.m-sg-toc__link.is-active { color: var(--ink); }
+
+.m-sg-head { display: flex; align-items: baseline; gap: 24px; }
+.m-sg-head__num { color: var(--gray); }
+
+/* Образец компонента + подпись с классом */
+.m-sg-specimen { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.m-sg-specimen__caption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--gray); }
+.m-sg-specimen--wide { width: 100%; }
+.m-sg-specimen--wide > :first-child { width: 100%; }
+
+.m-sg-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 64px; }
+.m-sg-row--center { align-items: center; }
+
+/* Логотип в рамке */
+.m-sg-logo {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  min-height: 320px; padding: 40px 40px 32px; background: var(--bg);
+}
+.m-sg-logo--wide { flex: 2 1 560px; }
+.m-sg-logo--narrow { flex: 1 1 280px; }
+.m-sg-logo__mark { display: flex; align-items: center; flex: 1; }
+.m-sg-logo--wide .m-sg-logo__mark { justify-content: center; }
+
+/* Образец цвета */
+.m-sg-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+.m-sg-swatch {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+  min-height: 260px; padding: 24px; text-align: left; color: var(--ink);
+}
+.m-sg-swatch--base { min-height: 160px; }
+.m-sg-swatch--light-text { color: var(--white); }
+.m-sg-swatch--line { box-shadow: inset 0 0 0 1px #DEDDE3; }
+.m-sg-swatch__name { font-size: var(--fs-card); font-weight: 500; line-height: 1.25; }
+.m-sg-swatch__hex { font-size: var(--fs-caption); line-height: 1.3; }
+.m-sg-swatch--lime { background: var(--lime); }
+.m-sg-swatch--pink { background: var(--pink); }
+.m-sg-swatch--green { background: var(--green); }
+.m-sg-swatch--lilac { background: var(--lilac); }
+.m-sg-swatch--ink { background: var(--ink); }
+.m-sg-swatch--gray { background: var(--gray); }
+.m-sg-swatch--mist { background: var(--mist); }
+.m-sg-swatch--bg { background: var(--bg); }
+
+/* Пропорция цветов 60/25/15 */
+.m-sg-bar { display: grid; grid-template-columns: 60fr 25fr 15fr; }
+.m-sg-bar__part { padding: 16px 20px; }
+.m-sg-bar__part--bg { background: var(--bg); }
+.m-sg-bar__part--ink { background: var(--ink); color: var(--white); }
+.m-sg-bar__part--pink { background: var(--pink); color: var(--white); }
+
+/* Строка типографики */
+.m-sg-type { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 48px; padding: 12px 0; }
+.m-sg-type__info { color: var(--gray); }
+
+/* ---------- Организмы стайлгайда ---------- */
+.o-sg-intro { display: flex; flex-direction: column; gap: 28px; padding-top: 120px; }
+.o-sg-intro__lead { max-width: 1100px; }
+
+.o-sg-section {
+  display: flex; flex-direction: column; gap: 48px;
+  padding: 80px var(--card-pad) 88px;
+  background: var(--white); scroll-margin-top: 24px;
+}
+.o-sg-section__note { max-width: 900px; }
+.o-sg-section + .o-sg-section { margin-top: 24px; }
+
+/* ---------- Уровни UDF ---------- */
+.a-sg-level {
+  display: inline-flex; align-items: center; padding: 6px 12px;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.3;
+  letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+}
+.a-sg-level--base { background: var(--mist); }
+.a-sg-level--lime { background: var(--lime); }
+.a-sg-level--pink { background: var(--pink); }
+.a-sg-level--green { background: var(--green); }
+.a-sg-level--lilac { background: var(--lilac); }
+.a-sg-level--ink { background: var(--ink); color: var(--white); }
+
+.m-sg-head { flex-wrap: wrap; }
+
+.m-sg-toc { flex-direction: column; flex-wrap: nowrap; gap: 12px; }
+.m-sg-toc__group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 40px; }
+.m-sg-toc__label { min-width: 72px; color: var(--ink); }
+
+/* Схема шаблона */
+.m-sg-template { display: grid; gap: 8px; max-width: 1100px; padding: 24px; background: var(--bg); }
+.a-sg-slot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 20px; background: var(--white); border: 1.5px dashed #C9C8CF;
+}
+.a-sg-slot--frame { background: transparent; border-color: var(--ink); }
+.a-sg-slot--section { border-color: var(--lilac); }
+.m-sg-template__inner { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Ссылки на страницы */
+.m-sg-pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.m-sg-page-link {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  min-height: 200px; padding: 32px; background: var(--bg);
+}
+.m-sg-page-link:hover { background: var(--mist); }
+
+/* ---------- Подача: оглавление слева, контент справа ---------- */
+.t-page--sg { background: var(--white); }
+
+.o-sg-layout {
+  display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+  column-gap: 40px; align-items: start;
+}
+
+.o-sg-aside { position: sticky; top: 32px; padding-top: 120px; }
+.o-sg-aside .m-sg-toc { padding-top: 0; gap: 32px; }
+.o-sg-aside .m-sg-toc__group { flex-direction: column; align-items: flex-start; gap: 12px; }
+.o-sg-aside .m-sg-toc__label { color: var(--gray); }
+.o-sg-aside .m-sg-toc__link { font-size: 24px; line-height: 1.2; color: var(--ink); }
+.o-sg-aside .m-sg-toc__link:hover,
+.o-sg-aside .m-sg-toc__link.is-active { color: var(--pink); }
+
+.o-sg-content { min-width: 0; padding-bottom: 40px; }
+.o-sg-content .t-section--loose { padding-top: 120px; }
+
+/* Разделы без подложек — как страницы брендбука */
+.o-sg-section { padding: 0; background: transparent; gap: 40px; }
+.o-sg-section + .o-sg-section { margin-top: 160px; }
+.o-sg-section .m-sg-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+.o-sg-section__note { max-width: 620px; color: var(--ink); }
+.m-sg-specimen__caption { color: var(--gray); }

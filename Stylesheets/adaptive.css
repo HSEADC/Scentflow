@@ -1,0 +1,42 @@
+/* Медиазапросы: от больших экранов к маленьким */
+
+@media (max-width: 1440px) {
+  .o-header { padding: 32px var(--page-pad) 0; }
+  .a-logo__img { width: 200px; }
+  .o-idea { min-height: 760px; }
+}
+
+@media (max-width: 1100px) {
+  :root { --page-pad: 24px; --section-gap: 48px; }
+  .o-feature { grid-template-columns: 1fr; }
+  .o-feature__cover { min-height: 360px; }
+  .o-feature__body { padding: 32px; }
+  .o-cards, .o-collections { grid-template-columns: repeat(2, 1fr); }
+  .m-sg-swatches { grid-template-columns: repeat(2, 1fr); }
+  .m-sg-type { grid-template-columns: 1fr; gap: 8px; }
+  .o-cta { flex-direction: column; align-items: flex-start; }
+  .o-sg-layout { grid-template-columns: 1fr; }
+  .o-sg-aside { position: static; padding-top: 48px; }
+  .o-sg-aside .m-sg-toc__group { flex-direction: row; flex-wrap: wrap; gap: 8px 24px; }
+  .o-sg-aside .m-sg-toc__link { font-size: 18px; }
+  .o-sg-content .t-section--loose { padding-top: 64px; }
+  .o-sg-section + .o-sg-section { margin-top: 96px; }
+}
+
+@media (max-width: 760px) {
+  :root { --page-pad: 16px; --fs-body: 18px; }
+  .o-header { flex-wrap: wrap; row-gap: 20px; }
+  .a-logo__img { width: 150px; }
+  .m-nav { order: 3; width: 100%; justify-content: space-between; gap: 16px; }
+  .a-button--l { padding: 16px; }
+  .o-hero { min-height: 80vh; padding-top: 64px; }
+  .a-rubric { font-size: 20px; min-height: 48px; min-width: 48px; }
+  .o-cards, .o-collections { grid-template-columns: 1fr; }
+  .o-idea { min-height: 0; gap: 32px; }
+  .o-footer { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .m-footer-nav { gap: 16px 24px; }
+  .a-tag, .a-param { font-size: 16px; }
+  .m-sg-swatches { grid-template-columns: 1fr; }
+  .m-sg-bar { grid-template-columns: 1fr; }
+  .m-sg-pages { grid-template-columns: 1fr; }
+}

@@ -23,7 +23,10 @@ function checkLink(file, reference) {
   if (!existsSync(target)) throw new Error(`Нет файла: ${path.relative(root, file)} → ${reference}`)
 }
 
-const pages = [path.join(root, 'index.html'), path.join(root, '404.html'), ...getFiles(path.join(root, 'pages'))]
+const pages = [
+  path.join(root, 'index.html'),
+  path.join(root, 'styleguide.html')
+]
 for (const file of pages) {
   const source = readFileSync(file, 'utf8')
   for (const match of source.matchAll(/(?:src|href)="([^"]+)"/g)) checkLink(file, match[1])

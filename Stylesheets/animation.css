@@ -1,0 +1,46 @@
+/* Анимации и переходы */
+
+.a-button,
+.a-nav-link,
+.a-footer-link,
+.a-tab,
+.m-sg-toc__link,
+.m-section-head__link { transition: background-color .2s ease, color .2s ease, opacity .2s ease; }
+
+.a-button:hover { opacity: .88; }
+
+.a-nav-link::after { transition: transform .3s ease; }
+
+.m-card,
+.m-collection__cover { transition: transform .35s ease, box-shadow .35s ease; }
+.m-card:hover,
+.m-collection:hover .m-collection__cover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(20, 20, 23, .1); }
+
+.a-cover__img { transition: transform .5s ease; }
+.m-card:hover .a-cover__img,
+.m-collection:hover .a-cover__img,
+.o-feature:hover .a-cover__img { transform: scale(1.04) rotate(-2deg); }
+
+.a-rubric { transition: transform .25s ease; }
+.a-rubric:hover { transform: translateY(-4px); }
+
+.m-sg-swatch { transition: transform .25s ease; }
+.m-sg-swatch:hover { transform: translateY(-4px); }
+
+.a-sg-toast { transition: transform .3s ease, opacity .3s ease; }
+
+.o-hero__brand { animation: fade-up .8s ease both; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
