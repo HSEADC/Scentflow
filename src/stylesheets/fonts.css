@@ -1,0 +1,12 @@
+/* AI: Codex, перенос макетов ПШИК в код, README #1 */
+@font-face {
+  font-family: Dela;
+  src: url('../fonts/dela.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: Golos;
+  src: url('../fonts/golos.ttf');
+  font-weight: 400 900;
+  font-display: swap;
+}

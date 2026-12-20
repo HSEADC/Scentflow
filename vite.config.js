@@ -1,22 +1,43 @@
+/* AI: Codex, адаптация структуры Vite и проверок, README #2 */
 import { fileURLToPath } from 'node:url'
-import path from 'node:path'
+import { resolve, relative, sep } from 'node:path'
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { pages } from './scripts/pages.mjs'
 
-const root = path.dirname(fileURLToPath(import.meta.url))
-const siteBase = process.env.VITE_BASE || '/'
+const root = fileURLToPath(new URL('./src/', import.meta.url))
+const outDir = resolve(root, '../docs')
+
+function pageChunksPlugin() {
+  return {
+    name: 'page-chunks',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        const file = relative(root, ctx.filename).split(sep).join('/')
+        const chunks = pages[file]
+        if (!chunks) return html
+        return {
+          html,
+          tags: chunks.map((src) => ({
+            tag: 'script',
+            attrs: { type: 'module', src },
+            injectTo: 'body',
+          })),
+        }
+      },
+    },
+  }
+}
 
 export default defineConfig({
   root,
-  base: siteBase,
-  plugins: [react()],
+  base: process.env.VITE_BASE || './',
+  plugins: [pageChunksPlugin()],
   build: {
+    outDir,
+    emptyOutDir: true,
     rollupOptions: {
-      input: [
-        path.join(root, 'index.html'),
-        path.join(root, 'styleguide.html')
-      ]
-    }
+      input: Object.keys(pages).map((file) => resolve(root, file)),
+    },
   },
-  server: { open: true, port: 5173, strictPort: true }
 })

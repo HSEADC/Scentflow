@@ -1,0 +1,380 @@
+/* AI: Codex, перенос макетов ПШИК в код, README #1 */
+@media (max-width: 950px) {
+  nav {
+    gap: 1.6vw;
+    font-size: 14px;
+  }
+  .story span,
+  .product span,
+  .meta,
+  .byline,
+  footer {
+    font-size: 14px;
+  }
+  .steps p {
+    font-size: 14px;
+  }
+  .product span {
+    line-height: 1.05;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --pad: 5vw;
+  }
+  header {
+    min-height: 68px;
+    gap: 12px;
+  }
+  .toggle {
+    display: block;
+    order: 3;
+    font-size: 14px;
+  }
+  header .btn {
+    font-size: 10px;
+    padding: 13px 10px;
+    margin-left: auto;
+  }
+  header .logo {
+    font-size: 22px;
+  }
+  nav {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    background: var(--paper);
+    display: none;
+    align-items: flex-start;
+    padding: 20px 5vw 36px;
+    font-size: 22px;
+    gap: 16px;
+  }
+  .toggle[aria-expanded='true'] + nav {
+    display: flex;
+    flex-direction: column;
+  }
+  section,
+  footer {
+    padding-block: 11vw;
+  }
+  .hero,
+  .manual .hero {
+    height: auto;
+    padding-top: 8vw;
+  }
+  .hero h1,
+  .manual .hero h1 {
+    font-size: 14.5vw;
+  }
+  .hero em {
+    font-size: 13vw;
+  }
+  .hero:before {
+    left: 7%;
+    width: 104vw;
+    height: 85vw;
+    top: 36vw;
+  }
+  .hero > img {
+    position: relative;
+    width: 62vw;
+    margin: -4vw auto 1vw;
+    right: auto;
+  }
+  .hero p,
+  .intro p,
+  .lead p,
+  .detail p,
+  .pairs p,
+  .manual p,
+  .collection p {
+    width: auto;
+    font-size: 18px;
+    margin: 6vw 0;
+  }
+  .hero .btn {
+    font-size: 13px;
+  }
+  .ticker {
+    overflow: auto;
+    gap: 5vw;
+    padding: 16px 5vw;
+    font-size: 16px;
+  }
+  .ticker a:after {
+    display: none !important;
+  }
+  h2,
+  .intro h2,
+  .related h2,
+  .saved h1 {
+    font-size: 8vw;
+  }
+  h3,
+  .story h3,
+  .steps h3,
+  .copy h3 {
+    font-size: 20px;
+  }
+  .stories,
+  .cards,
+  .copy aside,
+  .detail,
+  .cover {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .story,
+  .story:first-child {
+    padding: 16px;
+    border-radius: 14px;
+    min-height: 170px;
+    gap: 16px;
+  }
+  .story:first-child {
+    min-height: 370px;
+  }
+  .story:first-child img {
+    top: -12px;
+    width: 64%;
+    height: 60%;
+  }
+  .story:first-child h3 {
+    font-size: 28px;
+  }
+  .story b {
+    font-size: 15px;
+  }
+  .story img {
+    right: 2vw;
+  }
+  .intro,
+  .pairs article,
+  .pairs article:nth-child(even),
+  .photo,
+  .media {
+    display: block;
+  }
+  .product,
+  .pairs .product {
+    width: 100%;
+    height: 108vw;
+    max-height: 570px;
+    padding: 6vw;
+    border-radius: 18px;
+  }
+  .product h3,
+  .pairs .product h3,
+  .product:has(.second-bottle) h3 {
+    font-size: 9vw;
+  }
+  .product span {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .product b {
+    width: 44px;
+    font-size: 24px;
+    bottom: 5vw;
+    right: 4vw;
+  }
+  .steps {
+    padding-block: 15vw;
+  }
+  .steps a {
+    padding: 6vw;
+  }
+  .steps b,
+  .number {
+    width: 90px;
+    height: 80px;
+    font-size: 24px;
+  }
+  .steps h3 {
+    margin: 14px 0;
+  }
+  .steps p {
+    font-size: 16px;
+  }
+  #idea {
+    padding: 16vw 6vw;
+  }
+  #idea h2,
+  .newsletter h2 {
+    font-size: 6vw;
+  }
+  #idea b {
+    margin-top: 8vw;
+    padding: 12px;
+  }
+  footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  footer > div:first-child,
+  footer small {
+    grid-column: 1/-1;
+  }
+  footer strong {
+    margin-top: 8vw;
+  }
+  .paper {
+    border-radius: 20px;
+  }
+  .cover,
+  .detail {
+    padding: 6vw;
+  }
+  .cover h1,
+  .guide .cover h1,
+  .detail h1 {
+    font-size: 9vw;
+  }
+  .guide .cover h2,
+  .copy h2,
+  .pairs h2 {
+    font-size: 7vw;
+  }
+  .cover figure,
+  .detail figure,
+  .skin .cover figure {
+    height: 70vw;
+  }
+  .cover figure img {
+    max-height: 95%;
+    object-fit: contain;
+  }
+  .meta {
+    flex-wrap: wrap;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .copy {
+    width: 88%;
+    padding: 7vw 0;
+  }
+  .copy aside {
+    padding: 20px;
+  }
+  .copy figure img {
+    max-height: 65vw;
+  }
+  dl {
+    grid-template-columns: 1fr;
+  }
+  dd {
+    font-size: 20px;
+  }
+  .collection {
+    height: auto;
+    padding-top: 7vw;
+  }
+  .collection h1 {
+    font-size: 15vw;
+    margin-top: 6vw;
+  }
+  .collection:before {
+    inset: 26% -10% auto 13%;
+    height: 82vw;
+  }
+  .collection img {
+    position: relative;
+    width: 57%;
+    margin: -8vw auto 0;
+    left: auto;
+  }
+  .collection p {
+    position: static;
+    margin-bottom: 0;
+  }
+  .pairs article > div {
+    padding-top: 24px;
+  }
+  .manual .hero:before {
+    top: 29vw;
+  }
+  .swatches {
+    display: block;
+  }
+  .swatches div {
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    padding: 18px;
+  }
+  .swatches i {
+    margin: 0;
+  }
+  .scheme {
+    padding: 12px;
+    gap: 8px;
+  }
+  .scheme i {
+    height: 28vw;
+  }
+  .photo img {
+    width: 63%;
+    margin: auto;
+  }
+  .photo:before {
+    inset: auto 10% 5% 10%;
+    height: 67vw;
+  }
+  .media b {
+    display: block;
+    font-size: 11vw;
+    padding: 10vw;
+    margin-bottom: 6vw;
+  }
+  .controls {
+    font-size: 13px;
+  }
+  .controls button {
+    padding: 0 5px;
+  }
+}
+@media (min-width: 761px) {
+  .manual .hero h1 {
+    font-size: 8.5vw;
+  }
+  .hero:before {
+    left: 54%;
+    top: 9vw;
+  }
+  .story:first-child img {
+    width: 58%;
+    top: -2vw;
+  }
+  .product:has(.second-bottle) h3 {
+    font-size: 2.55vw;
+  }
+}
+@media (max-width: 760px) {
+  .collection:before {
+    top: 39%;
+    height: 68vw;
+  }
+  .collection img {
+    margin: 0 auto 6vw;
+  }
+  .manual .hero h1 {
+    font-size: 13vw;
+  }
+  .manual .steps {
+    padding-block: 12vw;
+  }
+  .story:first-child img {
+    width: 58%;
+  }
+  .photo img {
+    max-width: 230px;
+  }
+}
+@media (min-width:761px) and (max-width:1000px){
+  .story span,.product span{font-size:12px}
+  .story h3{font-size:1.75vw}
+  .product span{width:85%}
+}

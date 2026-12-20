@@ -1,0 +1,22 @@
+- src/
+  - index.html
+  - styleguide.html
+  - pages/
+    - articles/
+      - rain.html
+      - guide.html
+      - skin.html
+    - collection.html
+    - focus.html
+    - quiet.html
+    - spark.html
+    - second.html
+    - saved.html
+    - presentation.html
+  - stylesheets/
+  - javascripts/
+  - images/
+  - fonts/
+  - ai/
+- scripts/
+- docs/

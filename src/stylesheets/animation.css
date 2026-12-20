@@ -1,0 +1,35 @@
+/* AI: Codex, перенос макетов ПШИК в код, README #1 */
+@media (hover: hover) {
+  .story img,
+  .product img,
+  .btn {
+    transition:
+      transform 0.24s ease,
+      background 0.24s,
+      color 0.24s;
+  }
+  .story:hover img,
+  .product:hover img {
+    transform: scale(1.055);
+  }
+  .btn:hover,
+  .save:hover {
+    background: var(--ink);
+    color: var(--pink);
+    outline: 1px solid var(--pink);
+  }
+  .ticker a:hover,
+  footer a:hover,
+  nav a:hover {
+    text-decoration: underline;
+  }
+}
+.btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

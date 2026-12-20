@@ -1,0 +1,440 @@
+/* AI: Codex, перенос макетов ПШИК в код, README #1 */
+.paper {
+  margin: 0 2.78vw;
+  background: #fbfaf5;
+  border-radius: 2.5vw;
+  overflow: hidden;
+}
+.cover,
+.detail {
+  background: var(--accent);
+  padding: 4vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  align-items: center;
+}
+.cover h1,
+.detail h1,
+.pairs h2,
+.copy h2,
+.related h2,
+.saved h1 {
+  text-transform: none;
+}
+.cover h1 {
+  font-size: 5.1vw;
+}
+.meta,
+.byline {
+  grid-column: span 2;
+  font-size: 1.15vw;
+}
+.meta {
+  justify-content: flex-start;
+}
+.meta span,
+.detail span,
+.save {
+  padding: 0.52em 1em;
+  background: var(--paper);
+  border-radius: 1em;
+  font-size: 1em;
+}
+.byline {
+  border-top: 1px solid #17171766;
+  padding-top: 1.5vw;
+}
+.cover figure,
+.detail figure {
+  position: relative;
+  isolation: isolate;
+  border-radius: 2vw;
+  display: grid;
+  place-items: center;
+  min-height: 35vw;
+}
+.cover figure:before {
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+}
+.cover figure img {
+  width: 86%;
+}
+.rain .cover figure {
+  grid-column: 2;
+  grid-row: 2/4;
+}
+.lead p,
+.detail p,
+.pairs p,
+.manual p {
+  font-size: 1.9vw;
+}
+.guide .cover h1 {
+  grid-column: span 2;
+  font-size: 7vw;
+  text-transform: uppercase;
+}
+.guide .cover figure,
+.detail figure {
+  background: var(--paper);
+}
+.guide .cover h2 {
+  font-size: 4vw;
+  text-transform: none;
+  margin-bottom: 4vw;
+}
+.skin .cover figure {
+  grid-column: 1;
+  grid-row: 2/4;
+  background: var(--ink);
+  height: 45vw;
+}
+.skin .cover figure:before {
+  background: var(--accent);
+  height: 78%;
+}
+.copy {
+  max-width: 1040px;
+  width: 78%;
+  margin: auto;
+  padding: 3vw 0 7vw;
+  font-size: clamp(18px, 1.65vw, 26px);
+  line-height: 1.57;
+}
+.copy aside {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  gap: 1.5em;
+  padding: 2vw;
+  background: var(--accent);
+  border-radius: 1em;
+  font-size: 0.81em;
+  margin-bottom: 3em;
+}
+.copy p {
+  margin-block: 1em;
+}
+.copy aside p {
+  margin: 0;
+}
+.copy h2,
+.related h2 {
+  font-size: 3.4vw;
+  margin: 1.35em 0 0.6em;
+}
+.copy figure {
+  background: var(--ink);
+  border-radius: 1em;
+  padding: 1.5em;
+}
+.copy figure img {
+  max-height: 34vw;
+  margin: auto;
+}
+.number {
+  display: grid;
+  place-items: center;
+  width: 9vw;
+  height: 8vw;
+  background: var(--accent);
+  mask: var(--star);
+  margin-top: 3em;
+  font-size: 2.5vw;
+}
+.number + h2 {
+  margin-top: 0.4em;
+}
+.related {
+  padding-top: 2vw;
+}
+.save[aria-pressed='true'] {
+  color: var(--lime);
+  background: var(--ink);
+}
+.collection {
+  background: var(--pink);
+  height: 35vw;
+  padding-top: 3vw;
+}
+.collection h1 {
+  font-size: 8.5vw;
+  line-height: 0.95;
+  margin-top: 1vw;
+}
+.collection:before {
+  inset: 2% 20% 4% 43%;
+  background: var(--ink);
+}
+.collection img {
+  position: absolute;
+  width: 29%;
+  left: 49%;
+  top: -4%;
+}
+.collection p {
+  position: absolute;
+  right: 3%;
+  top: 48%;
+  width: 18%;
+}
+.pairs article,
+.photo,
+.media {
+  display: flex;
+  align-items: center;
+  gap: 5vw;
+}
+.pairs article + article {
+  margin-top: 4vw;
+}
+.pairs article:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.pairs article > div {
+  flex: 1;
+}
+.pairs h2 {
+  font-size: 3.5vw;
+  margin: 1.6vw 0;
+}
+.pairs p {
+  max-width: 36em;
+}
+.pairs .product {
+  width: 25vw;
+  height: 34vw;
+}
+.pairs .product h3 {
+  font-size: 3vw;
+}
+.detail figure {
+  height: 51vw;
+}
+.detail figure img {
+  max-height: 85%;
+  max-width: 85%;
+}
+.detail h1 {
+  font-size: 7.6vw;
+  margin: 4vw 0 2vw;
+}
+.detail p {
+  margin-bottom: 3vw;
+}
+.second-bottle {
+  width: 90%;
+  aspect-ratio: 1.15;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  mask: var(--star);
+  position: relative;
+  isolation: isolate;
+}
+.second-bottle:before {
+  inset: 14%;
+  background: var(--orange);
+}
+.second-bottle i {
+  position: relative;
+  width: 24%;
+  height: 32%;
+  border-radius: 16%;
+  border: 2px solid;
+  background: var(--paper);
+  top: 6%;
+}
+.second-bottle i:before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: 32%;
+  width: 36%;
+  height: 30%;
+  background: var(--ink);
+}
+.product .second-bottle {
+  width: 100%;
+}
+.product:has(.second-bottle) h3 {
+  font-size: 2.9vw;
+}
+dl div {
+  border-top: 1px solid;
+  padding-block: 1em;
+}
+dd {
+  font: 400 1.65vw var(--display);
+}
+.manual section:is(:nth-child(2), :nth-child(8), :nth-child(10)) {
+  background: white;
+}
+.manual section:nth-child(4) {
+  background: var(--ink);
+  color: white;
+}
+.manual section:nth-child(4) h2 + h2 {
+  color: var(--lime);
+  margin-top: 6vw;
+  font-size: 7.5vw;
+}
+.manual section:nth-child(9) {
+  background: var(--lime);
+}
+.manual p {
+  margin-block: 2vw;
+  max-width: 44em;
+}
+.manual .hero {
+  height: 48vw;
+}
+.manual .hero h1 {
+  font-size: 10vw;
+}
+.marks {
+  grid-template-columns: 1fr 1fr;
+}
+.marks .logo {
+  font-size: 7vw;
+  padding: 4vw;
+}
+.marks .logo:after {
+  right: 7%;
+  top: 20%;
+}
+.marks .logo + .logo {
+  background: var(--ink);
+  color: var(--lime);
+}
+.swatches {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+}
+.swatches div {
+  padding: 1.6vw;
+  font: 400 1.6vw var(--display);
+}
+.swatches i {
+  display: block;
+  width: 8vw;
+  height: 7vw;
+  margin: 4vw auto;
+  mask: var(--star);
+  background: var(--ink);
+}
+.scheme {
+  display: flex;
+  background: var(--ink);
+  padding: 1vw;
+  flex-wrap: wrap;
+  color: white;
+}
+.scheme i {
+  height: 10vw;
+  background: var(--blue);
+  flex: 1;
+}
+.scheme i:nth-child(even) {
+  background: var(--lime);
+}
+.scheme b {
+  width: 100%;
+}
+.photo {
+  background: var(--blue);
+}
+.photo:before {
+  inset: 5% 2% 5% 57%;
+  background: var(--ink);
+}
+.photo img {
+  width: 34%;
+}
+.media b {
+  font-size: 6vw;
+  padding: 3vw;
+  background: var(--pink);
+}
+.media .logo {
+  background: white;
+  padding: 2vw 5vw;
+  font-size: 4vw;
+}
+.media .logo:after {
+  right: 6%;
+  top: 10%;
+}
+.manual .cards {
+  margin-top: 3vw;
+}
+.saved a {
+  display: block;
+  border-bottom: 1px solid;
+  padding: 1em 0;
+}
+.deck {
+  color: white;
+  background: var(--ink);
+}
+.deck main {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 64px;
+}
+.slides figure,
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.controls {
+  padding: 0 4vw;
+  font-size: 16px;
+}
+.controls button {
+  font-size: 32px;
+  padding: 0 12px;
+}
+[hidden] {
+  display: none !important;
+}
+details {
+  border-block-start: 1px solid;
+  padding-block: 1em;
+}
+summary {
+  font: 400 1em var(--display);
+  cursor: pointer;
+}
+.story.pink img {
+  background: var(--ink);
+  mask: var(--star);
+}
+.manual .steps h2 {
+  text-align: left;
+}
+.saved a {
+  font: 400 1.15em var(--display);
+}
+.saved a:hover {
+  background: var(--accent, var(--orange));
+}
+.links {
+  padding: 6vmin;
+  display: grid;
+  align-content: center;
+  gap: 7vmin;
+  color: var(--lime);
+}
+.links h1 { font-size: 8vmin; color: white; }
+.links div {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4vmin;
+  font-size: clamp(14px, 3vmin, 42px);
+}
+.links a:nth-child(even) { color:var(--blue) }
+.links a:hover { text-decoration: underline }
