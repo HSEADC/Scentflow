@@ -26,6 +26,7 @@ function checkLink(file, reference) {
 const pages = [
   path.join(root, 'index.html'),
   path.join(root, 'guide.html'),
+  path.join(root, 'styleguide-pshik.html'),
   path.join(root, 'styleguide.html')
 ]
 for (const file of pages) {

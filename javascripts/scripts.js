@@ -1,5 +1,6 @@
 /* ПШИК: появление блоков, карусель коллекции, перетаскивание галереи трендов,
-   проверка формы подписки; на странице гайда — «Сохранить» и «Поделиться».
+   проверка формы подписки; на странице гайда — «Сохранить» и «Поделиться»;
+   в гиде по стилю — копирование цветов и масштаб превью обложки.
    Каждый блок работает, только если его разметка есть на странице. */
 (function () {
   'use strict';
@@ -180,5 +181,44 @@
         showNote(data.url);
       }
     });
+  }
+
+  /* ---------- Гид по стилю: клик по цвету копирует HEX ---------- */
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    var label = button.querySelector('[data-copy-label]');
+    var value = button.dataset.copy;
+    var timer;
+    button.setAttribute('aria-label', 'Скопировать цвет ' + value);
+    button.addEventListener('click', function () {
+      var done = function (text) {
+        if (!label) return;
+        label.textContent = text;
+        button.classList.remove('is-copied');
+        void button.offsetWidth; /* перезапуск анимации */
+        button.classList.add('is-copied');
+        clearTimeout(timer);
+        timer = setTimeout(function () { label.textContent = value; button.classList.remove('is-copied'); }, 1400);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(value).then(function () { done('Скопировано'); }, function () { done(value); });
+      } else {
+        done(value);
+      }
+    });
+  });
+
+  /* ---------- Гид по стилю: превью обложки = настоящая обложка 1280px в масштабе ---------- */
+  var previews = document.querySelectorAll('[data-cover-preview]');
+  if (previews.length) {
+    var fit = function (preview) { preview.style.setProperty('--k', preview.clientWidth / 1280); };
+    if ('ResizeObserver' in window) {
+      var previewObserver = new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) { fit(entry.target); });
+      });
+      previews.forEach(function (preview) { previewObserver.observe(preview); });
+    } else {
+      previews.forEach(fit);
+      window.addEventListener('resize', function () { previews.forEach(fit); });
+    }
   }
 })();

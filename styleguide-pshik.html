@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гид по стилю — ПШИК</title>
+  <meta name="description" content="Гид по стилю ПШИК: логотип, цвета рубрик, типографика, сетка, графика, фотография, голос редакции, UI kit и носители.">
+  <link rel="icon" href="images/pshik/splash-pink.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="Stylesheets/style.css">
+</head>
+<!-- Шаблон t-page, гид по стилю: обложка → 11 разделов t-sg-section.
+     Каждый раздел = шапка m-sg-head (заголовок + номер) + вводный текст + образцы -->
+<body class="t-page">
+
+  <main>
+
+    <!-- 00 · Организм o-sg-hero = логотип + заголовок + лид + иллюстрация -->
+    <header class="o-sg-hero">
+      <div class="o-sg-hero__inner">
+        <a class="a-logo a-logo--lime o-sg-hero__logo" href="index.html" aria-label="ПШИК — на главную">
+          <img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt="">
+          <span class="a-logo__word">ПШИК</span>
+        </a>
+        <h1 class="o-sg-hero__title"><span class="o-sg-hero__accent">Гид</span> <br>по стилю</h1>
+        <p class="o-sg-hero__lead">ПШИК — медиа об ароматах. Рассказываем, чем пахнут знакомые места и как выбрать духи под настроение.</p>
+        <div class="o-sg-hero__art" aria-hidden="true">
+          <img class="o-sg-hero__splash" src="images/pshik/hero-splash.svg" width="690" height="605.51" alt="">
+          <img class="o-sg-hero__bottle" src="images/pshik/hero-bottle.svg" width="520" height="520" alt="">
+        </div>
+      </div>
+    </header>
+
+    <!-- 01 · Логотип -->
+    <section class="t-sg-section" aria-labelledby="sg-logo">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-logo">Логотип</h2>
+        <p class="m-sg-head__count">01 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <p class="t-sg-section__lead" data-reveal>Розовая звезда выглядывает из-за «К». Масштабируй знак целиком и оставляй вокруг него свободное поле высотой с букву «П».</p>
+      <ul class="m-sg-logos">
+        <li data-reveal>
+          <div class="m-sg-logos__box">
+            <span class="a-logo a-logo--xl" role="img" aria-label="Логотип ПШИК на белом">
+              <img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt="">
+              <span class="a-logo__word" aria-hidden="true">ПШИК</span>
+            </span>
+          </div>
+          <p class="m-sg-logos__note">Основной знак. Минимальная ширина — 104 px.</p>
+        </li>
+        <li data-reveal>
+          <div class="m-sg-logos__box m-sg-logos__box--dark">
+            <span class="a-logo a-logo--xl a-logo--lime" role="img" aria-label="Логотип ПШИК на чёрном">
+              <img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt="">
+              <span class="a-logo__word" aria-hidden="true">ПШИК</span>
+            </span>
+          </div>
+          <p class="m-sg-logos__note">На чёрном фоне буквы становятся лаймовыми.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 02 · Цвет рубрики: карточки-образцы, по клику копируют HEX -->
+    <section class="t-sg-section" aria-labelledby="sg-color">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-color">Цвет рубрики</h2>
+        <p class="m-sg-head__count">02 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <p class="t-sg-section__lead" data-reveal>По цвету читатель узнаёт рубрику ещё до заголовка. Повторяй его в меню, на обложке, в номерах разделов и в карточках «Читайте ещё».</p>
+      <ul class="m-swatches">
+        <li data-reveal><button class="m-swatch m-swatch--lime" type="button" data-copy="#D4FA38"><span class="m-swatch__name">Статьи</span><img class="m-swatch__splash" src="images/pshik/splash-black.svg" width="76" height="66.694" alt=""><span class="m-swatch__hex" data-copy-label>#D4FA38</span></button></li>
+        <li data-reveal><button class="m-swatch m-swatch--cyan" type="button" data-copy="#39D6FF"><span class="m-swatch__name">Гайды</span><img class="m-swatch__splash" src="images/pshik/splash-black.svg" width="76" height="66.694" alt=""><span class="m-swatch__hex" data-copy-label>#39D6FF</span></button></li>
+        <li data-reveal><button class="m-swatch m-swatch--lilac" type="button" data-copy="#AC83FF"><span class="m-swatch__name">Тренды</span><img class="m-swatch__splash" src="images/pshik/splash-black.svg" width="76" height="66.694" alt=""><span class="m-swatch__hex" data-copy-label>#AC83FF</span></button></li>
+        <li data-reveal><button class="m-swatch m-swatch--pink" type="button" data-copy="#F476BC"><span class="m-swatch__name">Подборки</span><img class="m-swatch__splash" src="images/pshik/splash-black.svg" width="76" height="66.694" alt=""><span class="m-swatch__hex" data-copy-label>#F476BC</span></button></li>
+        <li data-reveal><button class="m-swatch m-swatch--yellow" type="button" data-copy="#FFD43B"><span class="m-swatch__name">Ароматы</span><img class="m-swatch__splash" src="images/pshik/splash-black.svg" width="76" height="66.694" alt=""><span class="m-swatch__hex" data-copy-label>#FFD43B</span></button></li>
+      </ul>
+      <div class="t-sg-section__notes">
+        <p>Бумага <span class="u-gap">#FFFFFF</span> <span class="u-gap" aria-hidden="true">/</span> Текст <span class="u-gap">#171717</span></p>
+        <p>В иллюстрациях цвета можно сочетать. На пёстром фоне оставляй подпись на однотонной плашке.</p>
+      </div>
+    </section>
+
+    <!-- 03 · Типографика: таблица «шрифт и роль — образец» -->
+    <section class="t-sg-section t-sg-section--dark" aria-labelledby="sg-type">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-type">Типографика</h2>
+        <p class="m-sg-head__count">03 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <dl class="m-type">
+        <div class="m-type__row" data-reveal>
+          <dt class="m-type__label">Dela Gothic One <span>Статья и гайд <span class="u-gap" aria-hidden="true">·</span> 55–61 px</span></dt>
+          <dd class="m-type__sample m-type__sample--display">Чем пахнет дождь?</dd>
+        </div>
+        <div class="m-type__row" data-reveal>
+          <dt class="m-type__label">Dela Gothic One <span>Раздел <span class="u-gap" aria-hidden="true">·</span> 36 / 44</span></dt>
+          <dd class="m-type__sample m-type__sample--section">Три слоя дождя</dd>
+        </div>
+        <div class="m-type__row" data-reveal>
+          <dt class="m-type__label">Golos Text <span>Вводный текст <span class="u-gap" aria-hidden="true">·</span> 23 / 28</span></dt>
+          <dd class="m-type__sample m-type__sample--lead">У мокрого асфальта, земли и воздуха после грозы разные запахи.</dd>
+        </div>
+        <div class="m-type__row" data-reveal>
+          <dt class="m-type__label">Inter <span>Текст статьи <span class="u-gap" aria-hidden="true">·</span> 21 / 32</span></dt>
+          <dd class="m-type__sample m-type__sample--body">Капли падают на землю и поднимают в воздух крошечные пузырьки. Так до нас доходит запах влажной почвы.</dd>
+        </div>
+        <div class="m-type__row" data-reveal>
+          <dt class="m-type__label">Golos Text <span>Подпись <span class="u-gap" aria-hidden="true">·</span> 14 / 18</span></dt>
+          <dd class="m-type__sample m-type__sample--caption">Наука запаха <span class="u-gap-xl" aria-hidden="true">/</span> 4 мин чтения</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 04 · Сетка и поля: 12 колонок и четыре ширины -->
+    <section class="t-sg-section t-sg-section--grid" aria-labelledby="sg-grid">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-grid">Сетка и поля</h2>
+        <p class="m-sg-head__count">04 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <p class="t-sg-section__lead" data-reveal>На экране шириной 1280 px используем 12 колонок по 79 px. Между колонками — 20 px, по краям — по 56 px.</p>
+      <ol class="m-columns" aria-label="12 колонок" data-reveal>
+        <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li>
+      </ol>
+      <ul class="m-widths" data-reveal>
+        <li class="m-widths__bar m-widths__bar--full">Обложка, бегущая строка и подвал <span class="u-gap" aria-hidden="true">/</span> 1280 px</li>
+        <li class="m-widths__bar m-widths__bar--cards">Карточки и галереи <span class="u-gap" aria-hidden="true">/</span> 1168 px</li>
+        <li class="m-widths__bar m-widths__bar--table">Таблицы и разделители <span class="u-gap" aria-hidden="true">/</span> 970 px</li>
+        <li class="m-widths__bar m-widths__bar--text">Текст для чтения <span class="u-gap" aria-hidden="true">/</span> 772 px</li>
+      </ul>
+    </section>
+
+    <!-- 05 · Композиция обложки: уменьшенная настоящая обложка + три правила -->
+    <section class="t-sg-section t-sg-section--dark" aria-labelledby="sg-cover">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-cover">Композиция обложки</h2>
+        <p class="m-sg-head__count">05 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <p class="t-sg-section__lead" data-reveal>Иллюстрация слева, заголовок и вводный текст справа. Внизу — автор и действия. Сверху скругляем углы на 32 px, нижний край оставляем прямым.</p>
+      <div class="o-sg-cover">
+        <!-- Та же o-cover, что на странице гайда, в масштабе. Скрипт подгоняет масштаб под ширину -->
+        <div class="m-cover-preview" data-cover-preview aria-hidden="true" inert data-reveal>
+          <div class="o-cover o-cover--lime">
+            <div class="o-cover__inner">
+              <ul class="m-meta">
+                <li class="m-meta__chip m-meta__chip--solid">Статьи / Истории</li>
+                <li>Наука запаха</li>
+                <li>25.09.26</li>
+                <li>4 мин чтения</li>
+              </ul>
+              <div class="o-cover__main">
+                <img class="o-cover__art" src="images/pshik/guide/more-cloud.svg" width="420" height="420" alt="">
+                <div class="o-cover__text">
+                  <p class="a-title a-title--cover">Чем пахнет <br>город после <br>дождя</p>
+                  <p class="o-cover__lead">У мокрого асфальта, земли и воздуха после грозы разные запахи. Разбираемся, как парфюмеры воспроизводят их во флаконе.</p>
+                  <ul class="m-tags">
+                    <li class="a-tag">Дождь</li>
+                    <li class="a-tag">Осень</li>
+                    <li class="a-tag">Спокойствие</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="m-byline">
+                <span class="m-byline__avatar"></span>
+                <p class="m-byline__author">
+                  <span class="m-byline__name">Вера Лисицына</span>
+                  <span class="m-byline__role">Автор ПШИК</span>
+                </p>
+                <span class="a-pill-button m-byline__save">
+                  <img src="images/pshik/guide/icon-bookmark.svg" width="11.5556" height="14.2222" alt="">
+                  <span>Сохранить</span>
+                </span>
+                <span class="a-pill-button a-pill-button--round">
+                  <img src="images/pshik/guide/icon-share.svg" width="16" height="16" alt="">
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ol class="m-rules">
+          <li class="m-rules__item" data-reveal>
+            <span class="m-rules__num" aria-hidden="true">01</span>
+            <h3 class="m-rules__title">Рубрика</h3>
+            <p class="m-rules__text">Верхнюю строку занимают тема, дата и время чтения.</p>
+          </li>
+          <li class="m-rules__item" data-reveal>
+            <span class="m-rules__num" aria-hidden="true">02</span>
+            <h3 class="m-rules__title">Заголовок</h3>
+            <p class="m-rules__text">Две или три строки. Перенос делаем между смысловыми группами.</p>
+          </li>
+          <li class="m-rules__item" data-reveal>
+            <span class="m-rules__num" aria-hidden="true">03</span>
+            <h3 class="m-rules__title">Теги</h3>
+            <p class="m-rules__text">Три короткие подсказки о теме материала. Ставим их сразу после текста.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 06 · Графика и паттерн -->
+    <section class="t-sg-section t-sg-section--pattern" aria-labelledby="sg-graphics">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-graphics">Графика и паттерн</h2>
+        <p class="m-sg-head__count">06 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <p class="t-sg-section__lead" data-reveal>Один предмет передаёт идею материала. Сохраняй чёрный контур, крупные силуэты и плоские заливки. Всплеск отмечает номер раздела или акцент в иллюстрации.</p>
+      <ul class="m-illustrations">
+        <li class="m-illustrations__card m-illustrations__card--lime" data-reveal>
+          <img class="m-illustrations__art" src="images/pshik/guide/more-cloud.svg" width="218" height="218" alt="Облако с глазом и каплями дождя — иллюстрация статьи">
+        </li>
+        <li class="m-illustrations__card m-illustrations__card--cyan" data-reveal>
+          <img class="m-illustrations__art" src="images/pshik/guide/cover-bottle.svg" width="218" height="218" alt="Флакон со звездой — иллюстрация гайда">
+        </li>
+        <li class="m-illustrations__card m-illustrations__card--lilac" data-reveal>
+          <span class="m-illustrations__art m-illustrations__art--print" role="img" aria-label="Отпечаток пальца с сердцем — иллюстрация трендов">
+            <span class="m-print">
+              <span class="m-print__box"><img src="images/pshik/guide/more-print.svg" width="104" height="137.5" alt=""></span>
+              <img class="m-print__sparkle m-print__sparkle--cyan" src="images/pshik/guide/more-sparkle-cyan.svg" width="34.55" height="36.78" alt="">
+              <img class="m-print__sparkle m-print__sparkle--dark" src="images/pshik/guide/more-sparkle-dark.svg" width="37.7" height="40.1" alt="">
+            </span>
+          </span>
+        </li>
+      </ul>
+      <p class="t-sg-section__note" data-reveal>Повторяй пять цветов в порядке рубрик. Полоса со звёздами отделяет рассылку от материалов.</p>
+      <div class="a-pattern a-pattern--move" role="presentation"></div>
+    </section>
+
+    <!-- 07 · Фотография и флакон -->
+    <section class="t-sg-section t-sg-section--yellow" aria-labelledby="sg-photo">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-photo">Фотография и флакон</h2>
+        <p class="m-sg-head__count">07 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <div class="o-sg-photo">
+        <div class="o-sg-photo__text" data-reveal>
+          <h3 class="o-sg-photo__title">Один аромат в кадре</h3>
+          <p>Покажи флакон целиком. Оставь место вокруг крышки и проследи, чтобы название на этикетке читалось.</p>
+          <p>Для обложки поставь флакон на чёрный всплеск. Для каталога используй белый фон и одинаковый масштаб соседних снимков.</p>
+        </div>
+        <div class="o-sg-photo__art" data-reveal>
+          <img class="o-sg-photo__splash" src="images/pshik/splash-black.svg" width="464" height="412.96" alt="">
+          <img class="o-sg-photo__bottle" src="images/pshik/guide/more-skin.png" width="386" height="386" alt="Флакон Skin от CLEAN Reserve на чёрном всплеске">
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Голос редакции -->
+    <section class="t-sg-section" aria-labelledby="sg-voice">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-voice">Голос редакции</h2>
+        <p class="m-sg-head__count">08 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <p class="t-sg-section__lead" data-reveal>Обращайся на «ты». Объясняй запах через знакомую ситуацию. Если нужен термин, сразу покажи, что он значит для читателя.</p>
+      <dl class="m-voice">
+        <div class="m-voice__row" data-reveal>
+          <dt>Термин</dt>
+          <dd class="m-voice__term">Умеренный шлейф</dd>
+        </div>
+        <div class="m-voice__row" data-reveal>
+          <dt>Как пишет ПШИК</dt>
+          <dd class="m-voice__quote">За соседним столиком аромат не заметят. А когда ты обнимешь друга, он почувствует запах сандала.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 09 · UI Kit: шапка, кнопка, форма, номер раздела, метки -->
+    <section class="t-sg-section t-sg-section--dark" aria-labelledby="sg-ui">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-ui">UI Kit</h2>
+        <p class="m-sg-head__count">09 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <p class="t-sg-section__lead" data-reveal>Цветная линия под пунктом меню повторяет цвет рубрики. Розовая кнопка ведёт к подбору, лаймовая в форме подписывает на рассылку.</p>
+      <div class="o-sg-ui__header" data-reveal>
+        <div class="o-header">
+          <a class="a-logo" href="index.html" aria-label="ПШИК — на главную">
+            <img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt="">
+            <span class="a-logo__word">ПШИК</span>
+          </a>
+          <nav class="m-nav" aria-label="Пример меню">
+            <a class="a-nav-link a-nav-link--lime" href="index.html#articles">Статьи</a>
+            <a class="a-nav-link a-nav-link--cyan" href="guide.html">Гайды</a>
+            <a class="a-nav-link a-nav-link--lilac" href="index.html#trends">Тренды</a>
+            <a class="a-nav-link a-nav-link--pink" href="index.html#pick">Подборки</a>
+            <a class="a-nav-link" href="index.html#about">Кто мы</a>
+          </nav>
+          <a class="a-button a-button--pink a-button--header" href="index.html#collection">Подобрать аромат →</a>
+        </div>
+      </div>
+      <div class="o-sg-ui__row">
+        <div data-reveal>
+          <p class="o-sg-ui__label">Подбор аромата</p>
+          <a class="a-button a-button--pink a-button--hero" href="index.html#collection">Найти свой аромат</a>
+        </div>
+        <div data-reveal>
+          <p class="o-sg-ui__label" id="sg-form-label">Форма подписки</p>
+          <form class="m-subscribe o-sg-ui__form" data-subscribe novalidate aria-labelledby="sg-form-label">
+            <label class="u-visually-hidden" for="sg-email">Ваш email</label>
+            <input class="m-subscribe__input" id="sg-email" name="email" type="email" placeholder="Ваш email" autocomplete="email" required>
+            <button class="a-button a-button--lime m-subscribe__button" type="submit">Подписаться</button>
+          </form>
+          <p class="o-subscribe__note o-sg-ui__note" data-subscribe-note aria-live="polite">Попробуй: форма проверяет адрес</p>
+        </div>
+      </div>
+      <div class="o-sg-ui__row o-sg-ui__row--line" data-reveal>
+        <div class="o-sg-ui__item">
+          <p class="o-sg-ui__label">Номер раздела</p>
+          <span class="m-step__num m-step__num--sm" aria-hidden="true"><img src="images/pshik/guide/step-splash.svg" width="90" height="80.1" alt="">01</span>
+        </div>
+        <div class="o-sg-ui__item">
+          <p class="o-sg-ui__label">Метка концентрации</p>
+          <span class="o-sg-ui__badges"><span class="a-badge">EDP</span><span class="a-badge">EDT</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Карточки и подборки: те же компоненты, что на главной и в гайде -->
+    <section class="t-sg-section" aria-labelledby="sg-cards">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-cards">Карточки и подборки</h2>
+        <p class="m-sg-head__count">10 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <p class="t-sg-section__lead" data-reveal>Карточка ведёт в рубрику своего цвета. У изображения и текста общая подложка со скруглением 44 px. Стрелка показывает, что материал можно открыть.</p>
+      <ul class="o-more__list o-sg-cards__more">
+        <li data-reveal>
+          <a class="m-more-card m-more-card--lime" href="index.html#articles">
+            <img class="m-more-card__art" src="images/pshik/guide/more-cloud.svg" width="183" height="183" alt="">
+            <span class="m-more-card__arrow" aria-hidden="true">↗</span>
+            <span class="m-more-card__title">Чем пахнет город <br>после дождя?</span>
+            <span class="m-more-card__tag">Статьи</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="m-more-card m-more-card--lilac" href="index.html#trends">
+            <span class="m-more-card__art m-print" aria-hidden="true">
+              <span class="m-print__box"><img src="images/pshik/guide/more-print.svg" width="104" height="137.5" alt=""></span>
+              <img class="m-print__sparkle m-print__sparkle--cyan" src="images/pshik/guide/more-sparkle-cyan.svg" width="34.55" height="36.78" alt="">
+              <img class="m-print__sparkle m-print__sparkle--dark" src="images/pshik/guide/more-sparkle-dark.svg" width="37.7" height="40.1" alt="">
+            </span>
+            <span class="m-more-card__arrow" aria-hidden="true">↗</span>
+            <span class="m-more-card__title">Почему в моде запах чистой кожи?</span>
+            <span class="m-more-card__tag">Тренды</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="m-more-card m-more-card--yellow" href="index.html#collection">
+            <img class="m-more-card__art" src="images/pshik/guide/more-skin.png" width="183" height="183" alt="">
+            <span class="m-more-card__arrow" aria-hidden="true">↗</span>
+            <span class="m-more-card__title">Second Skin. <br>CLEAN Reserve · Skin</span>
+            <span class="m-more-card__tag">Ароматы</span>
+          </a>
+        </li>
+      </ul>
+      <div class="o-pick o-sg-cards__pick" data-reveal>
+        <img class="o-pick__splash o-pick__splash--left" src="images/pshik/pick-splash-left.svg" width="420.883" height="369.346" alt="">
+        <img class="o-pick__splash o-pick__splash--right" src="images/pshik/pick-splash-right.svg" width="406.786" height="356.976" alt="">
+        <p class="a-title a-title--pick">Чем пахнет <br>тихое утро?</p>
+        <p class="o-pick__text">Три аромата для первой чашки чая, отдыха и прогулки.</p>
+        <a class="a-button a-button--dark a-button--pick" href="index.html#pick">Открыть подборку →</a>
+      </div>
+      <h3 class="a-title a-title--block o-sg-cards__title" data-reveal>Рекомендации ароматов</h3>
+      <ul class="o-picks__list">
+        <li class="m-product" data-reveal>
+          <div class="m-product__media">
+            <img class="m-product__photo" src="images/pshik/guide/rec-skin.jpg" width="142" height="142" alt="Флакон Skin, CLEAN Reserve">
+            <img class="m-product__splash" src="images/pshik/guide/rec-splash.svg" width="145.532" height="127.712" alt="">
+          </div>
+          <button class="m-product__save" type="button" aria-pressed="false" aria-label="Сохранить Skin" data-save>
+            <img src="images/pshik/guide/icon-bookmark.svg" width="12" height="14.6" alt="">
+          </button>
+          <h4 class="m-product__name"><a href="index.html#collection">Skin</a></h4>
+          <p class="m-product__brand">CLEAN Reserve</p>
+          <p class="m-product__info"><span class="a-badge">EDP</span>мягкий мускус</p>
+          <p class="m-product__foot">01 <span aria-hidden="true">/</span> Из гайда</p>
+        </li>
+        <li class="m-product" data-reveal>
+          <div class="m-product__media">
+            <img class="m-product__photo" src="images/pshik/guide/rec-rain.jpg" width="142" height="142" alt="Флакон When the Rain Stops, Maison Margiela">
+            <img class="m-product__splash" src="images/pshik/guide/rec-splash.svg" width="145.532" height="127.712" alt="">
+          </div>
+          <button class="m-product__save" type="button" aria-pressed="false" aria-label="Сохранить When the Rain Stops" data-save>
+            <img src="images/pshik/guide/icon-bookmark.svg" width="12" height="14.6" alt="">
+          </button>
+          <h4 class="m-product__name"><a href="index.html#collection">When the Rain Stops</a></h4>
+          <p class="m-product__brand">Maison Margiela</p>
+          <p class="m-product__info"><span class="a-badge">EDT</span>воздух после дождя</p>
+          <p class="m-product__foot">02 <span aria-hidden="true">/</span> Из гайда</p>
+        </li>
+        <li class="m-product" data-reveal>
+          <div class="m-product__media">
+            <img class="m-product__photo" src="images/pshik/guide/rec-sunday.jpg" width="142" height="142" alt="Флакон Lazy Sunday Morning, Maison Margiela">
+            <img class="m-product__splash" src="images/pshik/guide/rec-splash.svg" width="145.532" height="127.712" alt="">
+          </div>
+          <button class="m-product__save" type="button" aria-pressed="false" aria-label="Сохранить Lazy Sunday Morning" data-save>
+            <img src="images/pshik/guide/icon-bookmark.svg" width="12" height="14.6" alt="">
+          </button>
+          <h4 class="m-product__name"><a href="index.html#collection">Lazy Sunday Morning</a></h4>
+          <p class="m-product__brand">Maison Margiela</p>
+          <p class="m-product__info"><span class="a-badge">EDT</span>свежее бельё</p>
+          <p class="m-product__foot">03 <span aria-hidden="true">/</span> Из гайда</p>
+        </li>
+        <li class="m-product" data-reveal>
+          <div class="m-product__media">
+            <img class="m-product__photo" src="images/pshik/guide/rec-neroli.jpg" width="142" height="142" alt="Флакон Neroli Portofino, Tom Ford">
+            <img class="m-product__splash" src="images/pshik/guide/rec-splash.svg" width="145.532" height="127.712" alt="">
+          </div>
+          <button class="m-product__save" type="button" aria-pressed="false" aria-label="Сохранить Neroli Portofino" data-save>
+            <img src="images/pshik/guide/icon-bookmark.svg" width="12" height="14.6" alt="">
+          </button>
+          <h4 class="m-product__name"><a href="index.html#collection">Neroli Portofino</a></h4>
+          <p class="m-product__brand">Tom Ford</p>
+          <p class="m-product__info"><span class="a-badge">EDP</span>цитрусы и нероли</p>
+          <p class="m-product__foot">04 <span aria-hidden="true">/</span> Из гайда</p>
+        </li>
+      </ul>
+      <p class="t-sg-section__note" data-reveal>В рекомендациях используй чёрную карточку с белым полем для флакона. Жёлтая метка показывает концентрацию, звезда выделяет закладку.</p>
+    </section>
+
+    <!-- 11 · Носители: пост, афиша, блоттер -->
+    <section class="t-sg-section t-sg-section--dark t-sg-section--pattern" aria-labelledby="sg-media">
+      <div class="m-sg-head" data-reveal>
+        <h2 class="m-sg-head__title" id="sg-media">Носители</h2>
+        <p class="m-sg-head__count">11 <span aria-hidden="true">/</span> 11</p>
+      </div>
+      <p class="t-sg-section__lead" data-reveal>На обложке поста оставь рубрику и один образ. На афише дай больше места заголовку. На блоттере оставь свободный край для пробы аромата.</p>
+      <ul class="m-carriers">
+        <li class="m-carriers__item" data-reveal>
+          <div class="m-post">
+            <p class="m-post__rubric">Гайды</p>
+            <img class="m-post__art" src="images/pshik/guide/cover-bottle.svg" width="154" height="154" alt="">
+            <p class="m-post__title">Что значат буквы на флаконе?</p>
+          </div>
+          <p class="m-carriers__name">Пост</p>
+        </li>
+        <li class="m-carriers__item m-carriers__item--wide" data-reveal>
+          <div class="m-poster">
+            <span class="m-poster__logo"><span class="a-logo a-logo--poster" role="img" aria-label="ПШИК"><img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt=""><span class="a-logo__word" aria-hidden="true">ПШИК</span></span></span>
+            <p class="m-poster__title">Чем пахнет <br>тихое утро?</p>
+            <img class="m-poster__splash" src="images/pshik/hero-splash.svg" width="190" height="166.735" alt="">
+            <p class="m-poster__note">Подборка ПШИК</p>
+          </div>
+          <p class="m-carriers__name">Афиша</p>
+        </li>
+        <li class="m-carriers__item m-carriers__item--blotter" data-reveal>
+          <div class="m-blotter">
+            <span class="a-logo a-logo--blotter" role="img" aria-label="ПШИК"><img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt=""><span class="a-logo__word" aria-hidden="true">ПШИК</span></span>
+            <img class="m-blotter__splash" src="images/pshik/guide/rec-splash.svg" width="68" height="59.673" alt="">
+          </div>
+          <p class="m-carriers__name">Блоттер</p>
+        </li>
+      </ul>
+      <div class="a-pattern a-pattern--move" role="presentation"></div>
+    </section>
+
+  </main>
+
+  <script type="module" src="javascripts/scripts.js"></script>
+</body>
+</html>

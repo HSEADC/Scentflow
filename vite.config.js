@@ -15,6 +15,7 @@ export default defineConfig({
       input: [
         path.join(root, 'index.html'),
         path.join(root, 'guide.html'),
+        path.join(root, 'styleguide-pshik.html'),
         path.join(root, 'styleguide.html')
       ]
     }

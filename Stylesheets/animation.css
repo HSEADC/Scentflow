@@ -164,11 +164,79 @@
 .js .o-more__list [data-reveal]:nth-child(3) { transition-delay: .2s; }
 .js .o-picks__list [data-reveal]:nth-child(4) { transition-delay: .3s; }
 
+/* ---------- Гид по стилю ---------- */
+
+/* Обложка: звезда медленно вращается, флакон покачивается, текст выезжает */
+.o-sg-hero__splash { animation: spin 60s linear infinite; }
+.o-sg-hero__bottle { animation: pop-in .9s .15s cubic-bezier(.3, 1.4, .5, 1) both, float 6s 1.1s ease-in-out infinite; }
+.o-sg-hero__title,
+.o-sg-hero__lead,
+.o-sg-hero__logo { animation: fade-up .8s cubic-bezier(.2, .8, .2, 1) both; }
+.o-sg-hero__title { animation-delay: .08s; }
+.o-sg-hero__lead { animation-delay: .18s; }
+
+/* Логотип: звезда поворачивается при наведении на поле */
+.m-sg-logos__box .a-logo__splash { transition: transform .6s cubic-bezier(.3, 1.6, .5, 1); }
+.m-sg-logos__box:hover .a-logo__splash { transform: rotate(90deg) scale(1.12); }
+
+/* Цвета: карточка приподнимается, звезда крутится, по клику — «Скопировано» */
+.m-swatch { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), box-shadow .3s ease; }
+.m-swatch:hover { transform: translateY(-6px) rotate(-1.5deg); }
+.m-swatch:active { transform: scale(.96); }
+.m-swatch__splash { transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.m-swatch:hover .m-swatch__splash { transform: rotate(72deg) scale(1.1); }
+.m-swatch.is-copied .m-swatch__hex { animation: pop-in .35s cubic-bezier(.3, 1.4, .5, 1); }
+
+/* Типографика: образец чуть сдвигается вправо при наведении на строку */
+.m-type__sample { transition: transform .3s ease; }
+.m-type__row:hover .m-type__sample { transform: translateX(8px); }
+
+/* Сетка: колонки вырастают по очереди, полосы раскрываются от центра */
+.m-columns li { transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); transform-origin: bottom; }
+.js .m-columns:not(.is-visible) li { transform: scaleY(0); }
+.m-widths__bar { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.js .m-widths:not(.is-visible) .m-widths__bar { transform: scaleX(.2); }
+.m-widths__bar:nth-child(2) { transition-delay: .1s; }
+.m-widths__bar:nth-child(3) { transition-delay: .2s; }
+.m-widths__bar:nth-child(4) { transition-delay: .3s; }
+
+/* Правила обложки и карточки графики появляются по очереди */
+.js .m-rules [data-reveal]:nth-child(2),
+.js .m-illustrations [data-reveal]:nth-child(2),
+.js .m-swatches [data-reveal]:nth-child(2),
+.js .m-carriers [data-reveal]:nth-child(2) { transition-delay: .1s; }
+.js .m-rules [data-reveal]:nth-child(3),
+.js .m-illustrations [data-reveal]:nth-child(3),
+.js .m-swatches [data-reveal]:nth-child(3),
+.js .m-carriers [data-reveal]:nth-child(3) { transition-delay: .2s; }
+.js .m-swatches [data-reveal]:nth-child(4) { transition-delay: .3s; }
+.js .m-swatches [data-reveal]:nth-child(5) { transition-delay: .4s; }
+
+/* Графика: иллюстрация подпрыгивает при наведении */
+.m-illustrations__art { transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+.m-illustrations__card:hover .m-illustrations__art { transform: translateY(-8px) rotate(-4deg) scale(1.04); }
+
+/* Паттерн-разделитель медленно едет */
+.a-pattern--move { background-position: 0 center; animation: pattern-move 60s linear infinite; }
+
+/* Фотография: всплеск вращается, флакон дышит */
+.o-sg-photo__splash { animation: spin 50s linear infinite; }
+.o-sg-photo__bottle { animation: float 6s ease-in-out infinite; }
+
+/* Носители */
+.m-post__art { transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+.m-post:hover .m-post__art { transform: rotate(-8deg) scale(1.06); }
+.m-poster__splash { animation: spin 24s linear infinite; }
+.m-blotter { transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); transform-origin: left center; }
+.m-blotter:hover { transform: rotate(-3deg); }
+.m-blotter__splash { animation: twinkle 2.4s ease-in-out infinite; }
+
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.75); opacity: .6; } }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(-2deg); } }
 @keyframes breathe { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.04) rotate(3deg); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pattern-move { to { background-position: -1280px center; } }
 @keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
 @keyframes pop-in { from { opacity: 0; transform: scale(.85) rotate(-6deg); } to { opacity: 1; transform: none; } }
