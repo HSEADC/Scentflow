@@ -1,27 +1,146 @@
-/* Главная BEzNot: подсветка пункта меню по разделу, который сейчас на экране. */
+/* Главная ПШИК: появление блоков, карусель коллекции,
+   перетаскивание галереи трендов и проверка формы подписки. */
 (function () {
   'use strict';
 
-  var links = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
-  if (!links.length || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
 
-  function setActive(id) {
-    links.forEach(function (link) {
-      var on = link.getAttribute('data-nav') === id;
-      link.classList.toggle('a-nav-link--active', on);
-      if (on) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+  /* ---------- Появление блоков при прокрутке ---------- */
+  var reveals = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Карусель «Коллекция вайбов» ----------
+     У каждого флакона слот от -2 до 2, 0 — по центру.
+     Шаг вперёд сдвигает все слоты на один влево по кругу. */
+  var carousel = document.querySelector('[data-carousel]');
+  if (carousel) {
+    var bottles = Array.prototype.slice.call(carousel.querySelectorAll('[data-slot]'));
+    var total = bottles.length;
+    var half = Math.floor(total / 2);
+    var nameEl = carousel.querySelector('[data-carousel-name]');
+    var countEl = carousel.querySelector('[data-carousel-count]');
+    var notesEl = carousel.querySelector('[data-carousel-notes]');
+    var textEl = carousel.querySelector('[data-carousel-text]');
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var current = bottles.findIndex(function (b) { return b.dataset.slot === '0'; });
+    var first = current; /* счёт «01 из 05» начинается с флакона, стоящего в центре при загрузке */
+    var timer;
+
+    var render = function () {
+      bottles.forEach(function (bottle, i) {
+        var slot = ((i - current + total + half) % total) - half;
+        bottle.dataset.slot = String(slot);
+        bottle.setAttribute('aria-hidden', slot === 0 ? 'false' : 'true');
+      });
+      var active = bottles[current];
+      carousel.classList.add('is-switching');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        nameEl.textContent = active.dataset.name;
+        notesEl.textContent = active.dataset.notes;
+        textEl.textContent = active.dataset.text;
+        countEl.textContent = pad(((current - first + total) % total) + 1) + ' из ' + pad(total);
+        carousel.classList.remove('is-switching');
+      }, 250);
+    };
+
+    var go = function (step) {
+      current = (current + step + total) % total;
+      render();
+    };
+
+    carousel.querySelector('[data-carousel-prev]').addEventListener('click', function () { go(-1); });
+    carousel.querySelector('[data-carousel-next]').addEventListener('click', function () { go(1); });
+    carousel.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    });
+    /* Клик по боковому флакону делает его центральным */
+    bottles.forEach(function (bottle, i) {
+      bottle.addEventListener('click', function () {
+        if (i !== current) { current = i; render(); }
+      });
+    });
+    /* Свайп на телефоне */
+    var startX = null;
+    carousel.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    carousel.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      startX = null;
     });
   }
 
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) setActive(entry.target.id);
+  /* ---------- Галерея трендов: можно тянуть мышью ---------- */
+  var gallery = document.querySelector('.o-trends');
+  if (gallery) {
+    var dragStart = 0;
+    var scrollStart = 0;
+    var moved = false;
+    var down = false;
+    gallery.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = false;
+      dragStart = e.clientX; scrollStart = gallery.scrollLeft;
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - dragStart;
+      if (!moved && Math.abs(dx) > 5) { moved = true; gallery.classList.add('is-dragging'); }
+      if (moved) gallery.scrollLeft = scrollStart - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false;
+      gallery.classList.remove('is-dragging');
+    });
+    /* После перетаскивания клик не должен открывать карточку */
+    gallery.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); moved = false; }
+    }, true);
+    gallery.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  }
 
-  links.forEach(function (link) {
-    var section = document.getElementById(link.getAttribute('data-nav'));
-    if (section) observer.observe(section);
-  });
+  /* ---------- Подписка ----------
+     Бэкенда пока нет: проверяем адрес и показываем ответ на месте. */
+  var form = document.querySelector('[data-subscribe]');
+  if (form) {
+    var note = document.querySelector('[data-subscribe-note]');
+    var input = form.querySelector('input[type="email"]');
+    var defaultNote = note.textContent;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      form.classList.remove('is-invalid');
+      note.classList.remove('is-error', 'is-success');
+      if (!input.value.trim() || !input.checkValidity()) {
+        void form.offsetWidth; /* перезапуск анимации покачивания */
+        form.classList.add('is-invalid');
+        note.classList.add('is-error');
+        note.textContent = 'Проверь адрес — кажется, в нём опечатка';
+        input.focus();
+        return;
+      }
+      note.classList.add('is-success');
+      note.textContent = 'Готово! Первый пшик прилетит в понедельник';
+      form.reset();
+    });
+    input.addEventListener('input', function () {
+      if (!note.classList.contains('is-error')) return;
+      form.classList.remove('is-invalid');
+      note.classList.remove('is-error');
+      note.textContent = defaultNote;
+    });
+  }
 })();

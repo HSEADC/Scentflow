@@ -1,40 +1,123 @@
-/* Анимации и переходы */
+/* Анимации и переходы ПШИК.
+   Простые и короткие: появление при прокрутке, наведение, вращение всплесков,
+   бегущая строка и покачивание флаконов. При «уменьшить движение» всё выключается. */
+
+/* ---------- Наведение ---------- */
 
 .a-button,
-.a-nav-link,
-.a-footer-link,
-.a-tab,
-.m-sg-toc__link,
-.m-section-head__link { transition: background-color .2s ease, color .2s ease, opacity .2s ease; }
+.a-round-button { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.a-button:hover,
+.a-round-button:hover { transform: translateY(-3px); box-shadow: 0 8px 0 rgba(23, 23, 23, .18); }
+.a-button:active,
+.a-round-button:active { transform: translateY(1px) scale(.97); box-shadow: none; }
+.a-button--dark:hover,
+.a-round-button:hover { box-shadow: 0 8px 0 var(--lime); }
 
-.a-button:hover { opacity: .88; }
+.a-nav-link::after { transform: scaleX(1); transition: transform .3s ease; }
+.a-nav-link:hover::after { transform: scaleX(.4); }
+.a-nav-link:not([class*="--"])::after { background: var(--ink); transform: scaleX(0); }
+.a-nav-link:not([class*="--"]):hover::after { transform: scaleX(1); }
 
-.a-nav-link::after { transition: transform .3s ease; }
+.a-logo__splash { transition: transform .6s cubic-bezier(.3, 1.6, .5, 1); }
+.a-logo:hover .a-logo__splash { transform: rotate(90deg) scale(1.15); }
 
-.m-card,
-.m-collection__cover { transition: transform .35s ease, box-shadow .35s ease; }
-.m-card:hover,
-.m-collection:hover .m-collection__cover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(20, 20, 23, .1); }
+.a-footer-link { transition: color .2s ease; }
+.a-footer-link:hover { color: var(--lime); }
 
-.a-cover__img { transition: transform .5s ease; }
-.m-card:hover .a-cover__img,
-.m-collection:hover .a-cover__img,
-.o-feature:hover .a-cover__img { transform: scale(1.04) rotate(-2deg); }
+/* Карточки разделов: подпрыгивают, стрелка улетает вверх-вправо, всплеск крутится */
+.m-tile { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.m-tile:hover { transform: translateY(-8px) rotate(-1deg); }
+.m-tile__arrow,
+.m-tile__splash { transition: transform .45s ease; }
+.m-tile:hover .m-tile__arrow { transform: translate(4px, -4px); }
+.m-tile:hover .m-tile__splash { transform: rotate(45deg) scale(1.1); }
 
-.a-rubric { transition: transform .25s ease; }
-.a-rubric:hover { transform: translateY(-4px); }
+/* Статьи и тренды: картинка слегка увеличивается */
+.m-article__img,
+.m-trend__art,
+.m-trend__part--print,
+.m-trend__part--glasses { transition: transform .5s ease; }
+.m-article:hover .m-article__img,
+.m-trend:hover .m-trend__art { transform: scale(1.05); }
+.m-trend:hover .m-trend__part--print { transform: rotate(18deg) scale(1.05); }
+.m-trend:hover .m-trend__part--glasses { transform: rotate(-5deg) scale(1.05); }
+.m-trend__tag { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.m-trend:hover .m-trend__tag { transform: rotate(2deg) scale(1.05); }
+.m-article__title,
+.m-trend__title,
+.m-teaser__title { transition: color .2s ease; }
+.m-article:hover .m-article__title,
+.m-trend:hover .m-trend__title,
+.m-teaser:hover .m-teaser__title { color: #6c6c6c; }
 
-.m-sg-swatch { transition: transform .25s ease; }
-.m-sg-swatch:hover { transform: translateY(-4px); }
+.m-teaser__icon { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.m-teaser:hover .m-teaser__icon { transform: rotate(-8deg) scale(1.08); }
 
-.a-sg-toast { transition: transform .3s ease, opacity .3s ease; }
+/* Флаконы концентраций раскачиваются по очереди при наведении на блок гайда */
+.m-concentrations__bottle img { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.o-guide:hover .m-concentrations__bottle img { transform: rotate(0deg) translateY(-8px); }
+.o-guide:hover .m-concentrations__item--edp img { transition-delay: .06s; }
+.o-guide:hover .m-concentrations__item--parfum img { transition-delay: .12s; }
 
-.o-hero__brand { animation: fade-up .8s ease both; }
+/* ---------- Постоянные анимации ---------- */
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
-}
+/* Медленное вращение всплесков */
+.a-spin { animation: spin 24s linear infinite; }
+
+/* Мерцание блёсток */
+.a-twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+.a-twinkle:nth-of-type(2n) { animation-delay: -1.2s; }
+
+/* Обложка: флакон парит, всплеск дышит */
+.o-hero__bottle { animation: float 5s ease-in-out infinite; transform-origin: 50% 60%; }
+.o-hero__splash { animation: breathe 7s ease-in-out infinite; transform-origin: 40% 45%; }
+
+/* Бегущая строка: два одинаковых списка, сдвиг ровно на половину дорожки */
+.o-ticker__track { animation: marquee 22s linear infinite; }
+.o-ticker:hover .o-ticker__track { animation-play-state: paused; }
+
+/* Подвал: обе половины всплеска крутятся синхронно, поэтому стык не виден */
+.o-footer__splash { animation: spin 40s linear infinite; transform-origin: 49.8% 49.9%; }
+
+/* Карусель: флаконы плавно переезжают между слотами */
+.m-bottle { transition: left .55s cubic-bezier(.6, 0, .25, 1), top .55s cubic-bezier(.6, 0, .25, 1), width .55s cubic-bezier(.6, 0, .25, 1), opacity .55s ease; }
+.m-bottle[data-slot="0"] img { animation: float 5s ease-in-out infinite; }
+.o-carousel__name,
+.o-carousel__notes,
+.o-carousel__text { transition: opacity .25s ease, transform .25s ease; }
+.o-carousel.is-switching .o-carousel__name,
+.o-carousel.is-switching .o-carousel__notes,
+.o-carousel.is-switching .o-carousel__text { opacity: 0; transform: translateY(10px); }
+
+/* Ошибка в форме подписки: короткое покачивание */
+.m-subscribe.is-invalid { animation: shake .4s ease; }
+
+/* ---------- Появление при прокрутке ----------
+   Класс .js ставит скрипт, поэтому без JS всё сразу видно. */
+.js [data-reveal] { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+.js .o-about__tiles [data-reveal]:nth-child(2),
+.js .o-articles [data-reveal]:nth-child(2),
+.js .o-trends [data-reveal]:nth-child(2) { transition-delay: .1s; }
+.js .o-about__tiles [data-reveal]:nth-child(3),
+.js .o-articles [data-reveal]:nth-child(3),
+.js .o-trends [data-reveal]:nth-child(3) { transition-delay: .2s; }
+.js .o-trends [data-reveal]:nth-child(4) { transition-delay: .3s; }
+/* Карточки сами двигаются при наведении — после появления возвращаем их переход */
+.js .m-tile[data-reveal].is-visible { transition: opacity .7s ease, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+
+/* Обложка появляется сразу при загрузке */
+.o-hero__text { animation: fade-up .8s cubic-bezier(.2, .8, .2, 1) both; }
+.o-hero__art { animation: pop-in .9s .15s cubic-bezier(.3, 1.4, .5, 1) both; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.75); opacity: .6; } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(-2deg); } }
+@keyframes breathe { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.04) rotate(3deg); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.85) rotate(-6deg); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -43,4 +126,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+  .js [data-reveal] { opacity: 1; transform: none; }
 }

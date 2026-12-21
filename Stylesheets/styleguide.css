@@ -1,9 +1,10 @@
-/* Точка входа стайлгайда: только подключения.
-   Общие файлы те же, что у главной, плюс styleguide-layout.css. */
+/* Точка входа стайлгайда BEzNot: только подключения.
+   У стайлгайда свои копии базовых стилей, чтобы главная (ПШИК)
+   и стайлгайд не ломали друг друга. Общий у них только reset.css. */
 @import url("reset.css");
-@import url("fonts.css");
-@import url("layout.css");
+@import url("styleguide-fonts.css");
+@import url("styleguide-base.css");
 @import url("styleguide-layout.css");
 @import url("styleguide-system.css");
-@import url("animation.css");
-@import url("adaptive.css");
+@import url("styleguide-animation.css");
+@import url("styleguide-adaptive.css");

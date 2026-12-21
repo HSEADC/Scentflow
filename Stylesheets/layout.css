@@ -1,302 +1,490 @@
-/* BEzNot — общие стили сайта.
-   Классы названы по атомарному дизайну (UDF-схема проекта):
-     a-  атом        — неделимая деталь: кнопка, ссылка, плашка, тег
-     m-  молекула    — группа атомов: меню, набор тегов, карточка
-     o-  организм    — обёртка, целая часть страницы: шапка, подвал, блок
-     t-  шаблон      — каркас страницы: контейнер, секция
-   Анимации — в animation.css, медиазапросы — в adaptive.css. */
+/* Раскладка и компоненты главной ПШИК.
+   Неймингом — UDF: t- шаблоны, o- организмы, m- молекулы, a- атомы.
+   Размеры сняты с макета шириной 1280px: поля 56px, контент 1168px. */
 
-/* =========================================================
-   Токены
-   ========================================================= */
+/* ---------- Переменные ---------- */
+
 :root {
-  /* Акценты: по цвету на рубрику */
-  --lime: #E8FF19;     /* подборки, метка «Тема недели» */
-  --pink: #FF2E87;     /* статьи, главная кнопка */
-  --green: #2BF04A;    /* тренды */
-  --lilac: #F599F0;    /* гайды */
+  --ink: #171717;
+  --ink-2: #151515;
+  --white: #fff;
+  --paper: #f5f4ef;
+  --muted: #9a9891;
+  --line: #575757;
 
-  /* База */
-  --ink: #141417;      /* текст, тёмная кнопка */
-  --gray: #787880;     /* мета, вторичный текст */
-  --mist: #EFEEF1;     /* фон тегов */
-  --bg: #F3F2F5;       /* фон страницы */
-  --white: #FFFFFF;    /* карточки */
+  --lime: #d4fa38;
+  --cyan: #39d6ff;
+  --lilac: #ac83ff;
+  --pink: #f476bc;
+  --yellow: #ffd43b;
 
-  /* Шрифты */
-  --font: "Geist", system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
-  --font-chip: "Onest", "Geist", sans-serif;
+  --font-display: "Dela Gothic One", "Arial Black", sans-serif;
+  --font-ui: "Golos Text", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Inter", "Helvetica Neue", Arial, sans-serif;
 
-  /* Кегли: макет 1920, дальше плавно уменьшаем */
-  --fs-manifest: clamp(44px, 4.6vw, 88px);
-  --fs-h1: clamp(40px, 3.35vw, 64px);
-  --fs-h2: clamp(32px, 2.9vw, 56px);
-  --fs-section: clamp(28px, 2.3vw, 44px);
-  --fs-card: clamp(20px, 1.25vw, 24px);
-  --fs-nav: clamp(18px, 1.48vw, 28px);
-  --fs-body: 20px;
-  --fs-caption: 16px;
-  --fs-mono: 15px;
-
-  /* Сетка и отступы */
-  --page-pad: 40px;
-  --gap: 16px;
-  --section-gap: 64px;
-  --card-pad: clamp(32px, 4.6vw, 88px);
-  --shadow: 0 16px 48px rgba(20, 20, 23, .06);
+  --page-max: 1280px;
+  --page-pad: 56px;
+  --section-gap: 80px;
+  --section-gap-tight: 56px;
 }
 
-/* =========================================================
-   База
-   ========================================================= */
+/* ---------- Шаблоны ---------- */
+
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 
-body {
-  background: var(--bg);
+.t-page {
+  background: var(--white);
   color: var(--ink);
-  font-family: var(--font);
-  font-size: var(--fs-body);
-  line-height: 1.5; /* reset.css ставит 1 — возвращаем читаемый интерлиньяж */
+  font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; }
-button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
-strong { font-weight: 500; }
+:where(.t-page) img { display: block; max-width: none; }
+:where(.t-page) a { color: inherit; text-decoration: none; }
+:where(.t-page) button,
+:where(.t-page) input { font: inherit; color: inherit; }
+
+.t-container {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+
+.t-section { padding-top: var(--section-gap); }
+#trends,
+#pick { padding-top: var(--section-gap-tight); }
 
 .u-visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 
-/* =========================================================
-   АТОМЫ (a-)
-   ========================================================= */
+/* ---------- Атомы ---------- */
 
-/* --- Логотип --- */
-.a-logo { display: inline-block; line-height: 0; }
-.a-logo__img { width: 246px; height: auto; }
-.a-logo--small .a-logo__img { width: 150px; }
-.a-logo--big .a-logo__img { width: clamp(280px, 27.5vw, 529px); }
-
-/* --- Заголовки и текст --- */
-.a-title { font-weight: 500; letter-spacing: -.03em; color: var(--ink); }
-.a-title--manifest { font-size: var(--fs-manifest); line-height: 1.08; }
-.a-title--h1 { font-size: var(--fs-h1); line-height: 1.05; }
-.a-title--h2 { font-size: var(--fs-h2); line-height: 1.1; }
-.a-title--section { font-size: var(--fs-section); line-height: 1.2; letter-spacing: -.02em; }
-.a-title--card { font-size: var(--fs-card); line-height: 1.25; letter-spacing: -.01em; }
-.a-title__muted { color: var(--gray); }
-
-.a-text { font-size: var(--fs-body); line-height: 1.5; }
-.a-text--nav { font-size: var(--fs-nav); line-height: 1; }
-.a-text--muted { color: var(--gray); }
-
-.a-meta { font-size: var(--fs-caption); line-height: 1.3; color: var(--gray); }
-
-.a-mono {
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  line-height: 1.5;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+/* a-logo: слово ПШИК + розовый всплеск за буквой К */
+.a-logo { position: relative; display: inline-flex; align-items: center; }
+.a-logo__word {
+  position: relative; z-index: 1;
+  font-family: var(--font-display); font-size: 36px; line-height: 52px; color: var(--ink);
 }
+.a-logo__splash { position: absolute; left: 96.7px; top: -6.7px; z-index: 0; }
 
-/* --- Кнопка: углы прямые --- */
-.a-button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  font-weight: 500; color: var(--white); white-space: nowrap;
-}
-.a-button--accent { background: var(--pink); }
-.a-button--dark { background: var(--ink); }
-.a-button--l { font-size: var(--fs-nav); line-height: 1; padding: 22px 20px; }
-.a-button--m { font-size: 20px; line-height: 1.3; padding: 16px 28px; }
-
-/* --- Ссылки --- */
+/* a-nav-link: пункт меню с цветной полоской рубрики */
 .a-nav-link {
-  position: relative; display: inline-block; padding-bottom: 8px;
-  font-size: var(--fs-nav); line-height: 1;
+  position: relative;
+  font-family: var(--font-ui); font-weight: 500; font-size: 16px; line-height: 19px;
 }
 .a-nav-link::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
-  background: var(--pink); transform: scaleX(0); transform-origin: left;
+  content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 5px;
+  background: var(--rubric, transparent); transform-origin: left;
 }
-.a-nav-link--active::after,
-.a-nav-link:hover::after { transform: scaleX(1); }
+.a-nav-link--lime { --rubric: var(--lime); }
+.a-nav-link--cyan { --rubric: var(--cyan); }
+.a-nav-link--lilac { --rubric: var(--lilac); }
+.a-nav-link--pink { --rubric: var(--pink); }
 
-.a-footer-link { font-size: 18px; line-height: 1.3; color: var(--gray); }
-.a-footer-link:hover { color: var(--ink); }
-.a-footer-link--accent { color: var(--ink); }
-
-/* --- Плашка рубрики --- */
-.a-rubric {
+/* a-button: кнопка-плашка. Размер и шрифт задаёт модификатор */
+.a-button {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 61px; min-height: 60px; padding: 10px 15px;
-  font-size: 28px; line-height: 1; color: var(--ink);
+  border: 0; cursor: pointer; white-space: nowrap; text-align: center;
 }
-.a-rubric--lime { background: var(--lime); }
-.a-rubric--pink { background: var(--pink); }
-.a-rubric--green { background: var(--green); }
-.a-rubric--lilac { background: var(--lilac); }
+.a-button--pink { background: var(--pink); color: var(--ink); }
+.a-button--dark { background: var(--ink); color: var(--white); }
+.a-button--lime { background: var(--lime); color: var(--ink); }
 
-/* --- Тег состояния --- */
-.a-tag {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 22px 12px 16px; background: var(--mist);
-  font-size: 20px; font-weight: 500; line-height: 1.3; white-space: nowrap;
+.a-button--header {
+  padding: 15px 24px; border-radius: 24px;
+  font-weight: 600; font-size: 16px; line-height: 19px;
 }
-.a-tag__dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.a-tag__dot--ink { background: var(--ink); }
-.a-tag__dot--lilac { background: var(--lilac); }
-.a-tag__dot--green { background: var(--green); }
-.a-tag__dot--pink { background: var(--pink); }
-.a-tag__dot--lime { background: var(--lime); }
-.a-tag--dark { background: var(--ink); color: var(--white); padding: 12px 22px; }
-
-/* --- Плашка параметра аромата --- */
-.a-param {
-  display: inline-flex; align-items: center; padding: 16px 22px;
-  font-family: var(--font-chip); font-size: 22px; font-weight: 500; line-height: 1.06; color: var(--ink);
+.a-button--hero {
+  min-width: 250px; padding: 18px 22px; border-radius: 20px;
+  font-weight: 700; font-size: 14px; line-height: 21px; text-transform: uppercase;
 }
-.a-param--lime { background: var(--lime); }
-.a-param--pink { background: var(--pink); }
-.a-param--green { background: var(--green); }
-.a-param--lilac { background: var(--lilac); }
-
-/* --- Плашка-иконка --- */
-.a-icon-chip { display: inline-flex; align-items: center; justify-content: center; width: 55px; height: 55px; }
-.a-icon-chip--green { background: var(--green); }
-.a-icon-chip--pink { background: var(--pink); }
-.a-icon-chip__img { width: 27px; height: 27px; background: var(--white); }
-
-/* --- Метка «Тема недели»: единственное скругление --- */
-.a-label {
-  display: inline-flex; align-items: center; padding: 13px 25px; border-radius: 999px;
-  background: var(--lime); font-size: var(--fs-nav); line-height: 1;
+.a-button--guide {
+  width: 236px; height: 52.44px; border-radius: 21px;
+  font-family: var(--font-display); font-size: 14.86px; line-height: 1.1;
+}
+.a-button--pick {
+  width: 271.86px; height: 60.41px; border-radius: 24.17px;
+  font-family: var(--font-display); font-size: 17.12px; line-height: 1.1;
 }
 
-/* --- Аватар --- */
-.a-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--lilac); flex: none; }
-
-/* --- Нота: размер круга = интенсивность --- */
-.a-note { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; }
-.a-note__circle {
-  --size: 236px;
+/* a-round-button: круглая кнопка-стрелка карусели */
+.a-round-button {
   display: flex; align-items: center; justify-content: center;
-  width: var(--size); height: var(--size); border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, var(--lime) 0%, #DDE8B4 70%, #D8D7D2 100%);
-  overflow: hidden;
+  width: 56px; height: 56px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--ink-2); color: #f7f6ef;
+  font-family: var(--font-text); font-size: 32px; line-height: 1;
 }
-.a-note__circle--s { --size: 150px; }
-.a-note__img { width: 82%; height: auto; }
-.a-note__name { font-size: var(--fs-caption); color: var(--gray); }
 
-/* --- Таб пирамиды --- */
-.a-tab { padding: 10px 14px; font-size: var(--fs-nav); line-height: 1; color: var(--gray); }
-.a-tab--active { background: var(--white); color: var(--ink); }
-
-/* --- Обложка карточки (цвет рубрики + флакон) --- */
-.a-cover { display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.a-cover--lime { background: var(--lime); }
-.a-cover--pink { background: var(--pink); }
-.a-cover--green { background: var(--green); }
-.a-cover--lilac { background: var(--lilac); }
-.a-cover__img { height: 86%; width: auto; object-fit: contain; mix-blend-mode: multiply; } /* убирает светлый фон у фото флаконов */
-
-/* =========================================================
-   МОЛЕКУЛЫ (m-) — группы атомов
-   ========================================================= */
-.m-nav { display: flex; align-items: flex-start; gap: clamp(32px, 5vw, 96px); }
-
-.m-rubrics { display: flex; gap: 18px; }
-
-.m-tags { display: flex; flex-wrap: wrap; gap: 10px; }
-
-.m-params { display: flex; flex-wrap: wrap; gap: 12px; }
-
-.m-author { display: flex; align-items: center; gap: 16px; }
-
-.m-pyramid { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-
-.m-footer-nav { display: flex; flex-wrap: wrap; gap: 40px; }
-
-.m-section-head {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
-  padding: 0 8px; margin-bottom: 24px;
+/* a-title: заголовки Dela Gothic One */
+.a-title {
+  font-family: var(--font-display); font-weight: 400;
+  letter-spacing: -0.04em; text-transform: uppercase; color: var(--ink-2);
 }
-.m-section-head__link { font-size: 20px; color: var(--gray); }
-.m-section-head__link:hover { color: var(--ink); }
+.a-title--brand { font-size: 62px; line-height: 73px; text-align: center; color: var(--ink); }
+.a-title--section { font-size: 53px; line-height: 1.1; }
+.a-title--guide { font-size: 49px; line-height: 60px; color: var(--ink); }
+.a-title--pick { font-size: 58.4px; line-height: 1.1; letter-spacing: 0; color: var(--ink); }
+.a-title--collection { font-size: 54px; line-height: 1.08; color: #000; }
+.a-title--subscribe { font-size: 66px; line-height: 74px; letter-spacing: 0; text-align: center; color: var(--white); }
 
-/* Карточка статьи */
-.m-card { display: flex; flex-direction: column; background: var(--white); box-shadow: var(--shadow); }
-.m-card__cover { aspect-ratio: 448 / 292; }
-.m-card__body { display: flex; flex-direction: column; gap: 8px; padding: 20px 12px 12px; }
+/* a-rubric: слово в бегущей строке, после него — белый всплеск */
+.a-rubric {
+  display: flex; align-items: center; gap: 27.23px;
+  font-family: var(--font-display); font-size: 27.23px; line-height: 39px;
+  text-transform: uppercase; white-space: nowrap;
+}
+.a-rubric::after {
+  content: ""; width: 29.17px; height: 25.6px; flex: none;
+  background: url("../images/pshik/splash-white.svg") center / contain no-repeat;
+}
+.a-rubric--lime { color: var(--lime); }
+.a-rubric--cyan { color: var(--cyan); }
+.a-rubric--lilac { color: var(--lilac); }
+.a-rubric--pink { color: var(--pink); }
+.a-rubric--yellow { color: var(--yellow); }
 
-/* Карточка подборки */
-.m-collection { display: flex; flex-direction: column; gap: 20px; }
-.m-collection__cover { aspect-ratio: 448 / 360; box-shadow: var(--shadow); }
-.m-collection__name { font-size: var(--fs-card); color: var(--gray); text-align: center; }
+/* a-pattern: полоса цветных всплесков */
+.a-pattern {
+  height: 58px;
+  background: var(--ink) url("../images/pshik/pattern-splashes.svg") center / auto 58px repeat-x;
+}
 
-/* =========================================================
-   ОРГАНИЗМЫ (o-) — обёртки, целые части страницы
-   ========================================================= */
+/* a-footer-link */
+.a-footer-link { font-weight: 500; font-size: 16px; line-height: 24px; color: var(--paper); }
+.a-footer-link--regular { font-weight: 400; }
+
+/* ---------- Шапка ---------- */
+
 .o-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  padding: 51px 75px 0;
+  display: flex; align-items: center;
+  max-width: var(--page-max); height: 96px; margin: 0 auto; padding: 0 var(--page-pad);
+  background: var(--white);
+}
+.m-nav { display: flex; gap: 34px; margin-left: auto; padding-bottom: 9px; }
+.o-header .a-button--header { margin-left: 91.5px; }
+
+/* ---------- 01 · Аромат по вайбу ---------- */
+
+.o-hero { position: relative; overflow: hidden; background: var(--ink); color: var(--white); }
+.o-hero__inner { position: relative; max-width: var(--page-max); height: 648px; margin: 0 auto; }
+.o-hero__text { position: relative; z-index: 2; padding: 170px 0 0 54px; }
+.o-hero__title {
+  max-width: 645px;
+  font-family: var(--font-display); font-size: 96.7px; line-height: 85.44px;
+  letter-spacing: -5.63px; text-transform: uppercase;
+}
+.o-hero__accent { display: block; color: var(--lime); }
+.o-hero__lead {
+  max-width: 525px; margin: 43px 0 0 4px;
+  font-weight: 500; font-size: 21px; line-height: 28px;
+}
+.o-hero .a-button--hero { margin: 27px 0 0 4px; }
+
+/* Иллюстрация: координаты в долях от ширины макета 1280 */
+.o-hero__art {
+  position: absolute; z-index: 1;
+  left: 53.125%; top: 39px; width: min(570px, 44.53vw); aspect-ratio: 1;
+}
+.o-hero__bottle { position: relative; width: 100%; height: auto; }
+.o-hero__splash { position: absolute; left: 0; top: 0.88%; width: 132.28%; height: auto; }
+
+/* ---------- Бегущая строка ---------- */
+
+.o-ticker { overflow: hidden; background: var(--ink); padding: 22px 0; }
+.o-ticker__track { display: flex; width: max-content; }
+.m-rubrics { display: flex; gap: 27.23px; padding-right: 27.23px; }
+.o-ticker .m-rubrics:first-child { padding-left: 37.4px; }
+
+/* ---------- 02 · Кто мы ---------- */
+
+.o-about { padding-top: 53px; text-align: center; }
+.o-about__lead {
+  max-width: 770px; margin: 21px auto 0;
+  font-family: var(--font-text); font-size: 23px; line-height: 30px;
+}
+.o-about__tiles {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+  margin-top: 42px; text-align: left;
 }
 
+/* m-tile: цветная карточка-раздел со стрелкой */
+.m-tile {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column;
+  min-height: 308px; padding: 20px 24px 32px; border-radius: 44px;
+  background: var(--tile); color: var(--ink);
+}
+.m-tile--yellow { --tile: var(--yellow); }
+.m-tile--lime { --tile: var(--lime); }
+.m-tile--cyan { --tile: var(--cyan); }
+.m-tile__splash { position: absolute; z-index: -1; right: -55px; top: -49.27px; }
+.m-tile__num { font-family: var(--font-text); font-size: 17px; line-height: 22px; color: var(--ink-2); }
+.m-tile__arrow {
+  position: absolute; right: 23px; top: 10px;
+  font-family: var(--font-text); font-size: 36px; line-height: 46px; color: var(--ink-2);
+}
+.m-tile__title {
+  margin: 74px 0 0 -1px;
+  font-family: var(--font-display); font-size: 23px; line-height: 29px; letter-spacing: -0.04em;
+}
+.m-tile__text {
+  max-width: 329px; margin-top: 21px;
+  font-family: var(--font-text); font-size: 19px; line-height: 24px;
+}
+
+/* ---------- Баннер раздела (Статьи, Тренды) ---------- */
+
+.m-banner {
+  position: relative; min-height: 204px; padding: 32px 260px 36px 36px; border-radius: 52px;
+}
+.m-banner--lime { background: var(--lime); }
+.m-banner--lilac { background: var(--lilac); }
+.m-banner__label {
+  font-family: var(--font-text); font-size: 17px; line-height: 1.3;
+  text-transform: uppercase; color: var(--ink-2);
+}
+.m-banner .a-title { margin: 13px 0 0 -3px; }
+.m-banner__text {
+  margin-top: 16px;
+  font-family: var(--font-text); font-size: 21px; line-height: 1.3; color: var(--ink-2);
+}
+.m-banner__splash { position: absolute; right: 49.4px; top: 15px; }
+.m-banner__splash--trends { right: 48px; }
+
+/* ---------- 03 · Статьи ---------- */
+
+.o-articles {
+  display: grid; grid-template-columns: 731fr 405fr; gap: 32px;
+  margin-top: 33px;
+}
+.m-article { display: flex; flex-direction: column; color: var(--ink-2); }
+.m-article--big { grid-row: span 2; }
+.m-article__cover { display: block; overflow: hidden; border-radius: 40px; }
+.m-article__cover--lime { background: var(--lime); }
+.m-article__cover--ink { background: var(--ink); }
+.m-article__img { width: 100%; height: auto; }
+.m-article__title {
+  margin-top: 15px;
+  font-family: var(--font-display); font-size: 22px; line-height: 1.1; letter-spacing: -0.04em;
+}
+.m-article--big .m-article__title { margin-top: 23px; font-size: 32px; }
+
+/* m-teaser: строка-анонс «Залипай в истории» */
+.m-teaser { display: flex; align-items: center; gap: 32px; margin-top: 52px; color: var(--ink-2); }
+.m-teaser__icon {
+  position: relative; overflow: hidden; flex: none;
+  width: 73.05px; height: 68px; border-radius: 20px; background: var(--pink);
+}
+.m-teaser__splash { position: absolute; left: 14.94px; top: -9.2px; opacity: .26; transform: rotate(-12deg); }
+.m-teaser__splash--second { left: 15.2px; top: -9px; }
+.m-teaser__title { font-family: var(--font-display); font-size: 27px; line-height: 1.1; letter-spacing: -0.04em; }
+.m-teaser__end { margin-left: auto; margin-right: 2px; }
+
+/* ---------- 04 · Гайд ---------- */
+
+.o-guide {
+  position: relative; overflow: hidden; min-height: 366px;
+  padding: 33px 36px 46px; border-radius: 52px; background: var(--cyan); color: var(--ink);
+}
+.o-guide .m-banner__label { font-size: 18px; line-height: 24px; color: var(--ink); }
+.o-guide .a-title { margin: 26px 0 0 -4px; }
+.o-guide__text { max-width: 525px; margin-top: 25px; font-weight: 500; font-size: 22px; line-height: 29px; }
+.o-guide .a-button--guide { margin-top: 42px; }
+
+/* m-concentrations: три флакона, выровненные по низу */
+.m-concentrations {
+  position: absolute; right: 50px; bottom: 40px;
+  display: flex; align-items: flex-end;
+}
+.m-concentrations__item { display: flex; flex-direction: column; align-items: center; width: 177px; }
+.m-concentrations__bottle { display: flex; align-items: center; justify-content: center; height: var(--box); }
+.m-concentrations__bottle img { transform: rotate(13deg); }
+.m-concentrations__item--edt { --box: 194.35px; }
+.m-concentrations__item--edp { --box: 232.38px; }
+.m-concentrations__item--parfum { --box: 259.13px; }
+.m-concentrations__name { margin-top: 22px; font-family: var(--font-text); font-size: 18px; line-height: 23px; }
+
+/* ---------- 05 · Тренды ---------- */
+
+.o-trends {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3);
+  gap: 20px; margin-top: 32px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  cursor: grab;
+}
+.o-trends::-webkit-scrollbar { display: none; }
+.o-trends.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.o-trends.is-dragging .m-trend { pointer-events: none; }
+
+.m-trend { display: flex; flex-direction: column; scroll-snap-align: start; color: var(--ink-2); }
+/* Обложка считает всё в долях от своего квадрата 376 × 376 */
+.m-trend__cover {
+  --u: calc(100cqw / 376);
+  position: relative; overflow: hidden; container-type: inline-size;
+  aspect-ratio: 1; border-radius: 40px; background: var(--trend);
+}
+.m-trend__cover--cyan { --trend: var(--cyan); }
+.m-trend__cover--pink { --trend: var(--pink); }
+.m-trend__cover--yellow { --trend: var(--yellow); }
+.m-trend__cover--lime { --trend: var(--lime); }
+.m-trend__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.m-trend__splash {
+  position: absolute; left: calc(301.76 * var(--u)); top: calc(15.45 * var(--u));
+  width: calc(57.49 * var(--u)); height: auto;
+}
+.m-trend__tag {
+  position: absolute; left: calc(1.7 * var(--u)); top: calc(301.4 * var(--u));
+  padding: 0 calc(15.5 * var(--u)); border-radius: calc(34.34 * var(--u));
+  background: var(--ink);
+  font-family: var(--font-display); font-size: calc(28.33 * var(--u)); line-height: calc(56.66 * var(--u));
+  letter-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; color: var(--lilac);
+  transform: rotate(-4deg);
+}
+.m-trend__title {
+  margin-top: 16px;
+  font-family: var(--font-display); font-size: 19px; line-height: 23px; letter-spacing: -0.04em;
+}
+
+/* Составные иллюстрации: каждая часть стоит на своих координатах макета */
+.m-trend__part { position: absolute; }
+.m-trend__part img { width: 100%; height: 100%; }
+.m-trend__part--print {
+  left: calc(82.42 * var(--u)); top: calc(43.85 * var(--u));
+  width: calc(213.75 * var(--u)); height: calc(282.52 * var(--u)); transform: rotate(24deg);
+}
+.m-trend__part--print-s1 { left: calc(24.59 * var(--u)); top: calc(48.93 * var(--u)); width: calc(71.01 * var(--u)); height: auto; }
+.m-trend__part--print-s2 { left: calc(274.6 * var(--u)); top: calc(231.78 * var(--u)); width: calc(77.47 * var(--u)); height: auto; }
+.m-trend__part--glasses {
+  left: calc(8.63 * var(--u)); top: calc(100.37 * var(--u));
+  width: calc(358.83 * var(--u)); height: calc(175.75 * var(--u)); transform: rotate(-11deg);
+}
+.m-trend__part--glasses-s1 { left: calc(26.46 * var(--u)); top: calc(31.76 * var(--u)); width: calc(75.85 * var(--u)); height: auto; }
+.m-trend__part--glasses-s2 { left: calc(284.49 * var(--u)); top: calc(187.14 * var(--u)); width: calc(64.56 * var(--u)); height: auto; }
+.m-trend__part--glasses-s3 { left: calc(288.46 * var(--u)); top: calc(262.68 * var(--u)); width: calc(27.44 * var(--u)); height: auto; }
+
+/* ---------- 06 · Подборка недели ---------- */
+
+.o-pick {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 56.4px 24px 56px; border-radius: 52px; background: var(--pink);
+  text-align: center; color: var(--ink);
+}
+.o-pick__splash { position: absolute; z-index: -1; }
+.o-pick__splash--left { left: -147px; top: 70.48px; }
+.o-pick__splash--right { right: -159.9px; top: -95.66px; }
+.o-pick__text {
+  max-width: 818px; margin: 12.5px auto 0;
+  font-weight: 500; font-size: 22.15px; line-height: 1.26;
+}
+.o-pick .a-button--pick { margin-top: 30px; }
+
+/* ---------- 07 · Коллекция вайбов ---------- */
+
+.o-collection {
+  max-width: var(--page-max); margin: var(--section-gap-tight) auto 0;
+  border-radius: 52px 52px 0 0; background: var(--pink);
+}
+.o-collection__head { position: relative; padding: 64px 62px 48px; }
+.o-collection__splash { position: absolute; right: 130px; top: 15px; }
+
+/* o-carousel: координаты флаконов — в долях от ширины панели 1168 */
+.o-carousel {
+  --u: calc(100cqw / 1168);
+  position: relative; overflow: hidden; container-type: inline-size;
+  margin: 0 var(--page-pad); padding: 24px 0 39px; border-radius: 48px 48px 0 0;
+  background: var(--white); text-align: center; color: var(--ink-2);
+}
+.o-carousel__name {
+  font-family: var(--font-display); font-size: 62px; line-height: 1.1;
+  letter-spacing: -0.04em; text-transform: uppercase; color: var(--pink);
+}
+.o-carousel__count {
+  margin-top: 55.8px;
+  font-family: var(--font-text); font-size: 16px; line-height: 1.3; text-transform: uppercase;
+}
+.o-carousel__stage { position: relative; height: calc(434 * var(--u)); }
+.o-carousel__notes {
+  font-family: var(--font-display); font-size: 26px; line-height: 1.1; letter-spacing: -0.04em;
+}
+.o-carousel__text { margin-top: 25.4px; font-family: var(--font-text); font-size: 21px; line-height: 1.3; }
+
+.o-carousel__prev,
+.o-carousel__next { position: absolute; z-index: 3; top: calc(175.8 * var(--u)); }
+.o-carousel__prev { left: calc(345 * var(--u)); }
+.o-carousel__next { left: calc(763 * var(--u)); }
+
+/* m-bottle: флакон в одном из пяти слотов */
+.m-bottle {
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u)); opacity: var(--o);
+  mix-blend-mode: multiply;
+}
+.m-bottle img { width: 100%; height: auto; }
+.m-bottle[data-slot="-2"] { --x: -205; --y: 86.24; --w: 244; --o: .44; }
+.m-bottle[data-slot="-1"] { --x: 44; --y: 57.82; --w: 302; --o: .72; }
+.m-bottle[data-slot="0"] { --x: 372; --y: 0; --w: 420; --o: 1; z-index: 2; }
+.m-bottle[data-slot="1"] { --x: 818; --y: 57.82; --w: 302; --o: .72; }
+.m-bottle[data-slot="2"] { --x: 1125; --y: 86.24; --w: 244; --o: .44; }
+
+/* ---------- Подписка ---------- */
+
+.o-subscribe { padding: 153px 24px 110px; background: var(--ink); text-align: center; }
+.m-subscribe {
+  display: flex; width: 620px; max-width: 100%; height: 70px; margin: 52px auto 0; padding: 7px;
+  border: 1px solid var(--line); border-radius: 20px;
+}
+.m-subscribe__input {
+  flex: 1; min-width: 0; padding: 0 20px; border: 0; background: none; outline: none;
+  font-size: 16px; color: var(--white);
+}
+.m-subscribe__input::placeholder { color: rgba(255, 255, 255, .5); }
+.m-subscribe__button {
+  padding: 0 24px; border-radius: 20px;
+  font-weight: 700; font-size: 14px; line-height: 19px; text-transform: uppercase;
+}
+.m-subscribe.is-invalid { border-color: var(--pink); }
+.o-subscribe__note { margin-top: 16px; font-size: 14px; line-height: 19px; color: var(--muted); }
+.o-subscribe__note.is-success { color: var(--lime); }
+.o-subscribe__note.is-error { color: var(--pink); }
+
+/* ---------- Подвал ---------- */
+
+/* Большой логотип и всплеск масштабируются вместе: 1 единица = 1px макета 1280.
+   cqw считается от контентной ширины подвала — это 1180px при ширине 1280 */
 .o-footer {
-  /* три колонки: логотип | ссылки строго по центру | копирайт */
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 32px;
-  padding: 0 8px;
+  --u: min(1px, 100cqw / 1180);
+  position: relative; overflow: hidden; container-type: inline-size;
+  max-width: var(--page-max); margin: 0 auto; padding: 70px 40px 0 60px;
+  background: var(--ink); color: var(--paper);
 }
-.o-footer > :last-child { justify-self: end; }
-.o-footer .m-footer-nav { justify-content: center; }
+.o-footer__top { display: grid; grid-template-columns: 473px 364px 1fr; min-height: 104px; }
+.o-footer__about { font-weight: 500; font-size: 18px; line-height: 26px; }
+.m-footer-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.m-socials { display: flex; justify-content: flex-end; align-items: flex-start; gap: 18px; padding-top: 16px; }
 
-.o-hero {
-  display: flex; flex-direction: column; align-items: center;
-  min-height: calc(100vh - 118px); padding: 120px var(--page-pad) 33px;
+.m-authors { padding-top: 20px; }
+.m-authors__label { font-size: 14px; line-height: 19px; color: var(--muted); }
+.m-authors__list { display: flex; gap: 10px; margin-top: 1px; padding: 10px 0; }
+.m-authors__photo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.m-authors__names { font-size: 14px; line-height: 19px; color: var(--white); }
+
+.o-footer__brand {
+  position: relative; height: calc(454 * var(--u));
+  margin: calc(-19 * var(--u)) 0 0 -60px; pointer-events: none;
 }
-.o-hero__brand { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: auto 0; }
-.o-hero__slogan { font-size: var(--fs-nav); color: var(--gray); }
-
-.o-feature {
-  display: grid; grid-template-columns: 1012fr 828fr; min-height: 440px;
-  background: var(--white); box-shadow: var(--shadow);
+.o-footer__word {
+  position: absolute; z-index: 1; left: calc(60 * var(--u)); top: calc(158 * var(--u));
+  font-family: var(--font-display); font-size: calc(307.79 * var(--u)); line-height: calc(261.21 * var(--u));
+  letter-spacing: calc(5.48 * var(--u)); white-space: nowrap; color: var(--lime);
 }
-.o-feature__cover { min-height: 440px; }
-.o-feature__cover .a-cover__img { height: 100%; max-height: 443px; }
-.o-feature__body {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
-  padding: 48px 64px;
+.o-footer__splash {
+  position: absolute; left: calc(724 * var(--u)); top: 0;
+  width: calc(419 * var(--u)); height: auto;
 }
-.o-feature__top { display: flex; flex-direction: column; gap: 20px; }
-.o-feature__body .a-button { align-self: flex-start; }
-
-.o-cards, .o-collections { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
-
-.o-idea {
-  display: flex; flex-direction: column; justify-content: center; gap: 56px;
-  min-height: 1000px; padding: var(--card-pad);
-  background: var(--white); box-shadow: var(--shadow);
-}
-
-.o-cta {
-  display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  padding: 72px var(--card-pad);
-  background: var(--white); box-shadow: var(--shadow);
-}
-
-/* =========================================================
-   ШАБЛОНЫ (t-) — каркас страницы
-   ========================================================= */
-.t-page { display: flex; flex-direction: column; min-height: 100vh; }
-.t-container { width: 100%; max-width: 1920px; margin: 0 auto; padding: 0 var(--page-pad); }
-.t-section { padding-top: var(--section-gap); }
-.t-section--loose { padding-top: 96px; }
-.t-section--tight { margin-top: var(--gap); } /* карточки сразу под темой недели */
-.t-page__footer { margin-top: auto; padding: 68px var(--page-pad) 40px; }
+.o-footer__splash--front { z-index: 2; }
