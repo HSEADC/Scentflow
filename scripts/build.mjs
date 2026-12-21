@@ -20,7 +20,9 @@ function checkLink(file, reference) {
   if (!reference || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(reference)) return
   const local = decodeURIComponent(reference.split(/[?#]/)[0])
   const target = local.startsWith('/') ? path.join(root, local) : path.resolve(path.dirname(file), local)
-  if (!existsSync(target)) throw new Error(`Нет файла: ${path.relative(root, file)} → ${reference}`)
+  // Адрес от корня может вести в public/: Vite копирует эту папку в сборку как есть
+  const inPublic = local.startsWith('/') && existsSync(path.join(root, 'public', local))
+  if (!existsSync(target) && !inPublic) throw new Error(`Нет файла: ${path.relative(root, file)} → ${reference}`)
 }
 
 const pages = [

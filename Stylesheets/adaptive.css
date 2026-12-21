@@ -10,7 +10,7 @@
 
   .m-nav { gap: 22px; }
 
-  .o-hero__inner { height: auto; min-height: 560px; padding-bottom: 72px; }
+  .o-hero__inner { min-height: max(560px, calc(56px + 44.53vw * 1.17)); padding-bottom: 72px; }
   .o-hero__text { padding-top: 120px; padding-left: var(--page-pad); }
   .o-hero__lead { max-width: 440px; }
 
@@ -72,7 +72,7 @@
   .o-hero__text { padding-top: 56px; padding-right: var(--page-pad); }
   .o-hero__title { font-size: clamp(44px, 13vw, 72px); }
   .o-hero__lead { margin-top: 24px; font-size: 18px; line-height: 25px; }
-  .o-hero__art { position: relative; left: auto; top: auto; width: 92%; margin: 24px 0 -24px auto; }
+  .o-hero__art { position: relative; left: auto; top: auto; width: 92%; margin: 24px 0 calc(92% * .17 + 12px) auto; }
 
   .a-rubric { font-size: 22px; gap: 20px; }
   .m-rubrics { gap: 20px; padding-right: 20px; }

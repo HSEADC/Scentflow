@@ -175,7 +175,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 /* ---------- 01 · Аромат по вайбу ---------- */
 
 .o-hero { position: relative; overflow: hidden; background: var(--ink); color: var(--white); }
-.o-hero__inner { position: relative; max-width: var(--page-max); height: 648px; margin: 0 auto; }
+/* Высота с запасом под всплеск: он на 17% выше флакона и не должен упираться в бегущую строку */
+.o-hero__inner {
+  position: relative; max-width: var(--page-max); margin: 0 auto;
+  min-height: max(648px, calc(56px + min(570px, 44.53vw) * 1.17));
+}
 .o-hero__text { position: relative; z-index: 2; padding: 170px 0 0 54px; }
 .o-hero__title {
   max-width: 645px;
@@ -508,13 +512,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   font-size: 14px; line-height: 1; color: var(--white);
 }
 
-/* a-level: значок сложности — три столбика */
-.a-level { display: inline-flex; align-items: flex-end; gap: 1.78px; height: 10.67px; }
-.a-level span { width: 2.67px; background: var(--white); }
-.a-level span:nth-child(1) { height: 4.44px; }
-.a-level span:nth-child(2) { height: 7.11px; opacity: .73; }
-.a-level span:nth-child(3) { height: 10.67px; opacity: .73; }
-
 /* a-pill-button: белая кнопка-капсула («Сохранить», «Поделиться») */
 .a-pill-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 6.5px;
@@ -548,7 +545,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   border: .889px solid var(--white); border-radius: 13.33px; font-weight: 600;
 }
 .m-meta__chip--solid { background: var(--white); color: var(--ink); }
-.m-meta__date { font-weight: 700; }
 
 .o-cover__main { display: flex; align-items: flex-start; margin-top: 68px; }
 .o-cover__art { flex: none; width: 420px; height: 420px; margin-left: 35px; }
