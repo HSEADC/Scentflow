@@ -492,3 +492,25 @@
   .m-layer__title { margin-top: 16px; font-size: 21px; }
   .o-picks--article { padding-top: 24px; }
 }
+
+/* ---------- Страница тренда ---------- */
+
+@media (max-width: 900px) {
+  .m-release { grid-template-columns: 1fr; row-gap: 28px; padding: 28px 28px 32px; }
+  .m-release__main { grid-row: auto; }
+  .m-release__notes { margin-top: 0; }
+}
+
+@media (max-width: 760px) {
+  .o-article--lined .o-article__lead { margin-bottom: 28px; }
+  .o-article--lined .m-step { padding: 32px 0 40px; }
+  .o-article--lined .m-step:last-child { padding-bottom: 32px; }
+  .o-more__list--two { grid-template-columns: 1fr; }
+  .m-release { padding: 24px 20px 26px; border-radius: 28px; }
+  .m-release__title { margin-top: 24px; font-size: 32px; }
+  .m-release__brand,
+  .m-release__text { font-size: 17px; }
+  .m-release__text { margin-top: 16px; }
+  .m-release__facts { gap: 20px 16px; }
+  .m-release__notes { font-size: 16px; }
+}

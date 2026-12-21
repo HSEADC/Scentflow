@@ -290,6 +290,12 @@
 .js .m-layer[data-reveal].is-visible:hover { transform: translateY(-6px) rotate(-1deg); }
 .js .m-product[data-reveal].is-visible:hover { transform: translateY(-6px); }
 
+/* Тренд: плашка «Новинка» покачивается, карточка новинки чуть наклоняется при наведении */
+.m-release__badge { animation: badge-wiggle 3.2s ease-in-out infinite; }
+.m-release { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.js .m-release.m-step__extra:hover { transform: rotate(-.6deg) scale(1.01); }
+@keyframes badge-wiggle { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-3deg); } }
+
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.75); opacity: .6; } }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(-2deg); } }

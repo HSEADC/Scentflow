@@ -1206,3 +1206,48 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 }
 
 .o-picks--article { padding-top: 44px; }
+
+/* ---------- Страница тренда ---------- */
+
+/* Сиреневые варианты блоков */
+.o-cover--lilac { background: var(--lilac); }
+.o-cover--lilac .a-tag,
+.m-meta__chip--muted { border-color: #d9d8d4; }
+.o-summary__box--lilac { background: var(--lilac); }
+.m-callout--lilac { background: var(--lilac); }
+
+/* «Читай ещё» из двух карточек */
+.o-more__list--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* o-article--lined: главы разделены линиями, как в гайде */
+.o-article--lined .o-article__lead { margin-bottom: 52px; }
+.o-article--lined .m-step { padding: 44px 0 52px; }
+.o-article--lined .m-step:last-child { padding-bottom: 56px; }
+.o-article--lined .m-step::before { content: ""; }
+
+/* m-release: тёмная карточка новинки */
+.m-release {
+  justify-self: center; width: min(970px, 100%);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); column-gap: 40px;
+  padding: 29px 40px 38px 28px; border-radius: 44px;
+  background: var(--ink); color: var(--white);
+}
+.m-release__main { grid-row: 1 / span 2; }
+.m-release__badge {
+  display: inline-block; padding: 7.5px 12.5px 7px; border-radius: 33px;
+  background: var(--lilac); color: var(--ink); transform: rotate(4deg); transform-origin: left center;
+  font-family: var(--font-display); font-size: 14px; line-height: 1.1; letter-spacing: -.04em; text-transform: uppercase;
+}
+.m-release__title {
+  margin-top: 33px;
+  font-family: var(--font-display); font-weight: 400; font-size: 40.69px; line-height: 1.1; letter-spacing: -.04em;
+}
+.m-release__brand { margin-top: 15px; font-family: var(--font-text); font-size: 19.1px; line-height: 1.37; letter-spacing: -.01em; color: var(--lilac); }
+.m-release__text { max-width: 362px; margin-top: 30px; font-family: var(--font-text); font-size: 19.1px; line-height: 1.37; letter-spacing: -.01em; }
+.m-release__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 39px 20px; padding-top: 8px; }
+.m-release__fact dt { font-family: var(--font-text); font-size: 14.12px; line-height: 1.37; letter-spacing: -.01em; }
+.m-release__fact dd { margin: 8px 0 0; font-family: var(--font-display); font-size: 15.78px; line-height: 1.1; letter-spacing: -.04em; color: var(--lilac); }
+.m-release__notes {
+  align-self: end; margin-top: 40px;
+  font-family: var(--font-text); font-size: 18.27px; line-height: 1.37; letter-spacing: -.01em; word-spacing: 6px;
+}
