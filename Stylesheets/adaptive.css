@@ -9,7 +9,6 @@
   :root { --page-pad: 24px; --section-gap: 64px; --section-gap-tight: 48px; }
 
   .m-nav { gap: 22px; }
-  .o-header .a-button--header { margin-left: 32px; }
 
   .o-hero__inner { height: auto; min-height: 560px; padding-bottom: 72px; }
   .o-hero__text { padding-top: 120px; padding-left: var(--page-pad); }
@@ -48,7 +47,7 @@
 /* Меню не помещается рядом с логотипом и кнопкой — переносим строкой ниже */
 @media (max-width: 800px) {
   /* Шапка: логотип и кнопка сверху, меню — прокручиваемой строкой ниже */
-  .o-header { flex-wrap: wrap; height: auto; padding-top: 16px; padding-bottom: 12px; row-gap: 16px; }
+  .o-header { display: flex; flex-wrap: wrap; height: auto; padding-top: 16px; padding-bottom: 12px; row-gap: 16px; }
   .o-header .a-button--header { margin-left: auto; padding: 12px 18px; font-size: 14px; }
   .m-nav {
     order: 3; width: 100%; margin: 0; padding-bottom: 12px; gap: 24px;
@@ -363,4 +362,68 @@
   .m-post { max-width: 268px; }
   .m-poster__title { font-size: 34px; line-height: 38px; }
   .m-carriers__item--blotter .m-blotter { margin: 0; max-width: 388px; }
+}
+
+
+/* ---------- Страница «О нас» ---------- */
+
+@media (max-width: 1100px) {
+  .o-team-hero__inner { min-height: 0; }
+  .o-team-hero__text { padding: 88px 0 72px var(--page-pad); }
+  .o-team-hero__title { font-size: clamp(48px, 5.8vw, 64px); line-height: 1.125; }
+  .o-team-hero__lead { max-width: 400px; }
+
+  .o-concept { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); column-gap: 40px; padding-top: 96px; padding-bottom: 72px; }
+  .a-title--about { font-size: 52px; line-height: 1.15; }
+  .o-concept__text { font-size: 21px; line-height: 30px; }
+  .o-manifest { padding-top: 56px; padding-bottom: 64px; }
+  .o-manifest__quote { font-size: clamp(36px, 4.9vw, 54px); line-height: 1.18; }
+
+  .o-doing { padding-bottom: 96px; }
+  .o-doing__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .m-tile--rubric { min-height: 300px; }
+  .o-team { padding-bottom: 96px; }
+  .o-team__list { gap: 16px; }
+  .m-author { border-radius: 36px; }
+  .o-write { padding-bottom: 96px; }
+}
+
+/* Иллюстрация уезжает под текст, аватары встают по центру экрана */
+@media (max-width: 900px) {
+  .o-team-hero__text { padding-bottom: 0; padding-right: var(--page-pad); }
+  .o-team-hero__art {
+    --art-w: min(118%, 680px);
+    position: relative; left: auto; top: auto;
+    width: var(--art-w);
+    margin: 8px 0 calc(var(--art-w) * -.22) calc(50% - var(--art-w) * .4907);
+  }
+  .o-concept { grid-template-columns: 1fr; row-gap: 24px; }
+  .o-concept__text { margin-top: 0; max-width: 680px; }
+}
+
+@media (max-width: 760px) {
+  .o-team-hero__text { padding-top: 56px; }
+  .o-team-hero__label { font-size: 14px; }
+  .o-team-hero__title { font-size: clamp(30px, 8.4vw, 56px); }
+  .o-team-hero__lead { margin-top: 24px; font-size: 18px; line-height: 25px; }
+  .o-team-hero .a-button--about { margin-top: 28px; }
+
+  .o-concept { padding-top: 64px; padding-bottom: 48px; }
+  .a-title--about { font-size: clamp(34px, 9.6vw, 44px); }
+  .o-concept__text { font-size: 18px; line-height: 26px; }
+  .o-manifest { padding-top: 40px; padding-bottom: 56px; }
+  .o-manifest__label { font-size: 12px; }
+  .o-manifest__quote { margin-top: 16px; font-size: clamp(24px, 7vw, 36px); }
+  .o-manifest__quote br { display: none; }
+
+  .o-doing { padding-top: 24px; padding-bottom: 72px; }
+  .o-doing__list { grid-template-columns: 1fr; margin-top: 28px; }
+  .m-tile--rubric { min-height: 240px; border-radius: 36px; }
+  .m-tile--rubric .m-tile__title { margin-top: 32px; font-size: 26px; line-height: 32px; }
+
+  .o-team { padding-bottom: 72px; }
+  .o-team__list { grid-template-columns: 1fr; max-width: 320px; margin: 28px auto 0; }
+  .o-write { padding-bottom: 72px; }
+  .o-pick--mail { padding: 56px 16px 48px; }
+  .o-pick--mail .a-button--pick { width: auto; max-width: 100%; padding: 0 24px; margin-top: 28px; }
 }

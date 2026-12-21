@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О нас — ПШИК</title>
+  <meta name="description" content="Кто делает ПШИК: медиа об ароматах для новичков. Помогаем выбрать аромат не по нотам, а по моменту.">
+  <link rel="icon" href="images/pshik/splash-pink.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="Stylesheets/style.css">
+</head>
+<!-- Шаблон t-page: шапка → кто мы → бегущая строка → концепция → манифест →
+     что мы делаем → редакция → напиши нам → паттерн → подписка → подвал -->
+<body class="t-page">
+
+  <!-- Организм o-header = атом a-logo + молекула m-nav + атом a-button -->
+  <header class="o-header">
+    <a class="a-logo" href="index.html" aria-label="ПШИК — на главную">
+      <img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt="">
+      <span class="a-logo__word">ПШИК</span>
+    </a>
+    <nav class="m-nav" aria-label="Главное меню">
+      <a class="a-nav-link a-nav-link--lime" href="index.html">Главная</a>
+      <a class="a-nav-link a-nav-link--cyan" href="guide.html">Гайд</a>
+      <a class="a-nav-link a-nav-link--yellow" href="styleguide-pshik.html">Стайлгайд</a>
+      <a class="a-nav-link a-nav-link--pink" href="about.html" aria-current="page">О нас</a>
+    </nav>
+    <a class="a-button a-button--pink a-button--header" href="index.html#collection">Подобрать аромат</a>
+  </header>
+
+  <main>
+
+    <!-- 01 · Организм o-team-hero = подпись + заголовок + лид + a-button + всплеск с аватарами -->
+    <section class="o-team-hero" aria-labelledby="team-hero-title">
+      <div class="o-team-hero__inner">
+        <div class="o-team-hero__text">
+          <p class="o-team-hero__label">(&nbsp; Кто мы &nbsp;)</p>
+          <h1 class="o-team-hero__title" id="team-hero-title">Медиа <br>об ароматах <span class="o-team-hero__accent">и моментах</span></h1>
+          <p class="o-team-hero__lead">Пишем о запахах знакомых мест.</p>
+          <a class="a-button a-button--pink a-button--about" href="index.html#collection">Подобрать аромат</a>
+        </div>
+        <div class="o-team-hero__art">
+          <img class="o-team-hero__splash" src="images/pshik/splash-pink.svg" width="754" height="661.673" alt="">
+          <img class="o-team-hero__splash-small" src="images/pshik/about/splash-lime-soft.svg" width="150" height="132" alt="">
+          <!-- Молекула m-avatars: три фото редакции и подпись -->
+          <div class="m-avatars">
+            <img class="m-avatars__photo m-avatars__photo--1" src="images/pshik/about/photo-matvey.png" width="400" height="400" alt="Матвей">
+            <img class="m-avatars__photo m-avatars__photo--2" src="images/pshik/about/photo-liza.png" width="400" height="400" alt="Лиза">
+            <img class="m-avatars__photo m-avatars__photo--3" src="images/pshik/about/photo-nastya.png" width="400" height="400" alt="Настя">
+            <p class="m-avatars__names">Матвей · Лиза · Настя</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Организм o-ticker: бегущая строка рубрик. Второй список — копия для бесшовной прокрутки -->
+    <div class="o-ticker" aria-label="Рубрики">
+      <div class="o-ticker__track">
+        <ul class="m-rubrics">
+          <li class="a-rubric a-rubric--lime">Статьи</li>
+          <li class="a-rubric a-rubric--cyan">Гайды</li>
+          <li class="a-rubric a-rubric--lilac">Тренды</li>
+          <li class="a-rubric a-rubric--pink">Подборки</li>
+          <li class="a-rubric a-rubric--yellow">Ароматы</li>
+        </ul>
+        <ul class="m-rubrics" aria-hidden="true">
+          <li class="a-rubric a-rubric--lime">Статьи</li>
+          <li class="a-rubric a-rubric--cyan">Гайды</li>
+          <li class="a-rubric a-rubric--lilac">Тренды</li>
+          <li class="a-rubric a-rubric--pink">Подборки</li>
+          <li class="a-rubric a-rubric--yellow">Ароматы</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 02 · Концепция: заголовок слева, текст справа -->
+    <section class="t-container o-concept" aria-labelledby="concept-title">
+      <h2 class="a-title a-title--about" id="concept-title" data-reveal>Кто мы?</h2>
+      <p class="o-concept__text" data-reveal>ПШИК — медиа об ароматах для новичков. Помогаем тебе выбрать аромат не по нотам, а по моменту — от первого свидания до лета на даче. Просто и без снобизма.</p>
+    </section>
+
+    <!-- 03 · Манифест: подпись + крупная цитата -->
+    <section class="t-container o-manifest" aria-label="Манифест">
+      <p class="o-manifest__label" data-reveal>ПШИК · манифест</p>
+      <blockquote class="o-manifest__quote" data-reveal>
+        <p>Кому-то лето пахнет морской солью, <br>а кому-то — помидорной ботвой.</p>
+      </blockquote>
+    </section>
+
+    <!-- 04 · Что мы делаем: четыре молекулы m-tile с рубриками -->
+    <section class="t-container o-doing" aria-labelledby="doing-title">
+      <h2 class="a-title a-title--about" id="doing-title" data-reveal>Что мы делаем</h2>
+      <div class="o-doing__list">
+        <a class="m-tile m-tile--rubric m-tile--lime" href="index.html#articles" data-reveal>
+          <img class="m-tile__splash" src="images/pshik/card-splash.svg" width="220" height="194" alt="">
+          <span class="m-tile__num">01</span>
+          <span class="m-tile__arrow" aria-hidden="true">↗</span>
+          <span class="m-tile__title">Статьи</span>
+          <span class="m-tile__text">Истории о запахах</span>
+        </a>
+        <a class="m-tile m-tile--rubric m-tile--cyan" href="guide.html" data-reveal>
+          <img class="m-tile__splash" src="images/pshik/card-splash.svg" width="220" height="194" alt="">
+          <span class="m-tile__num">02</span>
+          <span class="m-tile__arrow" aria-hidden="true">↗</span>
+          <span class="m-tile__title">Гайды</span>
+          <span class="m-tile__text">Как читать этикетку</span>
+        </a>
+        <a class="m-tile m-tile--rubric m-tile--lilac" href="index.html#trends" data-reveal>
+          <img class="m-tile__splash" src="images/pshik/card-splash.svg" width="220" height="194" alt="">
+          <span class="m-tile__num">03</span>
+          <span class="m-tile__arrow" aria-hidden="true">↗</span>
+          <span class="m-tile__title">Тренды</span>
+          <span class="m-tile__text">Что нюхают сейчас</span>
+        </a>
+        <a class="m-tile m-tile--rubric m-tile--pink" href="index.html#pick" data-reveal>
+          <img class="m-tile__splash" src="images/pshik/card-splash.svg" width="220" height="194" alt="">
+          <span class="m-tile__num">04</span>
+          <span class="m-tile__arrow" aria-hidden="true">↗</span>
+          <span class="m-tile__title">Подборки</span>
+          <span class="m-tile__text">Аромат под момент</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 05 · Редакция: три молекулы m-author = всплеск + фото + имя -->
+    <section class="t-container o-team" aria-labelledby="team-title">
+      <h2 class="a-title a-title--about" id="team-title" data-reveal>Редакция</h2>
+      <ul class="o-team__list">
+        <li class="m-author m-author--yellow" data-reveal>
+          <img class="m-author__splash" src="images/pshik/card-splash.svg" width="300" height="264" alt="">
+          <img class="m-author__photo" src="images/pshik/about/photo-matvey.png" width="400" height="400" alt="">
+          <p class="m-author__name">Матвей</p>
+        </li>
+        <li class="m-author m-author--lime" data-reveal>
+          <img class="m-author__splash" src="images/pshik/card-splash.svg" width="300" height="264" alt="">
+          <img class="m-author__photo" src="images/pshik/about/photo-liza.png" width="400" height="400" alt="">
+          <p class="m-author__name">Лиза</p>
+        </li>
+        <li class="m-author m-author--cyan" data-reveal>
+          <img class="m-author__splash" src="images/pshik/card-splash.svg" width="300" height="264" alt="">
+          <img class="m-author__photo" src="images/pshik/about/photo-nastya.png" width="400" height="400" alt="">
+          <p class="m-author__name">Настя</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 06 · Напиши нам: организм o-pick с почтой вместо подборки -->
+    <section class="t-container o-write" aria-labelledby="write-title">
+      <div class="o-pick o-pick--mail" data-reveal>
+        <img class="o-pick__splash o-pick__splash--left" src="images/pshik/pick-splash-left.svg" width="420.883" height="369.346" alt="">
+        <img class="o-pick__splash o-pick__splash--right" src="images/pshik/pick-splash-right.svg" width="406.786" height="356.976" alt="">
+        <h2 class="a-title a-title--pick" id="write-title">Чем пахнет <br>твоё лето?</h2>
+        <a class="a-button a-button--dark a-button--pick" href="mailto:hello@pshik.ru">hello@ПШИК.ru →</a>
+      </div>
+    </section>
+
+    <!-- Паттерн из всплесков — разделитель перед тёмным низом страницы -->
+    <div class="a-pattern" role="presentation"></div>
+
+    <!-- Организм o-subscribe = заголовок + молекула m-subscribe (форма) -->
+    <section class="o-subscribe" aria-labelledby="subscribe-title">
+      <h2 class="a-title a-title--subscribe" id="subscribe-title" data-reveal>Один пшик в неделю —<br> об ароматах и моментах</h2>
+      <form class="m-subscribe" data-subscribe novalidate data-reveal>
+        <label class="u-visually-hidden" for="subscribe-email">Ваш email</label>
+        <input class="m-subscribe__input" id="subscribe-email" name="email" type="email" placeholder="Ваш email" autocomplete="email" required>
+        <button class="a-button a-button--lime m-subscribe__button" type="submit">Подписаться</button>
+      </form>
+      <p class="o-subscribe__note" data-subscribe-note aria-live="polite">Отписаться можно в один клик</p>
+    </section>
+
+  </main>
+
+  <!-- Организм o-footer = описание + навигация + соцсети + авторы + большой логотип -->
+  <footer class="o-footer">
+    <div class="o-footer__top">
+      <p class="o-footer__about">Медиа об ароматах и о том, <br>что они делают с нами</p>
+      <nav class="m-footer-nav" aria-label="Разделы">
+        <a class="a-footer-link" href="index.html#articles">Статьи</a>
+        <a class="a-footer-link" href="guide.html">Гайды</a>
+        <a class="a-footer-link" href="index.html#trends">Тренды</a>
+      </nav>
+      <nav class="m-socials" aria-label="Соцсети">
+        <a class="a-footer-link a-footer-link--regular" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+        <a class="a-footer-link a-footer-link--regular" href="https://vk.com/" target="_blank" rel="noopener">VK</a>
+        <a class="a-footer-link a-footer-link--regular" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+    <div class="m-authors">
+      <p class="m-authors__label">Авторы проекта</p>
+      <ul class="m-authors__list">
+        <li><img class="m-authors__photo" src="images/pshik/author-matvey.png" width="52" height="52" alt="Матвей"></li>
+        <li><img class="m-authors__photo" src="images/pshik/author-liza.png" width="52" height="52" alt="Лиза"></li>
+        <li><img class="m-authors__photo" src="images/pshik/author-nastya.png" width="52" height="52" alt="Настя"></li>
+      </ul>
+      <p class="m-authors__names">Матвей · Лиза · Настя</p>
+    </div>
+    <div class="o-footer__brand" aria-hidden="true">
+      <img class="o-footer__splash" src="images/pshik/footer-splash.svg" width="419" height="367" alt="">
+      <span class="o-footer__word">ПШИК</span>
+      <img class="o-footer__splash o-footer__splash--front" src="images/pshik/footer-splash-front.svg" width="419" height="367" alt="">
+    </div>
+  </footer>
+
+  <script type="module" src="javascripts/scripts.js"></script>
+</body>
+</html>

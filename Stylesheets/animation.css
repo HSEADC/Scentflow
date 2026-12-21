@@ -231,6 +231,43 @@
 .m-blotter:hover { transform: rotate(-3deg); }
 .m-blotter__splash { animation: twinkle 2.4s ease-in-out infinite; }
 
+/* ---------- Страница «О нас» ---------- */
+
+/* Обложка: текст выезжает снизу, всплеск с аватарами «выпрыгивает» */
+.o-team-hero__text { animation: fade-up .8s cubic-bezier(.2, .8, .2, 1) both; }
+.o-team-hero__art { animation: pop-in .9s .15s cubic-bezier(.3, 1.4, .5, 1) both; }
+.o-team-hero__splash { animation: breathe 7s ease-in-out infinite; transform-origin: 50% 50%; }
+.o-team-hero__splash-small { animation: spin 22s linear infinite; }
+
+/* Аватары покачиваются по очереди, при наведении выходят вперёд */
+.m-avatars__photo {
+  animation: float 5s ease-in-out infinite;
+  transition: scale .3s cubic-bezier(.3, 1.4, .5, 1);
+}
+.m-avatars__photo--2 { animation-delay: -1.6s; }
+.m-avatars__photo--3 { animation-delay: -3.2s; }
+.m-avatars__photo:hover { z-index: 2; scale: 1.08; }
+
+/* Карточки рубрик и авторов появляются лесенкой */
+.js .o-doing__list [data-reveal]:nth-child(2),
+.js .o-team__list [data-reveal]:nth-child(2) { transition-delay: .1s; }
+.js .o-doing__list [data-reveal]:nth-child(3),
+.js .o-team__list [data-reveal]:nth-child(3) { transition-delay: .2s; }
+.js .o-doing__list [data-reveal]:nth-child(4) { transition-delay: .3s; }
+
+/* Карточка автора: всплеск крутится, фото чуть подпрыгивает */
+.m-author { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.m-author:hover { transform: translateY(-8px) rotate(1deg); }
+.js .m-author[data-reveal].is-visible { transition: opacity .7s ease, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.m-author__splash { transition: transform .6s ease; }
+.m-author:hover .m-author__splash { transform: rotate(45deg) scale(1.08); }
+.m-author__photo { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.m-author:hover .m-author__photo { transform: scale(1.05) rotate(-3deg); }
+
+/* Всплески в баннере «Напиши нам» медленно вращаются */
+.o-pick--mail .o-pick__splash { animation: spin 40s linear infinite; }
+.o-pick--mail .o-pick__splash--right { animation-direction: reverse; }
+
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.75); opacity: .6; } }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(-2deg); } }
