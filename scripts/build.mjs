@@ -28,9 +28,10 @@ function checkLink(file, reference) {
 const pages = [
   path.join(root, 'index.html'),
   path.join(root, 'guide.html'),
+  path.join(root, 'article.html'),
   path.join(root, 'about.html'),
-  path.join(root, 'styleguide-pshik.html'),
-  path.join(root, 'styleguide.html')
+  path.join(root, '404.html'),
+  path.join(root, 'styleguide-pshik.html')
 ]
 for (const file of pages) {
   const source = readFileSync(file, 'utf8')

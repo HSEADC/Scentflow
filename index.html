@@ -24,10 +24,10 @@
   <link rel="stylesheet" href="Stylesheets/style.css">
 </head>
 <!-- Шаблон t-page: шапка → обложка → бегущая строка → кто мы → статьи → гайд →
-     тренды → подборка недели → коллекция → паттерн → подписка → подвал -->
+     тренды → коллекция → паттерн → подписка → подвал -->
 <body class="t-page">
 
-  <!-- Организм o-header = атом a-logo + молекула m-nav + атом a-button -->
+  <!-- Организм o-header = атом a-logo + молекула m-nav -->
   <header class="o-header">
     <a class="a-logo" href="index.html" aria-label="ПШИК — на главную">
       <img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt="">
@@ -38,8 +38,8 @@
       <a class="a-nav-link a-nav-link--cyan" href="guide.html">Гайд</a>
       <a class="a-nav-link a-nav-link--yellow" href="styleguide-pshik.html">Стайлгайд</a>
       <a class="a-nav-link a-nav-link--pink" href="about.html">О нас</a>
+      <a class="a-nav-link a-nav-link--lilac" href="404.html">404</a>
     </nav>
-    <a class="a-button a-button--pink a-button--header" href="#collection">Подобрать аромат</a>
   </header>
 
   <main>
@@ -91,7 +91,7 @@
           <span class="m-tile__title">Найди свой аромат</span>
           <span class="m-tile__text">Выбери настроение в коллекции и узнай, чем пахнут первая влюблённость или ночной рейс.</span>
         </a>
-        <a class="m-tile m-tile--lime" href="#articles" data-reveal>
+        <a class="m-tile m-tile--lime" href="article.html" data-reveal>
           <img class="m-tile__splash" src="images/pshik/card-splash.svg" width="254" height="224" alt="">
           <span class="m-tile__num">02</span>
           <span class="m-tile__arrow" aria-hidden="true">↗</span>
@@ -224,18 +224,7 @@
       </div>
     </section>
 
-    <!-- 06 · Подборка недели: организм o-pick = заголовок + лид + a-button -->
-    <section class="t-container t-section" id="pick" aria-labelledby="pick-title">
-      <div class="o-pick" data-reveal>
-        <img class="o-pick__splash o-pick__splash--left" src="images/pshik/pick-splash-left.svg" width="420.883" height="369.346" alt="">
-        <img class="o-pick__splash o-pick__splash--right" src="images/pshik/pick-splash-right.svg" width="406.786" height="356.976" alt="">
-        <h2 class="a-title a-title--pick" id="pick-title">Чем пахнет <br>тихое утро?</h2>
-        <p class="o-pick__text">Три аромата для первой чашки чая, отдыха и прогулки.</p>
-        <a class="a-button a-button--dark a-button--pick" href="#collection">Открыть подборку →</a>
-      </div>
-    </section>
-
-    <!-- 07 · Коллекция вайбов: организм o-collection + карусель o-carousel -->
+    <!-- 06 · Коллекция вайбов: организм o-collection + карусель o-carousel -->
     <section class="o-collection" id="collection" aria-labelledby="collection-title">
       <div class="o-collection__head">
         <h2 class="a-title a-title--collection" id="collection-title" data-reveal>Коллекция вайбов</h2>

@@ -44,9 +44,9 @@
   .o-footer__brand { margin-left: calc(-1 * var(--page-pad)); }
 }
 
-/* Меню не помещается рядом с логотипом и кнопкой — переносим строкой ниже */
-@media (max-width: 800px) {
-  /* Шапка: логотип и кнопка сверху, меню — прокручиваемой строкой ниже */
+/* Меню не помещается рядом с логотипом — переносим строкой ниже */
+@media (max-width: 760px) {
+  /* Шапка: логотип сверху, меню — прокручиваемой строкой ниже */
   .o-header { display: flex; flex-wrap: wrap; height: auto; padding-top: 16px; padding-bottom: 12px; row-gap: 16px; }
   .o-header .a-button--header { margin-left: auto; padding: 12px 18px; font-size: 14px; }
   .m-nav {
@@ -152,14 +152,16 @@
   .o-cover__inner { padding-left: var(--page-pad); padding-right: var(--page-pad); }
   .o-cover__art { width: 360px; height: 360px; margin-left: 0; }
   .o-cover__text { margin-left: 56px; }
-  .a-title--cover { font-size: 48px; line-height: 56px; }
+  .a-title--cover,
+  .o-cover--lime .a-title--cover { font-size: 48px; line-height: 56px; }
   .m-byline { max-width: none; margin-left: 0; }
 }
 
 @container cover (max-width: 1100px) {
   .o-cover__art { width: 300px; height: 300px; }
   .o-cover__text { margin: 0 0 0 40px; }
-  .a-title--cover { font-size: 42px; line-height: 50px; }
+  .a-title--cover,
+  .o-cover--lime .a-title--cover { font-size: 42px; line-height: 50px; }
   .o-cover__lead { font-size: 20px; }
   .m-tags { margin-top: 32px; }
   .m-byline { margin-top: 56px; }
@@ -176,7 +178,8 @@
   .o-cover__inner { padding-top: 32px; padding-bottom: 28px; }
   .m-meta { gap: 8px 10px; }
   .o-cover__art { width: 190px; height: 190px; }
-  .a-title--cover { font-size: clamp(28px, 8.4cqw, 40px); line-height: 1.17; }
+  .a-title--cover,
+  .o-cover--lime .a-title--cover { font-size: clamp(28px, 8.4cqw, 40px); line-height: 1.17; }
   .a-title--cover br { display: none; }
   .o-cover__lead { margin-top: 16px; font-size: 17px; }
   .m-tags { margin-top: 24px; }
@@ -426,4 +429,66 @@
   .o-write { padding-bottom: 72px; }
   .o-pick--mail { padding: 56px 16px 48px; }
   .o-pick--mail .a-button--pick { width: auto; max-width: 100%; padding: 0 24px; margin-top: 28px; }
+}
+
+
+/* ---------- Страница 404 ---------- */
+
+@media (max-width: 1100px) {
+  .o-error__inner { min-height: 0; }
+  .o-error__text { max-width: 560px; padding: 88px 0 88px var(--page-pad); }
+  .o-error__title { font-size: clamp(48px, 5.8vw, 64px); line-height: 1.125; }
+  .o-error__lead { max-width: 400px; }
+}
+
+/* Всплеск с кодом уезжает под текст */
+@media (max-width: 900px) {
+  .o-error__text { max-width: none; padding-bottom: 0; padding-right: var(--page-pad); }
+  .o-error__art {
+    --art-w: min(100%, 600px);
+    position: relative; left: auto; top: auto;
+    width: var(--art-w);
+    margin: 0 0 calc(var(--art-w) * .04) calc(50% - var(--art-w) * .5);
+  }
+}
+
+@media (max-width: 760px) {
+  .o-error__text { padding-top: 56px; }
+  .o-error__label { font-size: 14px; }
+  .o-error__title { font-size: clamp(30px, 8.4vw, 56px); }
+  .o-error__lead { margin-top: 24px; font-size: 18px; line-height: 25px; }
+  .o-error__actions { gap: 12px; margin-top: 28px; }
+  .o-error__actions .a-button { flex: 1 1 auto; padding-inline: 24px; }
+}
+
+/* ---------- Страница статьи ---------- */
+
+@media (max-width: 1100px) {
+  .o-article__lead { margin-left: 140px; }
+  .m-layers { gap: 14px; }
+  .m-layer { min-height: 0; padding: 22px 20px 28px; border-radius: 36px; }
+  .m-layer__title { margin-top: 24px; font-size: 22px; }
+  .m-layer__text { margin-top: 16px; font-size: 17px; }
+}
+
+@media (max-width: 900px) {
+  .m-layers { grid-template-columns: 1fr; }
+  .m-layer { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; }
+  .m-layer__splash { grid-row: 1 / span 2; }
+  .m-layer__title { margin-top: 4px; }
+  .m-layer__text { max-width: none; margin-top: 10px; }
+}
+
+@media (max-width: 760px) {
+  .o-article { padding-top: 28px; }
+  .o-article__lead { margin-left: 0; font-size: 19px; line-height: 29px; }
+  .o-article .m-step { padding: 28px 0 40px; }
+  .o-article .m-step:last-child { padding-bottom: 32px; }
+  .o-article .m-step__num { padding-top: 16px; }
+  .m-step__text p + p { margin-top: 16px; }
+  .o-article .m-step__extra { margin-top: 28px; }
+  .m-layer { grid-template-columns: 1fr; padding: 20px 20px 24px; border-radius: 28px; }
+  .m-layer__splash { grid-row: auto; width: 48px; height: 42.7px; }
+  .m-layer__title { margin-top: 16px; font-size: 21px; }
+  .o-picks--article { padding-top: 24px; }
 }

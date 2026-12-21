@@ -1122,3 +1122,87 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 .o-write { padding-bottom: 120px; }
 .o-pick--mail { padding: 80px 24px 67px; }
 .o-pick--mail .a-button--pick { margin-top: 35.5px; }
+
+
+/* =====================================================================
+   Страница ошибки 404 (404.html)
+   ===================================================================== */
+
+/* a-button--ghost: прозрачная кнопка с белой обводкой для тёмного фона */
+.a-button--ghost { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px var(--white); }
+
+.o-error { position: relative; overflow: hidden; background: var(--ink); color: var(--white); }
+.o-error__inner { position: relative; max-width: var(--page-max); min-height: 640px; margin: 0 auto; }
+.o-error__text { position: relative; z-index: 2; max-width: 640px; padding: 96px 0 96px 58px; }
+.o-error__label {
+  font-weight: 500; font-size: 16px; line-height: 19px; letter-spacing: .04em;
+  text-transform: uppercase; white-space: pre; color: var(--lime);
+}
+.o-error__title {
+  margin: 21px 0 0 -4px;
+  font-family: var(--font-display); font-size: 64px; line-height: 72px; text-transform: uppercase;
+}
+.o-error__accent { display: block; color: var(--lime); }
+.o-error__lead { max-width: 480px; margin-top: 40px; font-size: 21px; line-height: 28px; }
+.o-error__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+
+/* Иллюстрация: розовый всплеск с кодом ошибки. Размеры — в долях ширины всплеска (754px) */
+.o-error__art {
+  --u: calc(100cqw / 754);
+  position: absolute; z-index: 1; left: 54.6875%; top: -10px;
+  width: 58.906%; aspect-ratio: 754 / 661.673;
+  container-type: inline-size;
+}
+.o-error__splash { position: absolute; inset: 0; width: 100%; height: 100%; }
+.o-error__splash-small {
+  position: absolute; left: calc(412 * var(--u)); top: calc(526 * var(--u));
+  width: calc(150 * var(--u)); height: calc(132 * var(--u));
+  rotate: 14deg;
+}
+.o-error__code {
+  /* По центру звезды (377px из 754): там розовое поле шире всего */
+  position: absolute; left: calc(117 * var(--u)); width: calc(520 * var(--u)); top: calc(272 * var(--u));
+  font-family: var(--font-display); font-size: calc(132 * var(--u)); line-height: 1;
+  text-align: center; color: var(--ink);
+}
+
+/* ---------- Страница статьи ---------- */
+
+/* Лаймовые варианты блоков гайда */
+.o-summary__box--lime { background: var(--lime); }
+.m-callout--lime { background: var(--lime); }
+.m-more-card--cyan { background: var(--cyan); --tag: var(--cyan); }
+
+/* o-article: текст статьи — лид и главы без разделительных линий */
+.o-article { padding-top: 40px; }
+.o-article__lead {
+  max-width: 772px; margin-left: 198px;
+  font-family: var(--font-text); font-size: 24px; line-height: 36px; letter-spacing: -.01em;
+}
+.o-article .m-step { padding: 24px 0 72px; }
+.o-article .m-step:last-child { padding-bottom: 56px; }
+.o-article .m-step::before { content: none; }
+.o-article .m-step__num { padding-top: 26px; }
+.m-step__text p + p { margin-top: 24px; }
+.o-article .m-step__extra { margin-top: 52px; }
+
+/* m-layers: три карточки «до, во время и после дождя» */
+.m-layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.m-layer {
+  display: flex; flex-direction: column;
+  min-height: 380px; padding: 23px 22px 32px 24px; border-radius: 44px; color: var(--ink);
+}
+.m-layer--lilac { background: var(--lilac); }
+.m-layer--lime { background: var(--lime); }
+.m-layer--pink { background: var(--pink); }
+.m-layer__splash { width: 64px; height: 56.96px; margin-left: -1px; }
+.m-layer__title {
+  margin-top: 35px;
+  font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; letter-spacing: -.04em;
+}
+.m-layer__text {
+  max-width: 330px; margin-top: 24px;
+  font-family: var(--font-text); font-size: 19px; line-height: 1.37; letter-spacing: -.01em;
+}
+
+.o-picks--article { padding-top: 44px; }

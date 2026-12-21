@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страница не найдена — ПШИК</title>
+  <meta name="description" content="Такой страницы нет на ПШИК. Вернитесь на главную или почитайте гайд об ароматах.">
+  <meta name="theme-color" content="#171717">
+  <meta name="robots" content="noindex">
+  <!-- Превью ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ПШИК">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Страница не найдена — ПШИК">
+  <meta property="og:description" content="Такой страницы нет на ПШИК. Вернитесь на главную или почитайте гайд об ароматах.">
+  <meta property="og:image" content="https://hseadc.github.io/Scentflow/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ПШИК — медиа об ароматах и моментах">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/pshik/splash-pink.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="Stylesheets/style.css">
+</head>
+<!-- Шаблон t-page, страница ошибки: шапка → обложка 404 → бегущая строка → подвал.
+     На GitHub Pages открывается на любом несуществующем адресе, поэтому ссылки
+     при сборке переписываются от корня сайта (плагин в vite.config.js) -->
+<body class="t-page">
+
+  <!-- Организм o-header = атом a-logo + молекула m-nav -->
+  <header class="o-header">
+    <a class="a-logo" href="index.html" aria-label="ПШИК — на главную">
+      <img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt="">
+      <span class="a-logo__word">ПШИК</span>
+    </a>
+    <nav class="m-nav" aria-label="Главное меню">
+      <a class="a-nav-link a-nav-link--lime" href="index.html">Главная</a>
+      <a class="a-nav-link a-nav-link--cyan" href="guide.html">Гайд</a>
+      <a class="a-nav-link a-nav-link--yellow" href="styleguide-pshik.html">Стайлгайд</a>
+      <a class="a-nav-link a-nav-link--pink" href="about.html">О нас</a>
+      <a class="a-nav-link a-nav-link--lilac" href="404.html" aria-current="page">404</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Организм o-error = подпись + заголовок + лид + две кнопки + всплеск с кодом ошибки -->
+    <section class="o-error" aria-labelledby="error-title">
+      <div class="o-error__inner">
+        <div class="o-error__text">
+          <p class="o-error__label">(&nbsp; Ошибка 404 &nbsp;)</p>
+          <h1 class="o-error__title" id="error-title">Такого запаха <span class="o-error__accent">у нас нет</span></h1>
+          <p class="o-error__lead">Похоже, страница выветрилась. Зато на главной всё на месте — и ароматы, и гайды.</p>
+          <div class="o-error__actions">
+            <a class="a-button a-button--pink a-button--about" href="index.html">На главную</a>
+            <a class="a-button a-button--ghost a-button--about" href="guide.html">Читать гайд</a>
+          </div>
+        </div>
+        <div class="o-error__art" aria-hidden="true">
+          <img class="o-error__splash" src="images/pshik/splash-pink.svg" width="754" height="661.673" alt="">
+          <img class="o-error__splash-small" src="images/pshik/about/splash-lime-soft.svg" width="150" height="132" alt="">
+          <span class="o-error__code">404</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Организм o-ticker: бегущая строка рубрик. Второй список — копия для бесшовной прокрутки -->
+    <div class="o-ticker" aria-label="Рубрики">
+      <div class="o-ticker__track">
+        <ul class="m-rubrics">
+          <li class="a-rubric a-rubric--lime">Статьи</li>
+          <li class="a-rubric a-rubric--cyan">Гайды</li>
+          <li class="a-rubric a-rubric--lilac">Тренды</li>
+          <li class="a-rubric a-rubric--pink">Подборки</li>
+          <li class="a-rubric a-rubric--yellow">Ароматы</li>
+        </ul>
+        <ul class="m-rubrics" aria-hidden="true">
+          <li class="a-rubric a-rubric--lime">Статьи</li>
+          <li class="a-rubric a-rubric--cyan">Гайды</li>
+          <li class="a-rubric a-rubric--lilac">Тренды</li>
+          <li class="a-rubric a-rubric--pink">Подборки</li>
+          <li class="a-rubric a-rubric--yellow">Ароматы</li>
+        </ul>
+      </div>
+    </div>
+
+
+  </main>
+
+  <!-- Организм o-footer = описание + навигация + соцсети + авторы + большой логотип -->
+  <footer class="o-footer">
+    <div class="o-footer__top">
+      <p class="o-footer__about">Медиа об ароматах и о том, <br>что они делают с нами</p>
+      <nav class="m-footer-nav" aria-label="Разделы">
+        <a class="a-footer-link" href="index.html#articles">Статьи</a>
+        <a class="a-footer-link" href="guide.html">Гайды</a>
+        <a class="a-footer-link" href="index.html#trends">Тренды</a>
+      </nav>
+      <nav class="m-socials" aria-label="Соцсети">
+        <a class="a-footer-link a-footer-link--regular" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+        <a class="a-footer-link a-footer-link--regular" href="https://vk.com/" target="_blank" rel="noopener">VK</a>
+        <a class="a-footer-link a-footer-link--regular" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+    <div class="m-authors">
+      <p class="m-authors__label">Авторы проекта</p>
+      <ul class="m-authors__list">
+        <li><img class="m-authors__photo" src="images/pshik/author-matvey.jpg" width="52" height="52" alt="Матвей"></li>
+        <li><img class="m-authors__photo" src="images/pshik/author-liza.jpg" width="52" height="52" alt="Лиза"></li>
+        <li><img class="m-authors__photo" src="images/pshik/author-nastya.jpg" width="52" height="52" alt="Настя"></li>
+      </ul>
+      <p class="m-authors__names">Матвей · Лиза · Настя</p>
+    </div>
+    <div class="o-footer__brand" aria-hidden="true">
+      <img class="o-footer__splash" src="images/pshik/footer-splash.svg" width="419" height="367" alt="">
+      <span class="o-footer__word">ПШИК</span>
+      <img class="o-footer__splash o-footer__splash--front" src="images/pshik/footer-splash-front.svg" width="419" height="367" alt="">
+    </div>
+  </footer>
+
+  <script type="module" src="javascripts/scripts.js"></script>
+</body>
+</html>

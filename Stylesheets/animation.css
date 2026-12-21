@@ -268,6 +268,28 @@
 .o-pick--mail .o-pick__splash { animation: spin 40s linear infinite; }
 .o-pick--mail .o-pick__splash--right { animation-direction: reverse; }
 
+/* ---------- Страница 404 ---------- */
+
+/* Текст выезжает, всплеск выпрыгивает и дышит, цифры покачиваются */
+.o-error__text { animation: fade-up .8s cubic-bezier(.2, .8, .2, 1) both; }
+.o-error__art { animation: pop-in .9s .15s cubic-bezier(.3, 1.4, .5, 1) both; }
+.o-error__splash { animation: breathe 7s ease-in-out infinite; transform-origin: 50% 50%; }
+.o-error__splash-small { animation: spin 22s linear infinite; }
+.o-error__code { animation: float 4s ease-in-out infinite; }
+.a-button--ghost:hover { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--white), 0 8px 0 var(--lime); }
+
+/* Статья: карточки слоёв появляются по очереди, при наведении приподнимаются,
+   всплеск в них проворачивается */
+.js .m-layers [data-reveal]:nth-child(2) { transition-delay: .1s; }
+.js .m-layers [data-reveal]:nth-child(3) { transition-delay: .2s; }
+.m-layer__splash { transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.m-layer:hover .m-layer__splash { transform: rotate(90deg) scale(1.1); }
+/* После появления возвращаем карточкам их собственный переход и подъём при наведении */
+.js .m-layer[data-reveal].is-visible,
+.js .m-product[data-reveal].is-visible { transition: opacity .7s ease, transform .35s cubic-bezier(.3, 1.4, .5, 1); transition-delay: 0s; }
+.js .m-layer[data-reveal].is-visible:hover { transform: translateY(-6px) rotate(-1deg); }
+.js .m-product[data-reveal].is-visible:hover { transform: translateY(-6px); }
+
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.75); opacity: .6; } }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(-2deg); } }
