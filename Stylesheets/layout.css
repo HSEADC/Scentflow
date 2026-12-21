@@ -1037,7 +1037,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 }
 .m-avatars__photo {
   position: absolute; width: calc(150 * var(--u)); height: calc(150 * var(--u));
-  border-radius: 50%;
+  border: max(2px, calc(3 * var(--u))) solid var(--ink); border-radius: 50%;
+  background: var(--ink); object-fit: cover;
 }
 .m-avatars__photo--1 { left: 0; top: calc(30 * var(--u)); }
 .m-avatars__photo--2 { left: calc(120 * var(--u)); top: 0; z-index: 1; }
@@ -1110,7 +1111,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 }
 .m-author__photo {
   position: absolute; left: calc(88 * var(--u)); top: calc(52 * var(--u));
-  width: calc(200 * var(--u)); height: calc(200 * var(--u)); border-radius: 50%;
+  width: calc(200 * var(--u)); height: calc(200 * var(--u));
+  border: max(2px, calc(3 * var(--u))) solid var(--ink); border-radius: 50%;
+  background: var(--ink); object-fit: cover;
 }
 .m-author__name {
   position: absolute; left: 0; right: 0; top: calc(300 * var(--u));
