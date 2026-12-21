@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDP, EDT, Parfum: что значат буквы на флаконе — ПШИК</title>
+  <meta name="description" content="Гайд ПШИК: что значат EDP, EDT и Parfum на этикетке, чем отличаются концентрации и как выбрать аромат под ситуацию.">
+  <link rel="icon" href="images/pshik/splash-pink.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="Stylesheets/style.css">
+</head>
+<!-- Шаблон t-page, страница гайда: шапка → обложка гайда → коротко → пошаговый гайд →
+     ароматы из гайда → читай ещё → паттерн → подписка → подвал -->
+<body class="t-page">
+
+  <!-- Организм o-header = атом a-logo + молекула m-nav + атом a-button -->
+  <header class="o-header">
+    <a class="a-logo" href="index.html" aria-label="ПШИК — на главную">
+      <img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt="">
+      <span class="a-logo__word">ПШИК</span>
+    </a>
+    <nav class="m-nav" aria-label="Главное меню">
+      <a class="a-nav-link a-nav-link--lime" href="index.html#articles">Статьи</a>
+      <a class="a-nav-link a-nav-link--cyan" href="guide.html" aria-current="page">Гайды</a>
+      <a class="a-nav-link a-nav-link--lilac" href="index.html#trends">Тренды</a>
+      <a class="a-nav-link a-nav-link--pink" href="index.html#pick">Подборки</a>
+      <a class="a-nav-link" href="index.html#about">Кто мы</a>
+    </nav>
+    <a class="a-button a-button--pink a-button--header" href="index.html#collection">Подобрать аромат →</a>
+  </header>
+
+  <main>
+
+    <!-- 01 · Организм o-cover = молекула m-meta + иллюстрация + заголовок + лид + теги + молекула m-byline -->
+    <article class="o-cover" aria-labelledby="cover-title">
+      <div class="o-cover__inner">
+        <ul class="m-meta" aria-label="О гайде">
+          <li class="m-meta__chip m-meta__chip--solid">Гайды</li>
+          <li class="m-meta__chip">
+            <span class="a-level" aria-hidden="true"><span></span><span></span><span></span></span>
+            Для начинающих
+          </li>
+          <li class="m-meta__date"><time datetime="2026-09-28">28.09.26</time></li>
+          <li class="m-meta__time">3 мин чтения</li>
+        </ul>
+
+        <div class="o-cover__main">
+          <img class="o-cover__art" src="images/pshik/guide/cover-bottle.svg" width="420" height="420" alt="">
+          <div class="o-cover__text">
+            <h1 class="a-title a-title--cover" id="cover-title">EDP, EDT, Parfum <br>Что значат буквы <br>на флаконе?</h1>
+            <p class="o-cover__lead">Что можно узнать о парфюме по трём буквам на этикетке? Сравним концентрации, стойкость и шлейф.</p>
+            <ul class="m-tags" aria-label="Теги">
+              <li class="a-tag">EDP</li>
+              <li class="a-tag">EDT</li>
+              <li class="a-tag">Parfum</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Молекула m-byline = автор + кнопки «Сохранить» и «Поделиться» -->
+        <div class="m-byline">
+          <span class="m-byline__avatar" aria-hidden="true"></span>
+          <p class="m-byline__author">
+            <span class="m-byline__name">Марк Орлов</span>
+            <span class="m-byline__role">Редактор гайдов ПШИК</span>
+          </p>
+          <button class="a-pill-button m-byline__save" type="button" aria-pressed="false" data-save>
+            <img src="images/pshik/guide/icon-bookmark.svg" width="11.5556" height="14.2222" alt="">
+            <span data-save-label>Сохранить</span>
+          </button>
+          <button class="a-pill-button a-pill-button--round" type="button" aria-label="Поделиться" data-share>
+            <img src="images/pshik/guide/icon-share.svg" width="16" height="16" alt="">
+          </button>
+        </div>
+        <p class="m-byline__toast" data-share-note aria-live="polite"></p>
+      </div>
+    </article>
+
+    <!-- 02 · Организм o-summary: коротко, если нет трёх минут -->
+    <section class="t-container o-summary" aria-labelledby="summary-title" data-reveal>
+      <div class="o-summary__box">
+        <div class="o-summary__head">
+          <h2 class="o-summary__title" id="summary-title">Коротко</h2>
+          <p class="o-summary__note">Если нет 3 минут</p>
+        </div>
+        <div class="o-summary__col">
+          <p class="o-summary__label">Что происходит</p>
+          <p class="o-summary__text">Буквы на флаконе — это доля парфюмерного масла: Parfum 20–40%, EDP 15–20%, EDT 5–15%, EDC 2–5%.</p>
+        </div>
+        <div class="o-summary__col">
+          <p class="o-summary__label">Почему это важно тебе</p>
+          <p class="o-summary__text o-summary__text--wide">Концентрация меняет стойкость, а не громкость: в офис и в жару — EDT, вечером и в холод — EDP или Parfum.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Организм o-steps = четыре молекулы m-step (всплеск с номером + заголовок + текст) -->
+    <section class="t-container o-steps" aria-label="Пошаговый гайд">
+      <ol class="o-steps__list">
+        <li class="m-step" data-reveal>
+          <span class="m-step__num" aria-hidden="true"><img src="images/pshik/guide/step-splash.svg" width="112" height="99.68" alt="">01</span>
+          <h2 class="m-step__title">Прочитай этикетку</h2>
+          <p class="m-step__text">Буквы на флаконе обозначают концентрацию — сколько парфюмерного масла растворено в спирте. Чем его больше, тем дольше аромат остаётся на коже.</p>
+          <!-- Молекула m-strength: четыре карточки концентраций, полоска — доля масла -->
+          <ul class="m-strength m-step__extra" aria-label="Доля парфюмерного масла">
+            <li class="m-strength__card m-strength__card--dark" style="--share: 1">
+              <span class="m-strength__name">Parfum</span>
+              <span class="m-strength__value">20–40%</span>
+              <span class="m-strength__bar" aria-hidden="true"></span>
+            </li>
+            <li class="m-strength__card" style="--share: .5">
+              <span class="m-strength__name">EDP</span>
+              <span class="m-strength__value">15–20%</span>
+              <span class="m-strength__bar" aria-hidden="true"></span>
+            </li>
+            <li class="m-strength__card" style="--share: .372">
+              <span class="m-strength__name">EDT</span>
+              <span class="m-strength__value">5–15%</span>
+              <span class="m-strength__bar" aria-hidden="true"></span>
+            </li>
+            <li class="m-strength__card" style="--share: .124">
+              <span class="m-strength__name">EDC</span>
+              <span class="m-strength__value">2–5%</span>
+              <span class="m-strength__bar" aria-hidden="true"></span>
+            </li>
+          </ul>
+        </li>
+        <li class="m-step" data-reveal>
+          <span class="m-step__num" aria-hidden="true"><img src="images/pshik/guide/step-splash.svg" width="112" height="99.68" alt="">02</span>
+          <h2 class="m-step__title">Сравни стойкость и шлейф</h2>
+          <p class="m-step__text">В карточке аромата ты увидишь две шкалы — стойкость и шлейф. В подборе можно выбрать оба параметра.</p>
+          <p class="m-callout m-step__extra">Стойкость — как долго ты чувствуешь аромат. <br>Шлейф — на каком расстоянии его замечают другие.</p>
+        </li>
+        <li class="m-step" data-reveal>
+          <span class="m-step__num" aria-hidden="true"><img src="images/pshik/guide/step-splash.svg" width="112" height="99.68" alt="">03</span>
+          <h2 class="m-step__title">Узнай, как раскрывается аромат</h2>
+          <p class="m-step__text">Аромат звучит в три этапа: верхние ноты, сердце и база — то, что остаётся к драй-дауну. Концентрация почти не трогает начало, но растягивает базу.</p>
+        </li>
+        <li class="m-step" data-reveal>
+          <span class="m-step__num" aria-hidden="true"><img src="images/pshik/guide/step-splash.svg" width="112" height="99.68" alt="">04</span>
+          <h2 class="m-step__title">Выбери аромат под ситуацию</h2>
+          <p class="m-step__text">Подумай, где ты проведёшь день, как долго будешь вне дома и насколько близко к тебе будут другие люди. Так проще выбрать подходящую концентрацию.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 04 · Организм o-picks = заголовок + четыре молекулы m-product -->
+    <section class="t-container o-picks" aria-labelledby="picks-title">
+      <h2 class="a-title a-title--block" id="picks-title" data-reveal>Ароматы из гайда</h2>
+      <ul class="o-picks__list">
+        <li class="m-product" data-reveal>
+          <div class="m-product__media">
+            <img class="m-product__photo" src="images/pshik/guide/rec-skin.jpg" width="142" height="142" alt="Флакон Skin, CLEAN Reserve">
+            <img class="m-product__splash" src="images/pshik/guide/rec-splash.svg" width="145.532" height="127.712" alt="">
+          </div>
+          <button class="m-product__save" type="button" aria-pressed="false" aria-label="Сохранить Skin" data-save>
+            <img src="images/pshik/guide/icon-bookmark.svg" width="12" height="14.6" alt="">
+          </button>
+          <h3 class="m-product__name"><a href="index.html#collection">Skin</a></h3>
+          <p class="m-product__brand">CLEAN Reserve</p>
+          <p class="m-product__info"><span class="a-badge">EDP</span>мягкий мускус</p>
+          <p class="m-product__foot">01 <span aria-hidden="true">/</span> Из гайда</p>
+        </li>
+        <li class="m-product" data-reveal>
+          <div class="m-product__media">
+            <img class="m-product__photo" src="images/pshik/guide/rec-rain.jpg" width="142" height="142" alt="Флакон When the Rain Stops, Maison Margiela">
+            <img class="m-product__splash" src="images/pshik/guide/rec-splash.svg" width="145.532" height="127.712" alt="">
+          </div>
+          <button class="m-product__save" type="button" aria-pressed="false" aria-label="Сохранить When the Rain Stops" data-save>
+            <img src="images/pshik/guide/icon-bookmark.svg" width="12" height="14.6" alt="">
+          </button>
+          <h3 class="m-product__name"><a href="index.html#collection">When the Rain Stops</a></h3>
+          <p class="m-product__brand">Maison Margiela</p>
+          <p class="m-product__info"><span class="a-badge">EDT</span>воздух после дождя</p>
+          <p class="m-product__foot">02 <span aria-hidden="true">/</span> Из гайда</p>
+        </li>
+        <li class="m-product" data-reveal>
+          <div class="m-product__media">
+            <img class="m-product__photo" src="images/pshik/guide/rec-sunday.jpg" width="142" height="142" alt="Флакон Lazy Sunday Morning, Maison Margiela">
+            <img class="m-product__splash" src="images/pshik/guide/rec-splash.svg" width="145.532" height="127.712" alt="">
+          </div>
+          <button class="m-product__save" type="button" aria-pressed="false" aria-label="Сохранить Lazy Sunday Morning" data-save>
+            <img src="images/pshik/guide/icon-bookmark.svg" width="12" height="14.6" alt="">
+          </button>
+          <h3 class="m-product__name"><a href="index.html#collection">Lazy Sunday Morning</a></h3>
+          <p class="m-product__brand">Maison Margiela</p>
+          <p class="m-product__info"><span class="a-badge">EDT</span>свежее бельё</p>
+          <p class="m-product__foot">03 <span aria-hidden="true">/</span> Из гайда</p>
+        </li>
+        <li class="m-product" data-reveal>
+          <div class="m-product__media">
+            <img class="m-product__photo" src="images/pshik/guide/rec-neroli.jpg" width="142" height="142" alt="Флакон Neroli Portofino, Tom Ford">
+            <img class="m-product__splash" src="images/pshik/guide/rec-splash.svg" width="145.532" height="127.712" alt="">
+          </div>
+          <button class="m-product__save" type="button" aria-pressed="false" aria-label="Сохранить Neroli Portofino" data-save>
+            <img src="images/pshik/guide/icon-bookmark.svg" width="12" height="14.6" alt="">
+          </button>
+          <h3 class="m-product__name"><a href="index.html#collection">Neroli Portofino</a></h3>
+          <p class="m-product__brand">Tom Ford</p>
+          <p class="m-product__info"><span class="a-badge">EDP</span>цитрусы и нероли</p>
+          <p class="m-product__foot">04 <span aria-hidden="true">/</span> Из гайда</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 05 · Организм o-more = заголовок + три молекулы m-more-card -->
+    <section class="t-container o-more" aria-labelledby="more-title">
+      <h2 class="a-title a-title--block" id="more-title" data-reveal>Читай ещё</h2>
+      <ul class="o-more__list">
+        <li data-reveal>
+          <a class="m-more-card m-more-card--lime" href="index.html#articles">
+            <img class="m-more-card__art" src="images/pshik/guide/more-cloud.svg" width="183" height="183" alt="">
+            <span class="m-more-card__arrow" aria-hidden="true">↗</span>
+            <span class="m-more-card__title">Чем пахнет город <br>после дождя?</span>
+            <span class="m-more-card__tag">Статьи</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="m-more-card m-more-card--lilac" href="index.html#trends">
+            <span class="m-more-card__art m-print" aria-hidden="true">
+              <span class="m-print__box"><img src="images/pshik/guide/more-print.svg" width="104" height="137.5" alt=""></span>
+              <img class="m-print__sparkle m-print__sparkle--cyan" src="images/pshik/guide/more-sparkle-cyan.svg" width="34.55" height="36.78" alt="">
+              <img class="m-print__sparkle m-print__sparkle--dark" src="images/pshik/guide/more-sparkle-dark.svg" width="37.7" height="40.1" alt="">
+            </span>
+            <span class="m-more-card__arrow" aria-hidden="true">↗</span>
+            <span class="m-more-card__title">Почему в моде запах чистой кожи?</span>
+            <span class="m-more-card__tag">Тренды</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="m-more-card m-more-card--yellow" href="index.html#collection">
+            <img class="m-more-card__art" src="images/pshik/guide/more-skin.png" width="183" height="183" alt="">
+            <span class="m-more-card__arrow" aria-hidden="true">↗</span>
+            <span class="m-more-card__title">Second Skin. <br>CLEAN Reserve · Skin</span>
+            <span class="m-more-card__tag">Ароматы</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Паттерн из всплесков — разделитель перед тёмным низом страницы -->
+    <div class="a-pattern" role="presentation"></div>
+
+    <!-- Организм o-subscribe = заголовок + молекула m-subscribe (форма) -->
+    <section class="o-subscribe" aria-labelledby="subscribe-title">
+      <h2 class="a-title a-title--subscribe" id="subscribe-title" data-reveal>Один пшик в неделю —<br> об ароматах и моментах</h2>
+      <form class="m-subscribe" data-subscribe novalidate data-reveal>
+        <label class="u-visually-hidden" for="subscribe-email">Ваш email</label>
+        <input class="m-subscribe__input" id="subscribe-email" name="email" type="email" placeholder="Ваш email" autocomplete="email" required>
+        <button class="a-button a-button--lime m-subscribe__button" type="submit">Подписаться</button>
+      </form>
+      <p class="o-subscribe__note" data-subscribe-note aria-live="polite">Отписаться можно в один клик</p>
+    </section>
+
+  </main>
+
+  <!-- Организм o-footer = описание + навигация + соцсети + авторы + большой логотип -->
+  <footer class="o-footer">
+    <div class="o-footer__top">
+      <p class="o-footer__about">Медиа об ароматах и о том, <br>что они делают с нами</p>
+      <nav class="m-footer-nav" aria-label="Разделы">
+        <a class="a-footer-link" href="index.html#articles">Статьи</a>
+        <a class="a-footer-link" href="guide.html">Гайды</a>
+        <a class="a-footer-link" href="index.html#trends">Тренды</a>
+      </nav>
+      <nav class="m-socials" aria-label="Соцсети">
+        <a class="a-footer-link a-footer-link--regular" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+        <a class="a-footer-link a-footer-link--regular" href="https://vk.com/" target="_blank" rel="noopener">VK</a>
+        <a class="a-footer-link a-footer-link--regular" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+    <div class="m-authors">
+      <p class="m-authors__label">Авторы проекта</p>
+      <ul class="m-authors__list">
+        <li><img class="m-authors__photo" src="images/pshik/author-matvey.png" width="52" height="52" alt="Матвей"></li>
+        <li><img class="m-authors__photo" src="images/pshik/author-liza.png" width="52" height="52" alt="Лиза"></li>
+        <li><img class="m-authors__photo" src="images/pshik/author-nastya.png" width="52" height="52" alt="Настя"></li>
+      </ul>
+      <p class="m-authors__names">Матвей · Лиза · Настя</p>
+    </div>
+    <div class="o-footer__brand" aria-hidden="true">
+      <img class="o-footer__splash" src="images/pshik/footer-splash.svg" width="419" height="367" alt="">
+      <span class="o-footer__word">ПШИК</span>
+      <img class="o-footer__splash o-footer__splash--front" src="images/pshik/footer-splash-front.svg" width="419" height="367" alt="">
+    </div>
+  </footer>
+
+  <script type="module" src="javascripts/scripts.js"></script>
+</body>
+</html>

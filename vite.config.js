@@ -14,6 +14,7 @@ export default defineConfig({
     rollupOptions: {
       input: [
         path.join(root, 'index.html'),
+        path.join(root, 'guide.html'),
         path.join(root, 'styleguide.html')
       ]
     }

@@ -1,5 +1,6 @@
-/* Главная ПШИК: появление блоков, карусель коллекции,
-   перетаскивание галереи трендов и проверка формы подписки. */
+/* ПШИК: появление блоков, карусель коллекции, перетаскивание галереи трендов,
+   проверка формы подписки; на странице гайда — «Сохранить» и «Поделиться».
+   Каждый блок работает, только если его разметка есть на странице. */
 (function () {
   'use strict';
 
@@ -141,6 +142,43 @@
       form.classList.remove('is-invalid');
       note.classList.remove('is-error');
       note.textContent = defaultNote;
+    });
+  }
+
+  /* ---------- Гайд: кнопки «Сохранить» (закладки) ---------- */
+  document.querySelectorAll('[data-save]').forEach(function (button) {
+    var label = button.querySelector('[data-save-label]');
+    button.addEventListener('click', function () {
+      var saved = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(saved));
+      if (label) label.textContent = saved ? 'Сохранено' : 'Сохранить';
+    });
+  });
+
+  /* ---------- Гайд: «Поделиться» — системное меню или копирование ссылки ---------- */
+  var shareButton = document.querySelector('[data-share]');
+  if (shareButton) {
+    var shareNote = document.querySelector('[data-share-note]');
+    var noteTimer;
+    var showNote = function (text) {
+      if (!shareNote) return;
+      shareNote.textContent = text;
+      shareNote.classList.add('is-shown');
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(function () { shareNote.classList.remove('is-shown'); }, 2200);
+    };
+    shareButton.addEventListener('click', function () {
+      var data = { title: document.title, url: location.href };
+      if (navigator.share) {
+        navigator.share(data).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(data.url).then(
+          function () { showNote('Ссылка скопирована'); },
+          function () { showNote('Не получилось скопировать ссылку'); }
+        );
+      } else {
+        showNote(data.url);
+      }
     });
   }
 })();

@@ -46,14 +46,6 @@
 }
 
 @media (max-width: 900px) {
-  /* Гайд: флаконы уходят под текст */
-  .o-guide { padding-bottom: 280px; }
-  .m-concentrations { right: 50%; bottom: 24px; transform: translateX(50%) scale(.8); transform-origin: bottom center; }
-}
-
-@media (max-width: 760px) {
-  :root { --page-pad: 16px; --section-gap: 56px; --section-gap-tight: 40px; }
-
   /* Шапка: логотип и кнопка сверху, меню — прокручиваемой строкой ниже */
   .o-header { flex-wrap: wrap; height: auto; padding-top: 16px; padding-bottom: 12px; row-gap: 16px; }
   .o-header .a-button--header { margin-left: auto; padding: 12px 18px; font-size: 14px; }
@@ -63,6 +55,15 @@
   }
   .m-nav::-webkit-scrollbar { display: none; }
   .a-nav-link { flex: none; }
+
+  /* Гайд: флаконы уходят под текст */
+  .o-guide { padding-bottom: 280px; }
+  .m-concentrations { right: 50%; bottom: 24px; transform: translateX(50%) scale(.8); transform-origin: bottom center; }
+}
+
+@media (max-width: 760px) {
+  :root { --page-pad: 16px; --section-gap: 56px; --section-gap-tight: 40px; }
+
 
   /* Обложка: текст, под ним иллюстрация */
   .o-hero__inner { min-height: 0; padding-bottom: 0; }
@@ -125,13 +126,112 @@
 
   .o-subscribe { padding: 80px 16px; }
   .a-title--subscribe { font-size: 30px; }
-  .m-subscribe { height: auto; flex-direction: column; gap: 8px; margin-top: 32px; }
-  .m-subscribe__input { height: 48px; }
-  .m-subscribe__button { height: 52px; }
+  /* Форма: поле и кнопка — два отдельных блока одной ширины */
+  .m-subscribe { height: auto; flex-direction: column; gap: 10px; margin-top: 32px; padding: 0; border: 0; border-radius: 0; }
+  .m-subscribe__input {
+    flex: none; height: 56px; padding: 0 20px; border: 1px solid var(--line); border-radius: 20px;
+    background: rgba(255, 255, 255, .04); font-size: 16px; transition: border-color .2s ease;
+  }
+  .m-subscribe__input:focus { border-color: var(--lime); }
+  .m-subscribe.is-invalid .m-subscribe__input { border-color: var(--pink); }
+  .m-subscribe__button { height: 56px; width: 100%; }
 
   .o-footer { padding-top: 48px; }
   .o-footer__top { grid-template-columns: 1fr; gap: 24px; }
   .m-socials { justify-content: flex-start; padding-top: 0; }
   .m-authors { padding-top: 32px; }
   .o-footer__brand { margin-top: 24px; }
+}
+
+/* ---------- Страница гайда ---------- */
+
+@media (max-width: 1240px) {
+  .o-cover__inner { padding-left: var(--page-pad); padding-right: var(--page-pad); }
+  .o-cover__art { width: 360px; height: 360px; margin-left: 0; }
+  .o-cover__text { margin-left: 56px; }
+  .a-title--cover { font-size: 48px; line-height: 56px; }
+  .m-byline { max-width: none; margin-left: 0; }
+}
+
+@media (max-width: 1100px) {
+  .o-cover__art { width: 300px; height: 300px; }
+  .o-cover__text { margin: 0 0 0 40px; }
+  .a-title--cover { font-size: 42px; line-height: 50px; }
+  .o-cover__lead { font-size: 20px; }
+  .m-tags { margin-top: 32px; }
+  .m-byline { margin-top: 56px; }
+  .m-byline__toast { right: var(--page-pad); }
+
+  .o-summary__box { grid-template-columns: 150px 1fr 1fr; column-gap: 24px; max-width: none; }
+
+  .m-step { grid-template-columns: 0 112px 28px minmax(0, 1fr) 0; }
+  .m-step::before { left: 0; right: 0; }
+  .m-strength { gap: 12px; }
+  .m-strength__value { font-size: 32px; }
+
+  .o-picks__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .o-cover__main { flex-direction: column; margin-top: 32px; }
+  .o-cover__art { width: 240px; height: 240px; }
+  .o-cover__text { margin: 24px 0 0; }
+
+  .o-summary__box { grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+  .o-summary__head { grid-column: 1 / -1; }
+
+  .m-strength { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-callout { padding: 24px 40px; }
+
+  .o-more__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .o-cover { border-radius: 24px 24px 0 0; }
+  .o-cover__inner { padding-top: 32px; padding-bottom: 28px; }
+  .m-meta { gap: 8px 10px; }
+  .o-cover__art { width: 190px; height: 190px; }
+  .a-title--cover { font-size: clamp(28px, 8.4vw, 40px); line-height: 1.17; }
+  .a-title--cover br { display: none; }
+  .o-cover__lead { margin-top: 16px; font-size: 17px; }
+  .m-tags { margin-top: 24px; }
+  .m-byline { margin-top: 36px; }
+  .m-byline__save span { display: none; }
+  .m-byline__save { width: 39.11px; padding: 0; }
+
+  .o-summary { padding-top: 32px; }
+  .o-summary__box { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px 24px; }
+  .o-summary__text { max-width: none; font-size: 16px; }
+
+  .o-steps { padding-top: 24px; }
+  .m-step { grid-template-columns: 0 64px 16px minmax(0, 1fr) 0; padding: 32px 0 36px; }
+  .m-step:last-child { padding-bottom: 24px; }
+  .m-step__num { width: 64px; height: 57px; padding-top: 16px; font-size: 20px; line-height: 24px; }
+  .m-step__title { font-size: 24px; line-height: 30px; }
+  .m-step__text { margin-top: 12px; font-size: 17px; line-height: 26px; }
+  .m-step__extra { margin-top: 28px; }
+  .m-strength { gap: 10px; }
+  .m-strength__card { height: 124px; padding: 16px; border-radius: 26px; }
+  .m-strength__name { font-size: 18px; }
+  .m-strength__value { margin-top: 18px; font-size: clamp(20px, 6.4vw, 28px); }
+  .m-strength__bar { left: 16px; top: auto; bottom: 18px; height: 6px; width: calc(var(--share) * (100% - 32px)); }
+  .m-callout { padding: 20px 22px; border-radius: 28px; font-size: 17px; }
+  .m-callout br { display: none; }
+
+  .a-title--block { font-size: 28px; line-height: 34px; }
+  /* Ароматы — горизонтальная лента с прилипанием */
+  .o-picks__list {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(78%, 280px);
+    margin-left: calc(-1 * var(--page-pad)); margin-right: calc(-1 * var(--page-pad));
+    padding: 0 var(--page-pad) 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--page-pad); scrollbar-width: none;
+  }
+  .o-picks__list::-webkit-scrollbar { display: none; }
+  .m-product { scroll-snap-align: start; }
+
+  .o-more { padding-top: 56px; padding-bottom: 64px; }
+  .o-more__list { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+  .m-more-card { height: 300px; border-radius: 36px; }
+  .m-more-card__art { top: 16px; width: 160px; height: 160px; margin-left: -80px; }
+  .m-more-card__title { top: auto; bottom: 72px; font-size: 22px; }
 }

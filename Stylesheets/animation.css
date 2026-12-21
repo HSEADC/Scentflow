@@ -110,6 +110,60 @@
 .o-hero__text { animation: fade-up .8s cubic-bezier(.2, .8, .2, 1) both; }
 .o-hero__art { animation: pop-in .9s .15s cubic-bezier(.3, 1.4, .5, 1) both; }
 
+/* ---------- Страница гайда ---------- */
+
+/* Обложка гайда: флакон «впрыгивает», дальше покачивается; текст выезжает снизу */
+.o-cover__art { animation: pop-in .9s .1s cubic-bezier(.3, 1.4, .5, 1) both, float 6s 1.1s ease-in-out infinite; }
+.o-cover__text,
+.m-meta { animation: fade-up .8s cubic-bezier(.2, .8, .2, 1) both; }
+.o-cover__text { animation-delay: .1s; }
+
+.a-tag,
+.a-pill-button,
+.m-product__save { transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+.a-tag:hover { background: var(--white); color: var(--ink); }
+.a-pill-button:hover,
+.m-product__save:hover { transform: translateY(-2px); }
+.a-pill-button:active,
+.m-product__save:active { transform: scale(.94); }
+/* Сохранено: иконка-закладка заливается */
+[data-save][aria-pressed="true"] { background: var(--yellow); }
+.m-byline__save[aria-pressed="true"] img { animation: pop-in .4s cubic-bezier(.3, 1.4, .5, 1); }
+
+/* Шаги: всплеск с номером вращается при наведении, полоски концентраций растут при появлении */
+.m-step__num img { transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.m-step:hover .m-step__num img { transform: rotate(72deg) scale(1.06); }
+.m-strength__bar { transition: transform 1s .35s cubic-bezier(.2, .8, .2, 1); }
+.js .m-step:not(.is-visible) .m-strength__bar { transform: scaleX(0); }
+.m-strength__card { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+.m-strength__card:hover { transform: translateY(-6px) rotate(-1.5deg); }
+.m-callout { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+.m-callout:hover { transform: rotate(-1deg) scale(1.01); }
+
+/* Карточки ароматов */
+.m-product { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+.m-product:hover { transform: translateY(-6px); }
+.m-product__photo { transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+.m-product:hover .m-product__photo { transform: scale(1.06) rotate(-3deg); }
+.m-product__splash { transition: transform .6s ease; }
+.m-product:hover .m-product__splash { transform: scaleY(-1) rotate(-25deg); }
+
+/* Читай ещё */
+.m-more-card { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+.m-more-card:hover { transform: translateY(-6px) rotate(-1deg); }
+.m-more-card__arrow { transition: transform .3s ease; }
+.m-more-card:hover .m-more-card__arrow { transform: translate(4px, -4px); }
+.m-more-card__art { transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+.m-more-card:hover .m-more-card__art { transform: scale(1.06); }
+.m-print__sparkle { animation: twinkle 2.4s ease-in-out infinite; }
+.m-print__sparkle--dark { animation-delay: 1.2s; }
+
+.js .o-picks__list [data-reveal]:nth-child(2),
+.js .o-more__list [data-reveal]:nth-child(2) { transition-delay: .1s; }
+.js .o-picks__list [data-reveal]:nth-child(3),
+.js .o-more__list [data-reveal]:nth-child(3) { transition-delay: .2s; }
+.js .o-picks__list [data-reveal]:nth-child(4) { transition-delay: .3s; }
+
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.75); opacity: .6; } }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(-2deg); } }
