@@ -58,7 +58,12 @@
 }
 
 @media (max-width: 900px) {
-  /* Гайд: флаконы уходят под текст */
+  /* Планшет: флаконы остаются справа от текста, как на ноутбуке, только мельче */
+  .m-concentrations { transform: scale(.6); }
+}
+
+@media (max-width: 760px) {
+  /* Телефон: флаконы уходят под текст */
   .o-guide { padding-bottom: 280px; }
   .m-concentrations { right: 50%; bottom: 24px; transform: translateX(50%) scale(.8); transform-origin: bottom center; }
 }
@@ -573,13 +578,19 @@
   .o-guide__art { right: 24px; width: 300px; height: 300px; }
 }
 @media (max-width: 900px) {
-  .o-guide--link { padding-bottom: 300px; }
-  .o-guide__body { max-width: none; }
-  .o-guide__art { top: auto; bottom: 16px; right: 50%; transform: translateX(50%); width: 270px; height: 270px; }
+  /* Планшет: обложка остаётся справа от текста, как на ноутбуке */
+  .o-guide__art { width: 240px; height: 240px; }
+  .o-guide__body { max-width: 58%; }
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  .o-guide .a-title--guide { font-size: 38px; line-height: 44px; }
+  .o-guide__text { font-size: 19px; line-height: 26px; }
+  .o-guide .a-button--guide { margin-top: 32px; }
 }
 @media (max-width: 760px) {
   .o-guide--link { padding-bottom: 260px; }
-  .o-guide__art { width: 230px; height: 230px; }
+  .o-guide__body { max-width: none; }
+  .o-guide__art { top: auto; bottom: 16px; right: 50%; transform: translateX(50%); width: 230px; height: 230px; }
 }
 
 /* Стайлгайд: фото носителей */
@@ -613,4 +624,10 @@
 }
 @media (max-width: 374px) {
   .a-nav-link { font-size: 14.5px; }
+}
+
+/* Планшет: подписка такой же плотности, как на ноутбуке */
+@media (max-width: 900px) and (min-width: 761px) {
+  .o-subscribe { padding-top: 110px; padding-bottom: 90px; }
+  .a-title--subscribe { font-size: 40px; line-height: 1.15; }
 }
