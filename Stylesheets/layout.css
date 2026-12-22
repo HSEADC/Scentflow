@@ -1385,3 +1385,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 /* Меню в подвале повторяет шапку: те же пункты и цветные полоски, светлый текст */
 .m-footer-nav--row { flex-direction: row; flex-wrap: wrap; gap: 16px 28px; padding-top: 16px; }
 .a-nav-link--footer { color: var(--paper); }
+
+/* Страница 404 без подвала: тёмный блок тянется до низа экрана, без белой полосы */
+.t-page--error { background: var(--ink); }
+.t-page--error .o-header { max-width: none; margin: 0; padding-left: max(var(--page-pad), (100% - var(--page-max)) / 2 + var(--page-pad)); padding-right: max(var(--page-pad), (100% - var(--page-max)) / 2 + var(--page-pad)); }
