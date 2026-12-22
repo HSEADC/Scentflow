@@ -1251,3 +1251,119 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   align-self: end; margin-top: 40px;
   font-family: var(--font-text); font-size: 18.27px; line-height: 1.37; letter-spacing: -.01em; word-spacing: 6px;
 }
+
+/* ---------- Страница аромата ---------- */
+
+/* Жёлтые варианты блоков */
+.o-cover--yellow { background: var(--yellow); color: var(--ink); }
+.o-cover--yellow .a-title--cover { color: var(--ink); }
+.o-cover--yellow .a-tag { border-color: #d9d8d4; color: var(--ink); }
+.o-summary__box--yellow { background: var(--yellow); }
+
+/* Обложка аромата: флакон на чёрном всплеске, бренд под названием */
+.o-cover__art--aroma { position: relative; width: 490px; margin: -9px 0 0 1px; }
+.o-cover .o-cover__art--aroma { height: auto; aspect-ratio: 490 / 436.1; }
+.o-cover__splash { position: absolute; inset: 0; width: 100%; height: 100%; }
+.o-cover__bottle { position: absolute; left: 8.78%; top: 2.06%; width: 82.45%; height: auto; object-fit: contain; }
+.o-cover__brand { margin: 14px 0 0 3.56px; font-size: 28.44px; line-height: 1.02; letter-spacing: -.18px; }
+.o-cover--aroma .o-cover__lead { margin-top: 34px; }
+.o-cover--aroma .m-tags { margin-top: 31px; }
+
+/* m-match: совпадение с моментом — процент, подпись, шкала и закладка */
+.m-match {
+  display: flex; align-items: center;
+  max-width: 924.44px; margin: 78px 0 0 85.78px; padding-top: 18.5px;
+  border-top: .889px solid var(--ink);
+}
+.m-match__value { font-family: var(--font-display); font-size: 34.67px; line-height: 1.14; }
+.m-match__label { margin-left: 11px; font-size: 14px; line-height: 17px; }
+.m-match__bar { position: relative; overflow: hidden; width: 213.33px; height: 5.33px; margin-left: 5px; border-radius: 2.67px; background: var(--white); }
+.m-match__fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--share) * 100%); border-radius: inherit; background: var(--ink); transform-origin: left; }
+.m-match__save { margin-left: auto; }
+
+/* o-article--aroma: профиль без лида — сразу первая глава */
+.o-article--aroma { padding-top: 40px; }
+.o-article--aroma .m-step__extra + .m-step__extra { margin-top: 44px; }
+.o-article--aroma .m-step > .m-step__extra:first-of-type { margin-top: 28px; }
+
+/* m-facts: подписи и значения в строку */
+.m-facts {
+  justify-self: center; width: min(970px, 100%);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 0;
+}
+.m-facts--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.m-facts--two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 13px; }
+.m-facts__item dt { font-family: var(--font-text); font-size: 14.95px; line-height: 1.37; letter-spacing: -.01em; }
+.m-facts__item dd {
+  margin: 8px 0 0; padding-right: 16px;
+  font-family: var(--font-display); font-size: 19.93px; line-height: 1.1; letter-spacing: -.04em;
+}
+.m-facts--three dd { font-size: 16.61px; }
+.m-facts--two dt { font-size: 14.12px; }
+.m-facts--two dd { margin-top: 10px; font-size: 17.44px; }
+
+/* m-mood: настроение с жёлтой чертой слева */
+.m-mood {
+  justify-self: center; width: min(970px, 100%);
+  position: relative; padding: 3px 40px 6px 30px;
+}
+.m-mood::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: calc(100% - 7px); border-radius: 3px; background: var(--yellow); }
+.m-mood__title { font-family: var(--font-display); font-size: 26px; line-height: 34px; letter-spacing: -.04em; }
+.m-mood__text { margin-top: 9px; font-family: var(--font-text); font-size: 21px; line-height: 28px; letter-spacing: -.01em; }
+
+/* m-notes: три карточки нот */
+.m-step__extra:has(> .m-notes) { justify-self: center; width: min(970px, 100%); }
+.m-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16.6px; }
+.m-note {
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  height: 205.96px; padding: 15.78px 19.93px 20px; border-radius: 36px;
+  background: var(--yellow); color: var(--ink);
+}
+.m-note--dark { background: var(--ink); color: var(--white); }
+.m-note__splash { position: absolute; left: 196px; top: -18.27px; width: 145.33px; height: 129.35px; }
+.m-note__num { position: relative; font-family: var(--font-text); font-size: 14.95px; line-height: 1.37; letter-spacing: -.01em; }
+.m-note__title {
+  position: relative; margin-top: auto;
+  font-family: var(--font-display); font-size: 26.58px; line-height: 1.1; letter-spacing: -.04em;
+}
+.m-note--dark .m-note__title { color: var(--yellow); }
+.m-note__sub { position: relative; margin-top: 10px; font-family: var(--font-text); font-size: 16.61px; line-height: 1.37; letter-spacing: -.01em; }
+.m-notes__caption { margin-top: 17px; font-family: var(--font-text); font-size: 14.95px; line-height: 1.37; letter-spacing: -.01em; }
+
+/* m-sound: две шкалы и факты под ними */
+.m-sound {
+  justify-self: center; width: min(970px, 100%);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 13px;
+}
+.m-sound .m-facts { grid-column: 1 / -1; width: 100%; }
+.m-scale { min-width: 0; }
+.m-scale__head {
+  display: grid; grid-template-columns: 338px auto;
+  font-family: var(--font-display); line-height: 1.1; letter-spacing: -.04em;
+}
+.m-scale__title { font-size: 19.93px; }
+.m-scale__value { font-size: 18.27px; }
+.m-scale__bar { position: relative; width: min(467.56px, 100%); height: 8.3px; margin-top: 31px; background: #dfdcd5; }
+.m-scale__fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--share) * 100%); background: var(--yellow); transform-origin: left; }
+.m-scale__marker { position: absolute; top: 50%; left: calc(var(--share) * 100%); width: 36.54px; height: 32.52px; transform: translate(-50%, -50%); }
+.m-scale__ticks {
+  display: flex; justify-content: space-between; max-width: 345px; margin-top: 15px;
+  font-family: var(--font-text); font-size: 14.95px; line-height: 1.37; letter-spacing: -.01em; white-space: nowrap;
+}
+
+/* ---------- Главная: карточки материалов в формате o-guide ---------- */
+.t-section--tight { padding-top: var(--section-gap-tight); }
+.o-guide--link { display: block; text-decoration: none; }
+.o-guide--lime { background: var(--lime); }
+.o-guide--lilac { background: var(--lilac); }
+.o-guide--yellow { background: var(--yellow); }
+.o-guide__body { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; max-width: 640px; }
+.o-guide--link .a-button--guide { display: inline-flex; align-items: center; justify-content: center; }
+.o-guide__art { position: absolute; right: 70px; top: 50%; width: 380px; height: 380px; transform: translateY(-50%); }
+.o-guide__art--bottle { width: 420px; height: auto; aspect-ratio: 490 / 436.1; }
+.o-guide__art--bottle img { position: absolute; }
+.o-guide__art--bottle img:first-child { inset: 0; width: 100%; height: 100%; }
+.o-guide__art--bottle img:last-child { left: 8.78%; top: 2.06%; width: 82.45%; height: auto; }
+
+/* Флаконы коллекции кликабельны: боковые листают, центральный открывает страницу */
+.m-bottle { cursor: pointer; }

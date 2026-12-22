@@ -84,7 +84,7 @@
       <h2 class="a-title a-title--brand" id="about-title" data-reveal>ПШИК</h2>
       <p class="o-about__lead" data-reveal>— медиа об ароматах. Здесь ты узнаешь, почему так пахнет после дождя, как читать этикетки на флаконах и какие духи подойдут под твоё настроение.</p>
       <div class="o-about__tiles">
-        <a class="m-tile m-tile--yellow" href="#collection" data-reveal>
+        <a class="m-tile m-tile--yellow" href="aroma.html" data-reveal>
           <img class="m-tile__splash" src="images/pshik/card-splash.svg" width="254" height="224" alt="">
           <span class="m-tile__num">01</span>
           <span class="m-tile__arrow" aria-hidden="true">↗</span>
@@ -108,43 +108,16 @@
       </div>
     </section>
 
-    <!-- 03 · Статьи: m-banner + сетка o-articles из m-article + строка m-teaser -->
+    <!-- 03 · Статьи: организм o-guide (лаймовый вариант) = текст + кнопка + обложка статьи -->
     <section class="t-container t-section" id="articles" aria-labelledby="articles-title">
-      <div class="m-banner m-banner--lime" data-reveal>
-        <p class="m-banner__label">Статьи</p>
-        <h2 class="a-title a-title--section" id="articles-title">Чем тут пахнет?</h2>
-        <p class="m-banner__text">Истории, расследования, культурные феномены и неожиданные факты.</p>
-        <img class="m-banner__splash a-spin" src="images/pshik/articles-star.svg" width="173.326" height="170.693" alt="">
-      </div>
-
-      <div class="o-articles">
-        <a class="m-article m-article--big" href="#articles" data-reveal>
-          <span class="m-article__cover m-article__cover--lime">
-            <img class="m-article__img" src="images/pshik/article-lips.svg" width="731" height="490" alt="Губы с флаконом духов в зубах">
-          </span>
-          <span class="m-article__title">Секс, провокация и парфюм — какой была реклама духов в нулевых</span>
-        </a>
-        <a class="m-article" href="#articles" data-reveal>
-          <span class="m-article__cover m-article__cover--lime">
-            <img class="m-article__img" src="images/pshik/article-gas.svg" width="405" height="220" alt="Заправочный пистолет и капля бензина">
-          </span>
-          <span class="m-article__title">Почему нам нравится запах бензина?</span>
-        </a>
-        <a class="m-article" href="#articles" data-reveal>
-          <span class="m-article__cover m-article__cover--ink">
-            <img class="m-article__img" src="images/pshik/article-heart.svg" width="405" height="220" alt="Розовое сердце и шлейф аромата">
-          </span>
-          <span class="m-article__title">Можно ли влюбиться в человека из-за его запаха?</span>
-        </a>
-      </div>
-
-      <a class="m-teaser" href="#articles" data-reveal>
-        <span class="m-teaser__icon" aria-hidden="true">
-          <img class="m-teaser__splash" src="images/pshik/splash-small-light.svg" width="63.6826" height="56.8423" alt="">
-          <img class="m-teaser__splash m-teaser__splash--second" src="images/pshik/splash-small-light.svg" width="63.6826" height="56.8423" alt="">
+      <a class="o-guide o-guide--lime o-guide--link" href="article.html" data-reveal>
+        <span class="o-guide__body">
+          <span class="m-banner__label">Статьи</span>
+          <span class="a-title a-title--guide" id="articles-title" role="heading" aria-level="2">Чем пахнет город после дождя?</span>
+          <span class="o-guide__text">Откуда берётся запах мокрого асфальта, при чём тут бактерии и почему он нам так нравится.</span>
+          <span class="a-button a-button--dark a-button--guide">Читать статью →</span>
         </span>
-        <span class="m-teaser__title">Зачем создавать духи с запахом денег?</span>
-        <img class="m-teaser__end a-spin" src="images/pshik/splash-small-pink.svg" width="47.8216" height="42.6573" alt="">
+        <img class="o-guide__art" src="images/pshik/article/cover-cloud.svg" width="420" height="420" alt="Облако с глазом и капли дождя">
       </a>
     </section>
 
@@ -174,54 +147,33 @@
       </div>
     </section>
 
-    <!-- 05 · Тренды: m-banner + горизонтальная галерея o-trends из m-trend -->
+    <!-- 05 · Тренды: организм o-guide (лиловый вариант) = текст + кнопка + обложка тренда -->
     <section class="t-container t-section" id="trends" aria-labelledby="trends-title">
-      <div class="m-banner m-banner--lilac" data-reveal>
-        <p class="m-banner__label">Тренды</p>
-        <h2 class="a-title a-title--section" id="trends-title">Пахнет хайпом</h2>
-        <p class="m-banner__text">Какие запахи выбирают сейчас — от мыла до вишнёвого торта.</p>
-        <img class="m-banner__splash m-banner__splash--trends a-spin" src="images/pshik/splash-black.svg" width="176" height="154.449" alt="">
-      </div>
+      <a class="o-guide o-guide--lilac o-guide--link" href="trend.html" data-reveal>
+        <span class="o-guide__body">
+          <span class="m-banner__label">Тренды</span>
+          <span class="a-title a-title--guide" id="trends-title" role="heading" aria-level="2">Почему в моде запах чистой кожи?</span>
+          <span class="o-guide__text">Skin scents — ароматы «второй кожи» из мускуса, амбретты и светлого дерева. Разбираем тренд и как его носить.</span>
+          <span class="a-button a-button--dark a-button--guide">Смотреть тренд →</span>
+        </span>
+        <img class="o-guide__art" src="images/pshik/trend/cover-print.svg" width="420" height="420" alt="Отпечаток пальца с сердцем">
+      </a>
+    </section>
 
-      <div class="o-trends" tabindex="0" aria-label="Галерея трендов, листается вбок">
-        <a class="m-trend" href="#trends" data-reveal>
-          <span class="m-trend__cover m-trend__cover--cyan">
-            <img class="m-trend__art" src="images/pshik/trend-soap.svg" width="376" height="376" alt="Мыло и мыльные пузыри">
-            <img class="m-trend__splash a-spin" src="images/pshik/trend-splash-lilac.svg" width="58.374" height="58.374" alt="">
-            <span class="m-trend__tag">Clean girl</span>
-          </span>
-          <span class="m-trend__title">Почему все хотят пахнуть чистотой?</span>
-        </a>
-        <a class="m-trend" href="#trends" data-reveal>
-          <span class="m-trend__cover m-trend__cover--pink">
-            <img class="m-trend__art" src="images/pshik/trend-cake.svg" width="376" height="376" alt="Кусок торта с вишней">
-            <img class="m-trend__splash a-spin" src="images/pshik/trend-splash-lilac.svg" width="58.374" height="58.374" alt="">
-            <span class="m-trend__tag">Гурманика</span>
-          </span>
-          <span class="m-trend__title">Как мы захотели пахнуть десертами</span>
-        </a>
-        <a class="m-trend" href="trend.html" data-reveal>
-          <span class="m-trend__cover m-trend__cover--yellow">
-            <span class="m-trend__part m-trend__part--print"><img src="images/pshik/trend-print.svg" width="213.753" height="282.515" alt="Отпечаток пальца с сердцем"></span>
-            <img class="m-trend__part m-trend__part--print-s1 a-twinkle" src="images/pshik/trend-print-sparkle-1.svg" width="71" height="75.5" alt="">
-            <img class="m-trend__part m-trend__part--print-s2 a-twinkle" src="images/pshik/trend-print-sparkle-2.svg" width="77.5" height="82.4" alt="">
-            <img class="m-trend__splash a-spin" src="images/pshik/trend-splash-lilac.svg" width="58.374" height="58.374" alt="">
-            <span class="m-trend__tag">Skin scents</span>
-          </span>
-          <span class="m-trend__title">Духи для тех, кто хочет пахнуть собой</span>
-        </a>
-        <a class="m-trend" href="#trends" data-reveal>
-          <span class="m-trend__cover m-trend__cover--lime">
-            <span class="m-trend__part m-trend__part--glasses"><img src="images/pshik/trend-glasses.svg" width="358.831" height="175.75" alt="Очки и помада"></span>
-            <img class="m-trend__part m-trend__part--glasses-s1 a-twinkle" src="images/pshik/trend-glasses-sparkle-1.svg" width="75.85" height="80.7" alt="">
-            <img class="m-trend__part m-trend__part--glasses-s2 a-twinkle" src="images/pshik/trend-glasses-sparkle-2.svg" width="64.56" height="68.68" alt="">
-            <img class="m-trend__part m-trend__part--glasses-s3 a-twinkle" src="images/pshik/trend-glasses-sparkle-3.svg" width="27.44" height="29.19" alt="">
-            <img class="m-trend__splash a-spin" src="images/pshik/trend-splash-lilac.svg" width="58.374" height="58.374" alt="">
-            <span class="m-trend__tag">Office siren</span>
-          </span>
-          <span class="m-trend__title">Чем пахнет эстетика Office Siren?</span>
-        </a>
-      </div>
+    <!-- 05.1 · Ароматы: организм o-guide (жёлтый вариант) = текст + кнопка + флакон на всплеске -->
+    <section class="t-container t-section t-section--tight" id="aromas" aria-labelledby="aromas-title">
+      <a class="o-guide o-guide--yellow o-guide--link" href="aroma.html" data-reveal>
+        <span class="o-guide__body">
+          <span class="m-banner__label">Ароматы</span>
+          <span class="a-title a-title--guide" id="aromas-title" role="heading" aria-level="2">Second Skin</span>
+          <span class="o-guide__text">Тёплый мускус с каплей солёного пралине. Аромат, который чувствует только тот, кто рядом.</span>
+          <span class="a-button a-button--dark a-button--guide">Смотреть аромат →</span>
+        </span>
+        <span class="o-guide__art o-guide__art--bottle" aria-hidden="true">
+          <img src="images/pshik/aroma/cover-splash.svg" width="490" height="436.1" alt="">
+          <img src="images/pshik/guide/more-skin.png" width="404" height="404" alt="">
+        </span>
+      </a>
     </section>
 
     <!-- 06 · Коллекция вайбов: организм o-collection + карусель o-carousel -->
@@ -231,7 +183,7 @@
         <img class="o-collection__splash a-spin" src="images/pshik/collection-splash.svg" width="178" height="156.204" alt="">
       </div>
 
-      <div class="o-carousel" data-carousel aria-roledescription="карусель" aria-label="Ароматы коллекции">
+      <div class="o-carousel" data-carousel data-href="404.html" tabindex="0" aria-roledescription="карусель" aria-label="Ароматы коллекции. Стрелки листают, Enter открывает аромат">
         <p class="o-carousel__name" data-carousel-name aria-live="polite">Первая влюблённость</p>
         <p class="o-carousel__count" data-carousel-count>01 из 05</p>
         <div class="o-carousel__stage">

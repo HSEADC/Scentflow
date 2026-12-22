@@ -30,6 +30,7 @@ export default defineConfig({
         path.join(root, 'guide.html'),
         path.join(root, 'article.html'),
         path.join(root, 'trend.html'),
+        path.join(root, 'aroma.html'),
         path.join(root, 'about.html'),
         path.join(root, '404.html'),
         path.join(root, 'styleguide-pshik.html')

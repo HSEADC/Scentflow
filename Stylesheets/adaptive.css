@@ -514,3 +514,74 @@
   .m-release__facts { gap: 20px 16px; }
   .m-release__notes { font-size: 16px; }
 }
+
+/* ---------- Страница аромата ---------- */
+
+/* На широкой обложке — крупное название и текст ближе к флакону, как в макете */
+@container cover (min-width: 1241px) {
+  .o-cover--aroma .a-title--cover { font-size: 81.78px; line-height: 87.11px; }
+  .o-cover--aroma .o-cover__text { margin-left: 41px; }
+}
+@container cover (max-width: 1240px) {
+  .m-match { max-width: none; margin-left: 0; }
+}
+@container cover (max-width: 1100px) {
+  .o-cover--aroma .a-title--cover { font-size: 56px; line-height: 60px; }
+  .o-cover__brand { font-size: 22px; }
+  .m-match { margin-top: 56px; }
+}
+@container cover (max-width: 760px) {
+  .o-cover--aroma .a-title--cover { font-size: clamp(36px, 11cqw, 48px); line-height: 1.05; }
+  .o-cover--aroma .a-title--cover br { display: inline; }
+  .o-cover__brand { font-size: 19px; }
+  .o-cover--aroma .o-cover__lead { margin-top: 20px; }
+  .o-cover--aroma .m-tags { margin-top: 24px; }
+  .m-match { flex-wrap: wrap; row-gap: 12px; margin-top: 36px; }
+  .m-match__bar { order: 3; flex: 1 1 100%; width: auto; margin-left: 0; }
+}
+
+@media (max-width: 1100px) {
+  .m-note__splash { left: auto; right: -36px; }
+  .m-scale__head { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+}
+
+@media (max-width: 900px) {
+  .m-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-facts--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-sound { grid-template-columns: 1fr; row-gap: 28px; }
+  .m-notes { grid-template-columns: 1fr; }
+  .m-note { height: 150px; }
+}
+
+@media (max-width: 760px) {
+  .o-article--aroma { padding-top: 16px; }
+  .o-article--aroma .m-step > .m-step__extra:first-of-type { margin-top: 20px; }
+  .o-article--aroma .m-step__extra + .m-step__extra { margin-top: 28px; }
+  .m-facts__item dd { font-size: 17px; }
+  .m-facts--three dd { font-size: 15px; }
+  .m-facts--two { grid-template-columns: 1fr; row-gap: 20px; }
+  .m-mood { padding: 0 0 0 20px; }
+  .m-mood__title { font-size: 21px; line-height: 27px; }
+  .m-mood__text { font-size: 17px; line-height: 25px; }
+  .m-note { border-radius: 28px; }
+  .m-scale__bar { margin-top: 24px; }
+  .m-scale__ticks { max-width: none; font-size: 13px; }
+}
+
+/* Главная: карточки материалов */
+@media (max-width: 1100px) {
+  .o-guide__body { max-width: 52%; }
+  .o-guide__art { right: 24px; width: 300px; height: 300px; }
+  .o-guide__art--bottle { width: 330px; height: auto; }
+}
+@media (max-width: 900px) {
+  .o-guide--link { padding-bottom: 300px; }
+  .o-guide__body { max-width: none; }
+  .o-guide__art { top: auto; bottom: 16px; right: 50%; transform: translateX(50%); width: 270px; height: 270px; }
+  .o-guide__art--bottle { width: 300px; height: auto; }
+}
+@media (max-width: 760px) {
+  .o-guide--link { padding-bottom: 260px; }
+  .o-guide__art { width: 230px; height: 230px; }
+  .o-guide__art--bottle { width: 260px; height: auto; }
+}

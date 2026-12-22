@@ -68,11 +68,16 @@
       if (e.key === 'ArrowLeft') go(-1);
       if (e.key === 'ArrowRight') go(1);
     });
-    /* Клик по боковому флакону делает его центральным */
+    /* Клик по боковому флакону делает его центральным, по центральному — открывает его страницу.
+       Страниц ароматов коллекции пока нет, поэтому ссылка из data-href ведёт на 404 */
+    var open = function () { window.location.href = carousel.dataset.href || '404.html'; };
     bottles.forEach(function (bottle, i) {
       bottle.addEventListener('click', function () {
-        if (i !== current) { current = i; render(); }
+        if (i !== current) { current = i; render(); } else { open(); }
       });
+    });
+    carousel.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target === carousel) open();
     });
     /* Свайп на телефоне */
     var startX = null;
