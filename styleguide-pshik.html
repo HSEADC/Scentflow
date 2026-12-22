@@ -23,19 +23,29 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="Stylesheets/style.css">
 </head>
-<!-- Шаблон t-page, гид по стилю: обложка → 11 разделов t-sg-section.
+<!-- Шаблон t-page, гид по стилю: шапка → обложка → 11 разделов t-sg-section.
      Каждый раздел = шапка m-sg-head (заголовок + номер) + вводный текст + образцы -->
 <body class="t-page">
 
+  <!-- Организм o-header = атом a-logo + молекула m-nav -->
+  <header class="o-header">
+    <a class="a-logo" href="index.html" aria-label="ПШИК — на главную">
+      <img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt="">
+      <span class="a-logo__word">ПШИК</span>
+    </a>
+    <nav class="m-nav" aria-label="Главное меню">
+      <a class="a-nav-link a-nav-link--lime" href="index.html">Главная</a>
+      <a class="a-nav-link a-nav-link--yellow" href="styleguide-pshik.html" aria-current="page">Стайлгайд</a>
+      <a class="a-nav-link a-nav-link--pink" href="about.html">О нас</a>
+      <a class="a-nav-link a-nav-link--lilac" href="404.html">404</a>
+    </nav>
+  </header>
+
   <main>
 
-    <!-- 00 · Организм o-sg-hero = логотип + заголовок + лид + иллюстрация -->
+    <!-- 00 · Организм o-sg-hero = заголовок + лид + иллюстрация -->
     <header class="o-sg-hero">
       <div class="o-sg-hero__inner">
-        <a class="a-logo a-logo--lime o-sg-hero__logo" href="index.html" aria-label="ПШИК — на главную">
-          <img class="a-logo__splash" src="images/pshik/splash-pink.svg" width="74.625" height="65.4872" alt="">
-          <span class="a-logo__word">ПШИК</span>
-        </a>
         <h1 class="o-sg-hero__title"><span class="o-sg-hero__accent">Гид</span> <br>по стилю</h1>
         <p class="o-sg-hero__lead">ПШИК — медиа об ароматах. Рассказываем, чем пахнут знакомые места и как выбрать духи под настроение.</p>
         <div class="o-sg-hero__art" aria-hidden="true">

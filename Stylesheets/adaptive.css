@@ -285,7 +285,6 @@
 
 @media (max-width: 900px) {
   .o-sg-hero__inner { height: auto; padding: 0 var(--page-pad) 0; }
-  .o-sg-hero__logo { position: static; display: inline-flex; margin: 32px 0 0; }
   .o-sg-hero__title { position: relative; left: auto; top: auto; width: auto; margin-top: 32px; font-size: clamp(52px, 10vw, 84px); line-height: 1; }
   .o-sg-hero__lead { position: relative; left: auto; top: auto; width: auto; max-width: 560px; margin-top: 24px; font-size: 19px; line-height: 27px; }
   .o-sg-hero__art {

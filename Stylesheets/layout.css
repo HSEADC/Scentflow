@@ -773,7 +773,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 .o-sg-hero { overflow: hidden; background: var(--ink); color: var(--white); }
 .o-sg-hero__inner { position: relative; max-width: var(--page-max); height: 560px; margin: 0 auto; }
 /* zoom 1.2687 → 45.67px; отступы заданы в масштабе знака */
-.o-sg-hero__logo { position: absolute; z-index: 2; left: 44.1px; top: 42.6px; zoom: 1.2687; }
 .o-sg-hero__title {
   position: absolute; z-index: 2; left: 49px; top: 176px; width: 710px;
   font-family: var(--font-display); font-weight: 400;

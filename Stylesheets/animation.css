@@ -170,8 +170,7 @@
 .o-sg-hero__splash { animation: spin 60s linear infinite; }
 .o-sg-hero__bottle { animation: pop-in .9s .15s cubic-bezier(.3, 1.4, .5, 1) both, float 6s 1.1s ease-in-out infinite; }
 .o-sg-hero__title,
-.o-sg-hero__lead,
-.o-sg-hero__logo { animation: fade-up .8s cubic-bezier(.2, .8, .2, 1) both; }
+.o-sg-hero__lead { animation: fade-up .8s cubic-bezier(.2, .8, .2, 1) both; }
 .o-sg-hero__title { animation-delay: .08s; }
 .o-sg-hero__lead { animation-delay: .18s; }
 
