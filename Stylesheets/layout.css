@@ -1363,3 +1363,26 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 
 /* Флаконы коллекции кликабельны: боковые листают, центральный открывает страницу */
 .m-bottle { cursor: pointer; }
+
+/* o-photos: носители в жизни — сетка фото мерча в стайлгайде */
+.o-photos__title {
+  position: relative; margin-top: 64px;
+  font-family: var(--font-display); font-size: 28px; line-height: 1.1; letter-spacing: -.04em; color: var(--white);
+}
+.o-photos {
+  position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 32px 20px; margin-top: 28px;
+}
+.m-photo { grid-column: span 3; }
+.m-photo--main { grid-column: span 4; }
+.m-photo--tall { grid-column: span 2; }
+.m-photo { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+.m-photo__frame { display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 44px; background: #2a2a2a; }
+.m-photo--tall .m-photo__frame { position: relative; flex: 1; aspect-ratio: auto; min-height: 0; }
+.m-photo--tall .m-photo__frame img { position: absolute; inset: 0; }
+.m-photo__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.m-photo--tall .m-photo__frame img { object-position: 50% 40%; }
+
+/* Меню в подвале повторяет шапку: те же пункты и цветные полоски, светлый текст */
+.m-footer-nav--row { flex-direction: row; flex-wrap: wrap; gap: 16px 28px; padding-top: 16px; }
+.a-nav-link--footer { color: var(--paper); }

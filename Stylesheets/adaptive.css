@@ -582,3 +582,28 @@
   .o-guide--link { padding-bottom: 260px; }
   .o-guide__art { width: 230px; height: 230px; }
 }
+
+/* Стайлгайд: фото носителей */
+@media (max-width: 900px) {
+  .o-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-photo, .m-photo--tall { grid-column: span 1; }
+  .m-photo--main { grid-column: 1 / -1; }
+  .m-photo--tall .m-photo__frame { aspect-ratio: 3 / 4; flex: none; }
+  .m-photo--tall { grid-row: span 2; }
+}
+@media (max-width: 760px) {
+  .o-photos { grid-template-columns: 1fr; gap: 24px; }
+  .m-photo, .m-photo--tall, .m-photo--main { grid-column: auto; }
+  .m-photo--tall { grid-row: auto; }
+  .m-photo__frame { border-radius: 28px; }
+  .o-photos__title { margin-top: 44px; font-size: 22px; }
+}
+
+/* Подвал: меню-дубль шапки остаётся в одну строку на планшете */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .o-footer__top { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 40px; }
+  .m-footer-nav--row { gap: 16px 22px; }
+}
+@media (max-width: 760px) {
+  .m-footer-nav--row { padding-top: 4px; gap: 16px 22px; }
+}
