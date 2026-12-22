@@ -320,7 +320,6 @@
 .o-guide--link:hover .o-guide__art { transform: translateY(-50%) rotate(-6deg) scale(1.05); }
 .o-guide--link .a-button--guide { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
 .o-guide--link:hover .a-button--guide { transform: translateX(6px); }
-.o-guide__art--bottle img:first-child { animation: spin 40s linear infinite; }
 @media (max-width: 900px) {
   .o-guide--link:hover .o-guide__art { transform: translateX(50%) rotate(-6deg) scale(1.05); }
 }

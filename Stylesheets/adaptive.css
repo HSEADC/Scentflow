@@ -572,16 +572,13 @@
 @media (max-width: 1100px) {
   .o-guide__body { max-width: 52%; }
   .o-guide__art { right: 24px; width: 300px; height: 300px; }
-  .o-guide__art--bottle { width: 330px; height: auto; }
 }
 @media (max-width: 900px) {
   .o-guide--link { padding-bottom: 300px; }
   .o-guide__body { max-width: none; }
   .o-guide__art { top: auto; bottom: 16px; right: 50%; transform: translateX(50%); width: 270px; height: 270px; }
-  .o-guide__art--bottle { width: 300px; height: auto; }
 }
 @media (max-width: 760px) {
   .o-guide--link { padding-bottom: 260px; }
   .o-guide__art { width: 230px; height: 230px; }
-  .o-guide__art--bottle { width: 260px; height: auto; }
 }
