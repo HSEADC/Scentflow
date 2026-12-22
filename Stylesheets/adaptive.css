@@ -606,3 +606,11 @@
 @media (max-width: 760px) {
   .m-footer-nav--row { padding-top: 4px; gap: 16px 22px; }
 }
+
+/* Шапка с пятью пунктами: на телефоне пункты делят строку поровну и помещаются без прокрутки */
+@media (max-width: 760px) {
+  .m-nav { justify-content: space-between; gap: 10px; }
+}
+@media (max-width: 374px) {
+  .a-nav-link { font-size: 14.5px; }
+}
